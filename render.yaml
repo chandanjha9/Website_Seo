@@ -1,0 +1,55 @@
+# Render Blueprint — connect this repo once in Render (New → Blueprint); every push to `main`
+# then builds and deploys automatically. Secrets marked `sync: false` are entered in the Render
+# dashboard during setup (never committed).
+services:
+  - type: web
+    name: rankvista-seo
+    runtime: node
+    region: singapore          # closest Render region to India
+    plan: starter              # always on (the free plan sleeps after 15 min idle)
+    branch: main
+    autoDeployTrigger: commit  # deploy on every push to main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start    # next start listens on $PORT provided by Render
+    healthCheckPath: /robots.txt
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SITE_URL          # e.g. https://www.yourdomain.com (or the onrender.com URL first)
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY  # publishable key (sb_publishable_…)
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY      # secret key (sb_secret_…) — server only
+        sync: false
+      - key: REVALIDATE_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: GOOGLE_PAGESPEED_API_KEY       # optional (free) — enables the Page Speed tool
+        sync: false
+
+  # Retries queued Telegram alerts every 5 minutes (new inquiries are sent instantly anyway).
+  - type: cron
+    name: rankvista-notification-retry
+    runtime: node
+    region: singapore
+    plan: starter
+    schedule: "*/5 * * * *"
+    buildCommand: echo "no build needed"
+    startCommand: >-
+      node -e "fetch('https://'+process.env.SITE_HOST+'/api/cron/notifications',{headers:{authorization:'Bearer '+process.env.CRON_SECRET}}).then(async r=>{console.log(r.status,await r.text());process.exit(r.ok?0:1)}).catch(e=>{console.error(e);process.exit(1)})"
+    envVars:
+      - key: SITE_HOST
+        fromService:
+          type: web
+          name: rankvista-seo
+          property: host
+      - key: CRON_SECRET
+        fromService:
+          type: web
+          name: rankvista-seo
+          envVarKey: CRON_SECRET
