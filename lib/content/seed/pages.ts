@@ -1,0 +1,502 @@
+import type { Page, PageSection, PricingTableSection } from "../types";
+
+const NOW = "2026-12-10T00:00:00.000Z";
+let sid = 0;
+const id = () => `sec_${++sid}`;
+
+/* Shared placeholder blocks. Testimonials / case studies are clearly-marked SAMPLES
+ * to be replaced by real client content from the admin panel. */
+const sampleTestimonials: PageSection = {
+  id: id(),
+  type: "testimonials",
+  isEnabled: true,
+  sortOrder: 0,
+  style: { background: "surface" },
+  data: {
+    eyebrow: "Client Feedback",
+    title: "What our clients *say*",
+    subtitle: "Sample testimonials — replace with real client reviews from the admin panel.",
+    items: [
+      { quote: "Organic leads doubled within six months, and the monthly reports actually make sense to our team.", name: "Client Name", role: "Founder, Sample Company", rating: 5 },
+      { quote: "They fixed technical issues our previous agency missed for years. Rankings followed quickly.", name: "Client Name", role: "Marketing Head, Sample Brand", rating: 5 },
+      { quote: "Transparent pricing, fast communication and a clear plan. Exactly what we needed.", name: "Client Name", role: "Director, Sample Store", rating: 5 },
+    ],
+  },
+};
+
+const defaultCta = (title: string): PageSection => ({
+  id: id(),
+  type: "cta",
+  isEnabled: true,
+  sortOrder: 0,
+  style: { background: "primary" },
+  data: {
+    title,
+    text: "Talk to a strategist today. Get a free audit and a growth plan tailored to your business.",
+    ctas: [
+      { label: "Get Free Consultation", url: "/free-consultation", variant: "secondary" },
+      { label: "Chat on WhatsApp", url: "whatsapp:", variant: "whatsapp" },
+    ],
+  },
+});
+
+const order = (sections: PageSection[]) =>
+  sections.map((s, i) => ({ ...s, sortOrder: i + 1 }));
+
+/* ---------------- Homepage ---------------- */
+const home: Page = {
+  id: "page_home",
+  title: "Home",
+  slug: "",
+  template: "home",
+  status: "published",
+  isEnabled: true,
+  disabledBehavior: "404",
+  robots: "index",
+  sortOrder: 0,
+  updatedAt: NOW,
+  metaTitle: "SEO & Digital Marketing Agency That Gets You Found Everywhere",
+  metaDescription:
+    "Grow organic traffic, leads and sales with result-driven SEO, AI search optimisation, PPC and content marketing. Get a free SEO audit today.",
+  sections: order([
+    {
+      id: id(),
+      type: "hero",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "primary-soft" },
+      data: {
+        eyebrow: "Google · AI Search · Maps · Social",
+        title: "Modern SEO Agency Helping Your Business *Get Found Everywhere*",
+        description:
+          "From Google rankings to AI answers in ChatGPT and Gemini, we build search visibility that turns into qualified leads and measurable revenue.",
+        ctas: [
+          { label: "Get My Free Audit", url: "/free-consultation", variant: "primary" },
+          { label: "View Packages", url: "/packages/seo-packages", variant: "outline" },
+        ],
+        image: null,
+        note: "Reply within 1 business day",
+        highlights: ["Transparent monthly reporting", "No long-term lock-in", "Dedicated account manager"],
+      },
+    },
+    {
+      id: id(),
+      type: "stats",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white" },
+      data: {
+        title: "",
+        items: [
+          { value: "10+", label: "Years of experience" },
+          { value: "500+", label: "Projects delivered" },
+          { value: "1M+", label: "Keywords ranked" },
+          { value: "95%", label: "Client retention" },
+        ],
+      },
+    },
+    {
+      id: id(),
+      type: "trust_strip",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white", paddingY: "sm" },
+      data: {
+        title: "Trusted by growing brands across industries",
+        items: ["E-commerce", "Healthcare", "Real Estate", "SaaS", "Education", "Travel", "Legal", "Local Services"],
+      },
+    },
+    { id: id(), type: "offers", isEnabled: true, sortOrder: 0, style: { background: "white", paddingY: "sm" }, data: { title: "Current Offers" } },
+    {
+      id: id(),
+      type: "pricing",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "surface" },
+      data: {
+        eyebrow: "Plans & Pricing",
+        title: "Affordable plans for *every stage* of growth",
+        subtitle: "Transparent monthly pricing. Pick a starting point — we customise every plan to your goals.",
+        plans: [
+          { name: "SEO", price: "$299", period: "/month", description: "Organic growth on Google", features: ["Keyword research & mapping", "On-page optimisation", "Technical fixes", "Monthly reporting"], cta: { label: "View Plans", url: "/packages/seo-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "PPC", price: "$249", period: "/month", description: "Google & social ads management", features: ["Campaign setup", "Ad copy & A/B testing", "Conversion tracking", "Bid optimisation"], cta: { label: "View Plans", url: "/packages/ppc-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "AI SEO", price: "$399", period: "/month", description: "Visibility in AI answers", badge: "Most Popular", highlighted: true, features: ["AI visibility audit", "Entity & schema optimisation", "Answer-ready content", "LLM mention tracking"], cta: { label: "View Plans", url: "/services/ai-seo", variant: "primary" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "Digital Marketing", price: "$499", period: "/month", description: "Full-funnel growth", features: ["SEO + PPC + Social", "Content calendar", "Landing page CRO", "Dedicated strategist"], cta: { label: "View Plans", url: "/contact", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+        ],
+      },
+    },
+    {
+      id: id(),
+      type: "card_grid",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white" },
+      data: {
+        eyebrow: "What We Do",
+        title: "Services that drive *leads & sales*",
+        columns: 3,
+        items: [
+          { icon: "search", title: "SEO Services", text: "Rank higher on Google with technical, on-page and off-page SEO built around your revenue keywords.", link: { label: "Learn more", url: "/services/seo" } },
+          { icon: "sparkles", title: "AI SEO / GEO", text: "Get your brand cited in ChatGPT, Gemini, Perplexity and Google AI Overviews.", link: { label: "Learn more", url: "/services/ai-seo" } },
+          { icon: "map-pin", title: "Local SEO", text: "Win the map pack and Google Business Profile searches in every city you serve.", link: { label: "Learn more", url: "/services/local-seo" } },
+          { icon: "mouse-pointer-click", title: "PPC Management", text: "Profitable Google Ads and social campaigns with tight tracking and weekly optimisation.", link: { label: "Learn more", url: "/services/ppc" } },
+          { icon: "shopping-cart", title: "E-commerce SEO", text: "Category, product and feed optimisation for Shopify, WooCommerce and Magento stores.", link: { label: "Learn more", url: "/services/ecommerce-seo" } },
+          { icon: "pen-tool", title: "Content Marketing", text: "Search-led content that educates buyers, earns links and converts.", link: { label: "Learn more", url: "/services/content-marketing" } },
+        ],
+      },
+    },
+    {
+      id: id(),
+      type: "case_studies",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "surface" },
+      data: {
+        eyebrow: "Results",
+        title: "Real growth, *measured*",
+        subtitle: "Sample case studies — replace with your own client results from the admin panel.",
+        items: [
+          { client: "Sample E-commerce Brand", industry: "E-commerce", challenge: "Low category-page visibility and thin product content.", result: "+180% organic revenue in 9 months", metrics: [{ label: "Organic traffic", value: "+220%" }, { label: "Top-3 keywords", value: "340" }] },
+          { client: "Sample Clinic", industry: "Healthcare", challenge: "Invisible in local map results across 3 cities.", result: "3× more calls from Google Maps", metrics: [{ label: "Map-pack rankings", value: "42" }, { label: "Calls / month", value: "+210%" }] },
+          { client: "Sample SaaS", industry: "Software", challenge: "High ad spend with poor lead quality.", result: "−38% cost per qualified lead", metrics: [{ label: "Demo bookings", value: "+65%" }, { label: "ROAS", value: "4.1×" }] },
+        ],
+      },
+    },
+    {
+      id: id(),
+      type: "process",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white" },
+      data: {
+        eyebrow: "How We Work",
+        title: "A proven process from *audit to growth*",
+        steps: [
+          { title: "Audit & Discovery", text: "Technical audit, competitor analysis and keyword opportunity mapping." },
+          { title: "Strategy", text: "A 90-day roadmap tied to traffic, leads and revenue goals." },
+          { title: "Execution", text: "On-page, technical, content and authority building — every month." },
+          { title: "Report & Scale", text: "Clear monthly reports, then double down on what works." },
+        ],
+      },
+    },
+    {
+      id: id(),
+      type: "tools",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "primary-soft" },
+      data: {
+        eyebrow: "Free SEO Tools",
+        title: "Check your website with our *free tools*",
+        subtitle: "No sign-up required.",
+        limit: 6,
+        cta: { label: "View all tools", url: "/tools", variant: "primary" },
+      },
+    },
+    sampleTestimonials,
+    {
+      id: id(),
+      type: "card_grid",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white" },
+      data: {
+        eyebrow: "Why Choose Us",
+        title: "Built on *knowledge, quality & trust*",
+        columns: 4,
+        items: [
+          { icon: "graduation-cap", title: "Knowledge", text: "Certified specialists who follow every search update." },
+          { icon: "badge-check", title: "Quality", text: "White-hat methods only — no shortcuts that risk penalties." },
+          { icon: "shield-check", title: "Trust", text: "Transparent reports and full ownership of your accounts." },
+          { icon: "wallet", title: "Affordable", text: "Plans for startups through enterprises, no hidden fees." },
+        ],
+      },
+    },
+    { id: id(), type: "blog_feed", isEnabled: true, sortOrder: 0, style: { background: "surface" }, data: { eyebrow: "From the Blog", title: "Latest SEO *insights*", limit: 3, cta: { label: "Read the blog", url: "/blog", variant: "outline" } } },
+    {
+      id: id(),
+      type: "faq",
+      isEnabled: true,
+      sortOrder: 0,
+      style: { background: "white" },
+      data: {
+        eyebrow: "FAQ",
+        title: "Frequently asked *questions*",
+        items: [
+          { question: "How long does SEO take to show results?", answer: "Most sites see measurable movement in 3–4 months, with significant growth in 6–12 months depending on competition and the site's starting point." },
+          { question: "Do you require a long-term contract?", answer: "No. Our plans are month-to-month. We earn your business through results and transparent reporting." },
+          { question: "What is AI SEO?", answer: "AI SEO (also called GEO or AEO) optimises your brand so AI assistants like ChatGPT, Gemini and Perplexity mention and cite you in their answers." },
+          { question: "Will I own my accounts and content?", answer: "Yes. Every account, report, piece of content and backlink we build belongs to you." },
+        ],
+      },
+    },
+    defaultCta("Ready to grow your organic traffic?"),
+  ]),
+};
+
+/* ---------------- Service / package template (from PPC reference structure) ---------------- */
+function servicePage(opts: {
+  slug: string;
+  title: string;
+  template?: Page["template"];
+  eyebrow: string;
+  heading: string;
+  description: string;
+  metaDescription: string;
+  why: string;
+  features: { icon: string; title: string; text: string }[];
+  pricingTable?: PricingTableSection["data"];
+  faqs: { question: string; answer: string }[];
+}): Page {
+  return {
+    id: `page_${opts.slug.replace(/\W/g, "_")}`,
+    title: opts.title,
+    slug: opts.slug,
+    template: opts.template ?? "service",
+    status: "published",
+    isEnabled: true,
+    disabledBehavior: "404",
+    robots: "index",
+    sortOrder: 10,
+    updatedAt: NOW,
+    metaTitle: opts.title,
+    metaDescription: opts.metaDescription,
+    banner: { eyebrow: opts.eyebrow, title: opts.heading, description: opts.description },
+    sections: order(
+      [
+        {
+          id: id(),
+          type: "rich_text",
+          isEnabled: true,
+          sortOrder: 0,
+          style: { background: "white" },
+          data: { eyebrow: "Why it matters", title: `Why businesses choose our *${opts.title}*`, html: opts.why },
+        },
+        {
+          id: id(),
+          type: "stats",
+          isEnabled: true,
+          sortOrder: 0,
+          style: { background: "primary-soft", paddingY: "sm" },
+          data: { title: "", items: [{ value: "500+", label: "Projects delivered" }, { value: "95%", label: "Client retention" }, { value: "24h", label: "Response time" }, { value: "100%", label: "Transparent reporting" }] },
+        },
+        opts.pricingTable
+          ? ({ id: id(), type: "pricing_table", isEnabled: true, sortOrder: 0, style: { background: "white" }, data: opts.pricingTable } satisfies PageSection)
+          : null,
+        {
+          id: id(),
+          type: "card_grid",
+          isEnabled: true,
+          sortOrder: 0,
+          style: { background: "surface" },
+          data: { eyebrow: "What's included", title: "Everything you need to *win*", columns: 3, items: opts.features },
+        },
+        {
+          id: id(),
+          type: "process",
+          isEnabled: true,
+          sortOrder: 0,
+          style: { background: "white" },
+          data: {
+            eyebrow: "Our Process",
+            title: "The process behind our *results*",
+            steps: [
+              { title: "Audit", text: "We analyse your site, competitors and market." },
+              { title: "Plan", text: "A clear roadmap with priorities and KPIs." },
+              { title: "Execute", text: "Our specialists implement every month." },
+              { title: "Optimise", text: "Measure, report and improve continuously." },
+            ],
+          },
+        },
+        { ...sampleTestimonials, id: id() },
+        { id: id(), type: "faq", isEnabled: true, sortOrder: 0, style: { background: "white" }, data: { eyebrow: "FAQ", title: `FAQs about our *${opts.title}*`, items: opts.faqs } },
+        defaultCta(`Ready to get results with our ${opts.title}?`),
+      ].filter(Boolean) as PageSection[],
+    ),
+  };
+}
+
+const genericFaqs = [
+  { question: "How soon will I see results?", answer: "Initial improvements typically appear within the first 4–8 weeks, with compounding growth over 3–6 months." },
+  { question: "Is there a minimum contract period?", answer: "No. All plans are month-to-month and you can upgrade, downgrade or cancel anytime." },
+  { question: "How do you report performance?", answer: "You get a monthly report covering rankings, traffic, conversions and next steps, plus access to live dashboards." },
+];
+
+const ppcPackages = servicePage({
+  slug: "packages/ppc-packages",
+  title: "PPC Packages",
+  template: "package",
+  eyebrow: "PPC Management Packages",
+  heading: "Affordable *PPC Packages* for Every Business",
+  description: "Transparent PPC pricing packages covering Google Ads, Microsoft Ads and social — built to maximise every rupee of ad spend.",
+  metaDescription: "Compare transparent PPC management packages for Google Ads, Bing and social ads. Pick a plan that fits your budget and start converting more clicks.",
+  why: "<p>Paid search puts your business in front of buyers at the exact moment they search. Our PPC packages combine expert campaign structure, compelling ad copy and rigorous conversion tracking so that every click has a purpose.</p><p>Management fees are separate from ad spend — you keep full ownership of your ad accounts and data.</p>",
+  pricingTable: {
+    eyebrow: "Pricing",
+    title: "Compare our *PPC plans*",
+    subtitle: "Management fee only — ad spend is paid directly to the platforms.",
+    plans: [
+      { name: "Starter", price: "$249", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+      { name: "Growth", price: "$449", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
+      { name: "Scale", price: "$799", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+    ],
+    rows: [
+      { feature: "Monthly ad spend managed", values: ["Up to $2,000", "Up to $7,500", "Up to $20,000"] },
+      { feature: "Platforms", values: ["Google", "Google + Microsoft", "Google, Microsoft, Meta"] },
+      { feature: "Campaign setup & structure", values: [true, true, true] },
+      { feature: "Conversion tracking", values: [true, true, true] },
+      { feature: "Ad copy A/B testing", values: [false, true, true] },
+      { feature: "Landing page recommendations", values: [false, true, true] },
+      { feature: "Remarketing campaigns", values: [false, true, true] },
+      { feature: "Dedicated PPC manager", values: [false, false, true] },
+      { feature: "Reporting", values: ["Monthly", "Bi-weekly", "Weekly"] },
+    ],
+  },
+  features: [
+    { icon: "search", title: "Google Search Ads", text: "High-intent keyword campaigns with tight match types." },
+    { icon: "monitor", title: "Display & Remarketing", text: "Re-engage visitors who didn't convert the first time." },
+    { icon: "shopping-cart", title: "Shopping Ads", text: "Optimised product feeds for e-commerce stores." },
+    { icon: "youtube", title: "YouTube Ads", text: "Video campaigns that build awareness and demand." },
+    { icon: "users", title: "Social Ads", text: "Meta and LinkedIn campaigns for precise audience targeting." },
+    { icon: "bar-chart-3", title: "Analytics & CRO", text: "GA4 tracking and landing page optimisation." },
+  ],
+  faqs: [
+    { question: "What is included in the management fee vs. the ad spend?", answer: "The management fee covers strategy, setup, optimisation and reporting. Ad spend is billed directly by Google, Microsoft or Meta to your own account." },
+    { question: "Do I need a Google Ads account already?", answer: "No — we can set one up for you, and it will always be owned by you." },
+    ...genericFaqs,
+  ],
+});
+
+const seoPackages = servicePage({
+  slug: "packages/seo-packages",
+  title: "SEO Packages",
+  template: "package",
+  eyebrow: "SEO Pricing",
+  heading: "Transparent *SEO Packages* That Grow With You",
+  description: "Monthly SEO plans for local businesses, growing brands and enterprises — no lock-in, no hidden fees.",
+  metaDescription: "Compare affordable monthly SEO packages with clear deliverables, transparent reporting and no long-term contracts.",
+  why: "<p>SEO compounds. Every optimised page, fixed technical issue and earned link keeps working for you month after month. Our packages give you a clear scope and predictable investment.</p>",
+  pricingTable: {
+    eyebrow: "Pricing",
+    title: "Compare our *SEO plans*",
+    plans: [
+      { name: "Local", price: "$299", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+      { name: "Business", price: "$549", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
+      { name: "Enterprise", price: "Custom", cta: { label: "Contact Us", url: "/contact", variant: "outline" } },
+    ],
+    rows: [
+      { feature: "Target keywords", values: ["15", "40", "100+"] },
+      { feature: "Technical SEO audit", values: [true, true, true] },
+      { feature: "On-page optimisation", values: ["5 pages", "15 pages", "Unlimited"] },
+      { feature: "Google Business Profile", values: [true, true, true] },
+      { feature: "Content creation", values: ["2 posts", "4 posts", "Custom"] },
+      { feature: "Link building", values: [false, true, true] },
+      { feature: "AI search optimisation", values: [false, true, true] },
+      { feature: "Reporting", values: ["Monthly", "Monthly", "Weekly"] },
+    ],
+  },
+  features: [
+    { icon: "wrench", title: "Technical SEO", text: "Speed, crawlability, indexing and Core Web Vitals." },
+    { icon: "file-text", title: "On-Page SEO", text: "Titles, content, internal links and schema." },
+    { icon: "link", title: "Link Building", text: "Relevant, white-hat backlinks from real sites." },
+    { icon: "map-pin", title: "Local SEO", text: "Google Business Profile and citation management." },
+    { icon: "sparkles", title: "AI Search", text: "Entity optimisation for AI-generated answers." },
+    { icon: "bar-chart-3", title: "Reporting", text: "Clear monthly reports with next actions." },
+  ],
+  faqs: genericFaqs,
+});
+
+const services: Page[] = [
+  ["services/seo", "SEO Services", "Search Engine Optimisation", "Result-Driven *SEO Services* That Grow Revenue", "Technical, on-page and off-page SEO tailored to the keywords that bring you customers."],
+  ["services/local-seo", "Local SEO", "Local SEO Services", "Dominate *Local Search* & Google Maps", "Rank in the map pack and Google Business Profile in every location you serve."],
+  ["services/technical-seo", "Technical SEO", "Technical SEO Audit", "In-Depth *Technical SEO* Audits & Fixes", "Find and fix the crawl, index, speed and structure issues holding your rankings back."],
+  ["services/ecommerce-seo", "E-commerce SEO", "E-commerce SEO", "*E-commerce SEO* That Sells More Products", "Category, product and feed optimisation for Shopify, WooCommerce and Magento."],
+  ["services/ai-seo", "AI SEO", "AI SEO / GEO", "Get Your Brand Mentioned in *AI Answers*", "Optimise for ChatGPT, Gemini, Perplexity and Google AI Overviews."],
+  ["services/ppc", "PPC Management", "Pay-Per-Click", "Profitable *PPC Management* Services", "Google Ads, Microsoft Ads and social campaigns focused on cost per lead."],
+  ["services/social-media", "Social Media Marketing", "Social Media", "*Social Media Marketing* That Builds Demand", "Organic and paid social strategy across Meta, LinkedIn and YouTube."],
+  ["services/content-marketing", "Content Marketing", "Content Marketing", "Search-Led *Content Marketing*", "Content that ranks, earns links and turns readers into leads."],
+  ["services/web-design", "Web Design", "Web Design", "SEO-Friendly *Web Design* That Converts", "Fast, responsive websites built for search and conversions from day one."],
+].map(([slug, title, eyebrow, heading, description]) =>
+  servicePage({
+    slug,
+    title,
+    eyebrow,
+    heading,
+    description,
+    metaDescription: `${description} Get a free consultation with our ${title.toLowerCase()} specialists.`,
+    why: `<p>${description} Our specialists combine proven methodology with transparent reporting, so you always know what was done and what it delivered.</p><p>Every engagement starts with a free audit and a clear plan — no long-term contracts.</p>`,
+    features: [
+      { icon: "search", title: "Research & Audit", text: "Deep analysis of your site, market and competitors." },
+      { icon: "target", title: "Strategy", text: "Priorities mapped to traffic, leads and revenue." },
+      { icon: "wrench", title: "Implementation", text: "Hands-on execution by experienced specialists." },
+      { icon: "file-text", title: "Content", text: "Pages and articles written for people and search." },
+      { icon: "link", title: "Authority", text: "Earned mentions and links from relevant sites." },
+      { icon: "bar-chart-3", title: "Reporting", text: "Monthly reports with clear next steps." },
+    ],
+    faqs: genericFaqs,
+  }),
+);
+
+function simplePage(slug: string, title: string, heading: string, description: string, html: string, template: Page["template"] = "default"): Page {
+  return {
+    id: `page_${slug.replace(/\W/g, "_")}`,
+    title,
+    slug,
+    template,
+    status: "published",
+    isEnabled: true,
+    disabledBehavior: "404",
+    robots: "index",
+    sortOrder: 20,
+    updatedAt: NOW,
+    metaTitle: title,
+    metaDescription: description,
+    banner: { title: heading, description },
+    sections: order([
+      { id: id(), type: "rich_text", isEnabled: true, sortOrder: 0, style: { background: "white" }, data: { title: "", html } },
+      ...(template === "legal" ? [] : [defaultCta("Let's grow your business together")]),
+    ]),
+  };
+}
+
+const contactForm = (title: string): PageSection => ({
+  id: id(),
+  type: "contact_form",
+  isEnabled: true,
+  sortOrder: 0,
+  style: { background: "white" },
+  data: {
+    eyebrow: "Get in touch",
+    title,
+    subtitle: "Tell us about your business and goals. A strategist will reply within 1 business day.",
+    services: ["SEO Services", "AI SEO", "Local SEO", "PPC Management", "Social Media Marketing", "Content Marketing", "Web Design", "Other"],
+    showContactDetails: true,
+  },
+});
+
+const contact: Page = {
+  ...simplePage("contact", "Contact Us", "Let's *Talk Growth*", "Questions about SEO, PPC or our packages? We're here to help.", ""),
+  sections: order([contactForm("Send us a *message*")]),
+};
+
+const freeConsultation: Page = {
+  ...simplePage("free-consultation", "Free Consultation", "Book Your *Free SEO Consultation*", "Get a free website audit and a personalised growth plan — no obligation.", ""),
+  sections: order([
+    contactForm("Request your *free audit*"),
+    { ...sampleTestimonials, id: id() },
+  ]),
+};
+
+export const seedPages: Page[] = [
+  home,
+  seoPackages,
+  ppcPackages,
+  ...services,
+  contact,
+  freeConsultation,
+  simplePage("about", "About Us", "About *RankVista Digital*", "A team of search specialists helping businesses grow online.", "<p>We're a team of SEO strategists, content writers, developers and paid-media specialists. Our mission is simple: make search the most reliable growth channel for every client we work with.</p><p><em>Placeholder content — edit this page from Admin → Pages.</em></p>"),
+  simplePage("why-choose-us", "Why Choose Us", "Why Businesses *Choose Us*", "Transparent, white-hat and focused on revenue — not vanity metrics.", "<ul><li>Month-to-month plans with no lock-in</li><li>You own every account, asset and report</li><li>Specialists in SEO, AI search and paid media under one roof</li><li>Clear monthly reporting tied to business outcomes</li></ul>"),
+  simplePage("our-process", "Our Process", "Our *Proven Process*", "From audit to growth in four clear stages.", "<ol><li><strong>Audit & discovery</strong> — technical, content and competitor analysis.</li><li><strong>Strategy</strong> — a prioritised 90-day roadmap.</li><li><strong>Execution</strong> — monthly implementation by specialists.</li><li><strong>Reporting</strong> — measure, learn and scale.</li></ol>"),
+  simplePage("privacy-policy", "Privacy Policy", "Privacy Policy", "How we collect, use and protect your information.", "<p><em>Placeholder — replace with your legal privacy policy from Admin → Pages.</em></p><h2>Information we collect</h2><p>When you submit an inquiry we collect the details you provide, such as your name, email, phone number and message, to respond to your request.</p><h2>How we use it</h2><p>We use your information only to respond to inquiries and provide requested services. We do not sell personal data.</p>", "legal"),
+  simplePage("terms-and-conditions", "Terms & Conditions", "Terms & Conditions", "The terms that govern use of this website.", "<p><em>Placeholder — replace with your legal terms from Admin → Pages.</em></p>", "legal"),
+];

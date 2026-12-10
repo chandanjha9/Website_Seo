@@ -1,0 +1,165 @@
+import type { Field } from "./fields";
+import type { SectionType } from "@/lib/content/types";
+
+const heading: Field[] = [
+  { name: "eyebrow", label: "Eyebrow (small label above title)", type: "text" },
+  { name: "title", label: "Title", type: "text", help: "Wrap words in *asterisks* to highlight them in the brand colour." },
+  { name: "subtitle", label: "Subtitle", type: "textarea" },
+];
+
+export const SECTION_LABELS: Record<SectionType, string> = {
+  hero: "Hero banner",
+  stats: "Statistics",
+  trust_strip: "Trust strip (industries / badges)",
+  card_grid: "Cards grid (services, features)",
+  pricing: "Pricing cards",
+  pricing_table: "Pricing comparison table",
+  process: "Process steps",
+  testimonials: "Testimonials",
+  case_studies: "Case studies",
+  faq: "FAQ",
+  cta: "Call-to-action band",
+  rich_text: "Text block (rich text + image)",
+  tools: "SEO tools grid",
+  offers: "Active offers",
+  blog_feed: "Latest blog posts",
+  contact_form: "Contact / inquiry form",
+};
+
+export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
+  hero: [
+    { name: "eyebrow", label: "Eyebrow", type: "text" },
+    { name: "title", label: "Heading", type: "text", help: "Wrap words in *asterisks* to highlight them." },
+    { name: "description", label: "Description", type: "textarea" },
+    { name: "highlights", label: "Highlights (tick list)", type: "strings" },
+    { name: "ctas", label: "Buttons", type: "list", itemLabel: "Button", fields: [
+      { name: "label", label: "Text", type: "text" },
+      { name: "url", label: "Link", type: "url" },
+      { name: "variant", label: "Style", type: "select", options: [
+        { value: "primary", label: "Primary" }, { value: "outline", label: "Outline" }, { value: "secondary", label: "Secondary" }, { value: "whatsapp", label: "WhatsApp" },
+      ] },
+    ] },
+    { name: "note", label: "Small note under buttons", type: "text" },
+    { name: "image", label: "Hero image (leave empty for the built-in illustration)", type: "image" },
+  ],
+  stats: [...heading, { name: "items", label: "Statistics", type: "list", itemLabel: "Statistic", fields: [
+    { name: "value", label: "Value (e.g. 500+)", type: "text" },
+    { name: "label", label: "Label", type: "text" },
+  ] }],
+  trust_strip: [{ name: "title", label: "Title", type: "text" }, { name: "items", label: "Items", type: "strings" }],
+  card_grid: [
+    ...heading,
+    { name: "columns", label: "Columns", type: "select", options: [{ value: "2", label: "2" }, { value: "3", label: "3" }, { value: "4", label: "4" }] },
+    { name: "items", label: "Cards", type: "list", itemLabel: "Card", fields: [
+      { name: "title", label: "Title", type: "text" },
+      { name: "icon", label: "Icon", type: "icon" },
+      { name: "text", label: "Text", type: "textarea" },
+      { name: "link", label: "Link (optional)", type: "cta" },
+    ] },
+  ],
+  pricing: [...heading, { name: "plans", label: "Plans", type: "list", itemLabel: "Plan", fields: [
+    { name: "name", label: "Plan name", type: "text" },
+    { name: "price", label: "Price (e.g. $299)", type: "text" },
+    { name: "period", label: "Period (e.g. /month)", type: "text" },
+    { name: "description", label: "Short description", type: "text" },
+    { name: "badge", label: "Badge (e.g. Most Popular)", type: "text" },
+    { name: "highlighted", label: "Highlight this plan", type: "boolean" },
+    { name: "features", label: "Features", type: "strings" },
+    { name: "cta", label: "Main button", type: "cta" },
+    { name: "secondaryCta", label: "Secondary link", type: "cta" },
+  ] }],
+  pricing_table: [
+    ...heading,
+    { name: "plans", label: "Plans (columns)", type: "list", itemLabel: "Plan", fields: [
+      { name: "name", label: "Name", type: "text" },
+      { name: "price", label: "Price", type: "text" },
+      { name: "period", label: "Period", type: "text" },
+      { name: "highlighted", label: "Highlight column", type: "boolean" },
+      { name: "cta", label: "Button", type: "cta" },
+    ] },
+    { name: "rows", label: "Feature rows", type: "list", itemLabel: "Row", fields: [
+      { name: "feature", label: "Feature", type: "text" },
+      { name: "values", label: "Values per plan (one per line; use yes / no for ✓ / –)", type: "strings" },
+    ] },
+  ],
+  process: [...heading, { name: "steps", label: "Steps", type: "list", itemLabel: "Step", fields: [
+    { name: "title", label: "Title", type: "text" },
+    { name: "text", label: "Text", type: "textarea" },
+  ] }],
+  testimonials: [...heading, { name: "items", label: "Testimonials", type: "list", itemLabel: "Testimonial", fields: [
+    { name: "quote", label: "Quote", type: "textarea" },
+    { name: "name", label: "Name", type: "text" },
+    { name: "role", label: "Role / company", type: "text" },
+    { name: "rating", label: "Rating (1–5)", type: "number" },
+  ] }],
+  case_studies: [...heading, { name: "items", label: "Case studies", type: "list", itemLabel: "Case study", fields: [
+    { name: "client", label: "Client", type: "text" },
+    { name: "industry", label: "Industry", type: "text" },
+    { name: "result", label: "Headline result", type: "text" },
+    { name: "challenge", label: "Challenge", type: "textarea" },
+    { name: "metrics", label: "Metrics", type: "list", itemLabel: "Metric", fields: [
+      { name: "label", label: "Label", type: "text" },
+      { name: "value", label: "Value", type: "text" },
+    ] },
+    { name: "link", label: "Link (optional)", type: "cta" },
+  ] }],
+  faq: [...heading, { name: "items", label: "Questions", type: "list", itemLabel: "Question", fields: [
+    { name: "question", label: "Question", type: "text" },
+    { name: "answer", label: "Answer", type: "textarea" },
+  ] }],
+  cta: [
+    { name: "title", label: "Title", type: "text" },
+    { name: "text", label: "Text", type: "textarea" },
+    { name: "ctas", label: "Buttons", type: "list", itemLabel: "Button", fields: [
+      { name: "label", label: "Text", type: "text" },
+      { name: "url", label: "Link", type: "url" },
+      { name: "variant", label: "Style", type: "select", options: [
+        { value: "secondary", label: "Secondary (amber)" }, { value: "primary", label: "Primary" }, { value: "whatsapp", label: "WhatsApp" }, { value: "outline", label: "Outline" },
+      ] },
+    ] },
+  ],
+  rich_text: [
+    ...heading,
+    { name: "html", label: "Content", type: "html" },
+    { name: "image", label: "Side image (optional)", type: "image" },
+    { name: "imagePosition", label: "Image position", type: "select", options: [{ value: "right", label: "Right" }, { value: "left", label: "Left" }] },
+  ],
+  tools: [...heading, { name: "limit", label: "Number of tools to show", type: "number" }, { name: "cta", label: "Button", type: "cta" }],
+  offers: [{ name: "title", label: "Internal title", type: "text", help: "Shows all active offers placed on the homepage (manage them in Offers & Promotions)." }],
+  blog_feed: [...heading, { name: "limit", label: "Number of posts", type: "number" }, { name: "featuredOnly", label: "Featured posts only", type: "boolean" }, { name: "cta", label: "Button", type: "cta" }],
+  contact_form: [...heading, { name: "services", label: "Service options", type: "strings" }, { name: "showContactDetails", label: "Show contact details next to the form", type: "boolean" }],
+};
+
+export const STYLE_FIELDS: Field[] = [
+  { name: "background", label: "Background", type: "select", options: [
+    { value: "white", label: "White" }, { value: "surface", label: "Light grey" }, { value: "primary-soft", label: "Light teal" },
+    { value: "primary", label: "Brand (dark teal)" }, { value: "dark", label: "Dark" },
+  ] },
+  { name: "paddingY", label: "Spacing", type: "select", options: [{ value: "md", label: "Normal" }, { value: "sm", label: "Compact" }, { value: "lg", label: "Large" }] },
+];
+
+/** Normalises editor values into the shapes components expect (e.g. columns as number, yes/no → booleans). */
+export function normalizeSectionData(type: SectionType, data: Record<string, unknown>) {
+  const d = { ...data };
+  if (type === "card_grid" && d.columns) d.columns = Number(d.columns);
+  if (type === "pricing_table" && Array.isArray(d.rows)) {
+    d.rows = (d.rows as { feature: string; values: (string | boolean)[] }[]).map((r) => ({
+      ...r,
+      values: (r.values ?? []).map((v) => (v === "yes" || v === true ? true : v === "no" || v === false ? false : v)),
+    }));
+  }
+  return d;
+}
+
+/** Inverse of normalize for editing (booleans → yes/no). */
+export function denormalizeSectionData(type: SectionType, data: Record<string, unknown>) {
+  const d = { ...data };
+  if (type === "card_grid" && d.columns) d.columns = String(d.columns);
+  if (type === "pricing_table" && Array.isArray(d.rows)) {
+    d.rows = (d.rows as { feature: string; values: (string | boolean)[] }[]).map((r) => ({
+      ...r,
+      values: (r.values ?? []).map((v) => (v === true ? "yes" : v === false ? "no" : v)),
+    }));
+  }
+  return d;
+}

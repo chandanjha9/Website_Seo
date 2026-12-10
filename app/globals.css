@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens extracted from the reference (see DEVELOPMENT_PROGRESS.md §1.4).
+ * The brand colours are CSS variables so Admin → Website Settings can override them at runtime
+ * (the root layout injects :root { --brand-*: … } from website_settings.branding).
+ */
+:root {
+  --brand-primary: #1ea8aa;
+  --brand-primary-dark: #2a7366;
+  --brand-accent: #f55925;
+  --brand-accent-hover: #ff7a55;
+  --brand-secondary: #ffa800;
+  --brand-dark: #262d37;
+}
+
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-deep: #0e9488;
+  --color-primary-soft: #e6f6f4;
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-secondary: var(--brand-secondary);
+  --color-dark: var(--brand-dark);
+  --color-ink: #111827;
+  --color-body: #4b5563;
+  --color-muted: #5e6f69;
+  --color-surface: #f9f9f9;
+  --color-paper: #f6f4ef;
+  --color-line: #e5e7eb;
+  --color-success: #079455;
+  --color-whatsapp: #25d366;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(16 24 40 / 0.05), 0 18px 40px -16px rgb(16 24 40 / 0.22);
+}
+
+/* Base styles live in @layer base so Tailwind utilities (e.g. text-white on headings) override them. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    color: var(--color-body);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Accent words in headings: *word* → <em class="accent"> */
+.accent {
+  font-style: normal;
+  color: var(--color-primary);
+}
+
+.container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Rich text from the CMS */
+.prose-cms {
+  color: var(--color-body);
+}
+.prose-cms > * + * {
+  margin-top: 1em;
+}
+.prose-cms h2 {
+  font-size: 1.5rem;
+  margin-top: 1.8em;
+}
+.prose-cms h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5em;
+}
+.prose-cms ul,
+.prose-cms ol {
+  padding-left: 1.4em;
+}
+.prose-cms ul {
+  list-style: disc;
+}
+.prose-cms ol {
+  list-style: decimal;
+}
+.prose-cms li + li {
+  margin-top: 0.4em;
+}
+.prose-cms li::marker {
+  color: var(--color-primary);
+}
+.prose-cms a {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-cms code {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose-cms strong {
+  color: var(--color-ink);
+}
+
+/* Entrance animation (respects reduced motion) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Form controls (components layer → utilities like pr-11 still win) */
+@layer components {
+.input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+.label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-bottom: 0.35rem;
+}
+}
