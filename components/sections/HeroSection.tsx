@@ -165,20 +165,24 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
 /** Glass stats bar over the hero video: big white numbers with the "+"/"%" suffix in brand orange. */
 function HeroStatsBar({ items }: { items: { value: string; label: string }[] }) {
   return (
-    <dl className="animate-fade-up mx-auto mt-12 grid max-w-6xl grid-cols-2 overflow-hidden rounded-2xl border border-white/15 bg-[rgb(17_24_33/0.72)] shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md [animation-delay:200ms] md:mt-16 md:flex md:divide-x md:divide-white/15 [&>*:last-child:nth-child(odd)]:col-span-2">
-      {items.map((s) => {
-        const [, num, suffix] = s.value.match(/^(.*?)([+%×x]*)$/) ?? [s.value, s.value, ""];
-        return (
-          <div key={s.label} className="flex flex-1 flex-col items-center justify-center px-4 py-4 text-center md:py-5">
-            <dt className="sr-only">{s.label}</dt>
-            <dd className="text-[1.7rem] font-bold leading-none text-white md:text-[1.9rem]">
-              {num}
-              {suffix && <span className="text-accent">{suffix}</span>}
-            </dd>
-            <dd className="mt-1.5 text-[0.82rem] text-white/80">{s.label}</dd>
-          </div>
-        );
-      })}
-    </dl>
+    // Brand styling: teal glass panel, teal→orange accent line, mono numbers like the site's other stats.
+    <div className="animate-fade-up relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[var(--radius-card)] border border-primary/40 bg-primary-dark/60 shadow-[0_24px_60px_-24px_rgb(8_47_48/0.9)] backdrop-blur-md [animation-delay:200ms] md:mt-16">
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-primary to-accent" />
+      <dl className="grid grid-cols-2 md:flex md:divide-x md:divide-white/15 [&>*:last-child:nth-child(odd)]:col-span-2">
+        {items.map((s) => {
+          const [, num, suffix] = s.value.match(/^(.*?)([+%×x]*)$/) ?? [s.value, s.value, ""];
+          return (
+            <div key={s.label} className="group flex flex-1 flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-white/5 md:py-6">
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="font-mono text-[1.75rem] font-medium leading-none tracking-tight text-white md:text-[2.1rem]">
+                {num}
+                {suffix && <span className="text-secondary">{suffix}</span>}
+              </dd>
+              <dd className="mt-2 text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-soft/85">{s.label}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
   );
 }
