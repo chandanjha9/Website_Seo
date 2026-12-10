@@ -36,7 +36,7 @@ export const seedSettings: WebsiteSettings = {
     ],
   },
   topBar: {
-    enabled: true,
+    enabled: false,
     text: "Get a free SEO audit of your website — results within 1 business day",
   },
   headerCtas: [
