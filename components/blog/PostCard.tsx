@@ -28,7 +28,7 @@ export function PostCard({ post, category }: { post: BlogPost; category?: BlogCa
           <Link href={`/blog/${post.slug}`} className="hover:text-primary-dark">{post.title}</Link>
         </h3>
         <p className="mt-2 line-clamp-3 flex-1 text-[0.93rem] text-muted">{post.excerpt}</p>
-        <Link href={`/blog/${post.slug}`} className="mt-4 text-sm font-semibold text-accent">Read article →</Link>
+        <Link href={`/blog/${post.slug}`} className="mt-4 text-sm font-semibold text-accent">Read article<span className="sr-only">: {post.title}</span> →</Link>
       </div>
     </article>
   );

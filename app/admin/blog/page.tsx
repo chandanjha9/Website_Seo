@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { safeSearch } from "@/lib/admin/search";
 import { Plus } from "lucide-react";
 import { requirePage } from "@/lib/auth/dal";
 import { serverClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ const PER = 20;
 export default async function BlogAdmin(props: PageProps<"/admin/blog">) {
   const staff = await requirePage("blog.view");
   const sp = await props.searchParams;
-  const q = typeof sp.q === "string" ? sp.q.trim().replace(/[%,()]/g, "") : "";
+  const q = safeSearch(sp.q);
   const status = typeof sp.status === "string" && ["draft", "scheduled", "published"].includes(sp.status) ? sp.status : "";
   const page = Math.max(1, Number(sp.page) || 1);
   const db = await serverClient();

@@ -74,6 +74,7 @@ let inquiryId = null;
 await step("inquiry is saved even though Telegram fails; failure is queued + logged", async () => {
   const v = await ctx.newPage();
   await v.goto(BASE + "/contact");
+  await v.waitForTimeout(2500); // humans take > 2 s; faster submits are flagged as spam
   await v.fill("#f-name", "QA Visitor");
   await v.fill("#f-email", QA_EMAIL);
   await v.fill("#f-message", "Phase 6 automated test inquiry, please ignore.");
@@ -148,5 +149,7 @@ if (inquiryId) {
   const { data: ob } = await svc.from("notification_outbox").select("id").eq("entity_id", inquiryId);
   for (const o of ob ?? []) { await svc.from("notification_logs").delete().eq("outbox_id", o.id); await svc.from("notification_outbox").delete().eq("id", o.id); }
 }
+await svc.from("inquiries").delete().eq("email", QA_EMAIL);
 console.log(results.join("\n"));
 console.log(`\n${results.filter((r) => r.startsWith("PASS")).length}/${results.length} passed`);
+process.exitCode = results.every((r) => r.startsWith("PASS")) ? 0 : 1;

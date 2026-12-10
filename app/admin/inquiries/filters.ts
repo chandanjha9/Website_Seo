@@ -1,3 +1,4 @@
+import { safeSearch } from "@/lib/admin/search";
 import { INQUIRY_STATUSES } from "@/lib/inquiries/schema";
 
 /** Shared by the list page and the CSV export so both apply identical filters. */
@@ -5,7 +6,7 @@ export function parseInquiryFilters(sp: Record<string, string | string[] | undef
   const str = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string).trim() : "");
   const date = (k: string) => (/^\d{4}-\d{2}-\d{2}$/.test(str(k)) ? str(k) : "");
   return {
-    q: str("q").replace(/[%,()]/g, "").slice(0, 100),
+    q: safeSearch(sp.q),
     status: (INQUIRY_STATUSES as readonly string[]).includes(str("status")) ? str("status") : "",
     from: date("from"),
     to: date("to"),

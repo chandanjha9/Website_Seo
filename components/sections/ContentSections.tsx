@@ -62,7 +62,7 @@ export function CardGridBlock({ section }: { section: CardGridSection }) {
             <p className="mt-2 flex-1 text-[0.94rem] text-muted">{item.text}</p>
             {item.link && (
               <Link href={item.link.url} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:gap-2.5 transition-all">
-                {item.link.label} <ArrowRight className="size-4" aria-hidden="true" />
+                {item.link.label}<span className="sr-only"> about {item.title}</span> <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             )}
           </article>
@@ -199,7 +199,7 @@ export function TestimonialsBlock({ section }: { section: TestimonialsSection })
           <figure key={i} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[var(--shadow-card)]">
             <Quote className="size-8 text-primary/30" aria-hidden="true" />
             {t.rating && (
-              <div className="mt-3 flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
+              <div className="mt-3 flex gap-0.5" role="img" aria-label={`${t.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }, (_, s) => (
                   <Star key={s} className={cn("size-4", s < t.rating! ? "fill-secondary text-secondary" : "text-line")} aria-hidden="true" />
                 ))}
@@ -245,7 +245,7 @@ export function CaseStudiesBlock({ section }: { section: CaseStudiesSection }) {
               </dl>
               {c.link && (
                 <Link href={c.link.url} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                  {c.link.label} <ArrowRight className="size-4" aria-hidden="true" />
+                  {c.link.label}<span className="sr-only"> — {c.client} case study</span> <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               )}
             </div>

@@ -104,3 +104,10 @@ test("slug generator", () => {
   assert.equal(slugify("Café & Bakery", { removeStop: false, maxLength: 60, separator: "_" }), "cafe_and_bakery");
   assert.ok(slugify("a".repeat(30) + " " + "b".repeat(40), { removeStop: false, maxLength: 50, separator: "-" }).length <= 50);
 });
+
+test("admin search input is stripped of PostgREST/LIKE control characters", async () => {
+  const { safeSearch } = await import("../../lib/admin/search");
+  assert.equal(safeSearch(String.raw`a%b,c(d)"e\f*g:h_i`), "abcdefghi");
+  assert.equal(safeSearch(42), "");
+  assert.equal(safeSearch("x".repeat(500)).length, 100);
+});

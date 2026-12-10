@@ -255,3 +255,4 @@ await step("sign out ends the session", async () => {
 await browser.close();
 console.log(results.join("\n"));
 console.log(`\n${results.filter((r) => r.startsWith("PASS")).length}/${results.length} passed; browser errors: ${errors.length ? errors.slice(0, 3).join(" | ") : "none"}`);
+process.exitCode = results.every((r) => r.startsWith("PASS")) ? 0 : 1;

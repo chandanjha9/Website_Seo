@@ -10,7 +10,9 @@ const EMAIL = "qa-visitor@rankvista-qa.dev";
 const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const b = await chromium.launch({ channel: "msedge" });
 const out = [];
-const rows = async () => (await svc.from("inquiries").select("number, status, spam_reason, website, service, phone, source_page").eq("email", EMAIL).order("created_at")).data ?? [];
+await svc.from("inquiries").delete().eq("email", EMAIL); // start clean (other suites use the same QA address)
+const startedAt = new Date().toISOString();
+const rows = async () => (await svc.from("inquiries").select("number, status, spam_reason, website, service, phone, source_page").eq("email", EMAIL).gte("created_at", startedAt).order("created_at")).data ?? [];
 try {
   // 1) normal contact form
   let p = await b.newPage();

@@ -33,7 +33,9 @@ export async function convertToClient(id: string): Promise<ActionResult<{ id?: s
     const q = row(await db.from("inquiries").select("*").eq("id", id).maybeSingle(), "Inquiry");
     let clientId = q.client_id as string | null;
     if (!clientId) {
-      const existing = (await db.from("clients").select("id").ilike("email", q.email).maybeSingle()).data;
+      // Escape LIKE wildcards so the email is matched literally (case-insensitive).
+      const literal = String(q.email).replace(/[%_\\]/g, (c) => `\\${c}`);
+      const existing = (await db.from("clients").select("id").ilike("email", literal).limit(1).maybeSingle()).data;
       clientId = existing?.id ?? null;
     }
     if (!clientId) {

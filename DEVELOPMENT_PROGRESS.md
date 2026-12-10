@@ -10,7 +10,8 @@
 | 4. Admin Dashboard | **Complete. Waiting for review** (2026-12-10). Supabase integration (Phase 5) was also done, since the admin panel needs it |
 | 5. Supabase Integration | **Complete** (done together with Phase 4) |
 | 6. Integrations | **Complete. Waiting for review** (2026-12-10) |
-| 7–8 | Not started |
+| 7. Testing | **Complete** (2026-12-10). See [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md) |
+| 8. Final Delivery | Not started |
 
 ---
 
@@ -384,3 +385,13 @@ npm run build && npm start
 
 ### Known notes
 - `node-html-parser` pulls in `css-what`, which has a moderate advisory (deeply nested *selector* strings). It's not exploitable here: we only use fixed selectors and never parse user-supplied selectors.
+
+---
+
+## Phase 7: Testing (complete, 2026-12-10)
+See **docs/TESTING_REPORT.md**. Highlights:
+- **10 bugs found and fixed**, including client-reported lost inquiries (autofill filled the honeypot), 500s after publishing, logouts after form actions, and form input lost on validation errors.
+- Test totals: unit 12 · RLS public 14 · RLS every role 138 · app role routes 192 · admin flow 30 · Phase 6 flow 12 · inquiry flow 7 · responsive 60 · scheduling 6 (all passing). Lighthouse: SEO 100, performance 95–100, accessibility 96, best practices 100.
+- New feature (client request): hero website box opens **/get-started** with the URL pre-filled; new admin-editable **project_form** section (migration 6).
+- Commands: `npm test`, `npm run test:security`, `npm run test:e2e [-- --slow]`.
+- Open decision: brand colour contrast (WCAG AA). The reference colours were kept; accessible variants are suggested in the report.

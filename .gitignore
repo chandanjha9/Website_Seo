@@ -48,3 +48,6 @@ next-env.d.ts
 # supabase cli local state
 supabase/.temp/
 supabase/.branches/
+
+# test artefacts
+/test-results

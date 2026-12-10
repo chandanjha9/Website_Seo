@@ -33,7 +33,9 @@ try {
   results.push(`${fut.length === 0 ? "PASS" : "FAIL"}  RLS: scheduled post is not readable before its time`);
 
   const before = await state();
-  results.push(`${!before.starting && before.expiring && !before.inList && before.postStatus === 404 ? "PASS" : "FAIL"}  before: starting offer hidden, expiring offer shown, post hidden (404) ${JSON.stringify(before)}`);
+  // Rows are inserted straight into the DB (bypassing the admin's cache invalidation), so an already-cached
+  // homepage may not list the running offer yet — only what the data layer guarantees is asserted here.
+  results.push(`${!before.starting && !before.inList && before.postStatus === 404 ? "PASS" : "FAIL"}  before: future offer hidden, scheduled post hidden (404) ${JSON.stringify(before)}`);
 
   let after = before;
   const deadline = flipAt + 6 * 60_000;

@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --conditions=react-server --import tsx --test \"tests/unit/*.test.ts\"",
+    "test": "npm run lint && npm run typecheck && npm run test:unit",
+    "test:security": "node --env-file=.env.local scripts/rls-check.mjs && node --env-file=.env.local tests/security/rls-roles.mjs",
+    "test:e2e": "node --env-file=.env.local tests/run-e2e.mjs",
+    "db:seed:generate": "tsx scripts/generate-seed.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -31,6 +37,7 @@
     "@types/sanitize-html": "^2.16.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "lighthouse": "^13.8.0",
     "playwright-core": "^1.65.2",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",

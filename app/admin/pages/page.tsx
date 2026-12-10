@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { safeSearch } from "@/lib/admin/search";
 import { Plus } from "lucide-react";
 import { requirePage } from "@/lib/auth/dal";
 import { serverClient } from "@/lib/supabase/server";
@@ -10,10 +11,10 @@ export const metadata = { title: "Pages" };
 export default async function PagesList(props: PageProps<"/admin/pages">) {
   const staff = await requirePage("pages.view");
   const sp = await props.searchParams;
-  const q = typeof sp.q === "string" ? sp.q.trim() : "";
+  const q = safeSearch(sp.q);
   const db = await serverClient();
   let query = db.from("pages").select("id, title, slug, template, status, is_enabled, draft_updated_at, updated_at, published_at").order("sort_order").order("slug");
-  if (q) query = query.or(`title.ilike.%${q.replace(/[%,()]/g, "")}%,slug.ilike.%${q.replace(/[%,()]/g, "")}%`);
+  if (q) query = query.or(`title.ilike.%${q}%,slug.ilike.%${q}%`);
   const { data: pages, error } = await query;
 
   return (

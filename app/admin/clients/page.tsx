@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { safeSearch } from "@/lib/admin/search";
 import { Plus } from "lucide-react";
 import { requirePage } from "@/lib/auth/dal";
 import { serverClient } from "@/lib/supabase/server";
@@ -11,7 +12,7 @@ const STATUSES = ["lead", "active", "paused", "completed", "churned"];
 export default async function ClientsPage(props: PageProps<"/admin/clients">) {
   const staff = await requirePage("clients.view");
   const sp = await props.searchParams;
-  const q = typeof sp.q === "string" ? sp.q.trim().replace(/[%,()]/g, "") : "";
+  const q = safeSearch(sp.q);
   const status = typeof sp.status === "string" && STATUSES.includes(sp.status) ? sp.status : "";
   const page = Math.max(1, Number(sp.page) || 1);
   const db = await serverClient();
