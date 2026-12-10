@@ -73,6 +73,13 @@ const home: Page = {
         ctas: [],
         urlForm: { enabled: true, placeholder: "yourwebsite.com", buttonLabel: "Show Me What I'm Missing", targetPage: "/get-started" },
         backgroundVideo: { url: "/videos/hero-720.mp4", mobileUrl: "/videos/hero-480.mp4", poster: "/videos/hero-poster.jpg" },
+        stats: [
+          { value: "10+", label: "Years of experience" },
+          { value: "500+", label: "Projects delivered" },
+          { value: "1M+", label: "Keywords ranked" },
+          { value: "95%", label: "Client retention" },
+          { value: "24h", label: "Response time" },
+        ],
         image: null,
         note: "Reply within 1 business day",
         highlights: ["Transparent monthly reporting", "No long-term lock-in", "Dedicated account manager"],
@@ -81,7 +88,7 @@ const home: Page = {
     {
       id: id(),
       type: "stats",
-      isEnabled: true,
+      isEnabled: false,
       sortOrder: 0,
       style: { background: "white" },
       data: {

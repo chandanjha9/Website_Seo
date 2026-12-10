@@ -53,6 +53,10 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
       { name: "mobileUrl", label: "Smaller video for phones (optional)", type: "text", placeholder: "/videos/hero-480.mp4" },
       { name: "poster", label: "Poster image shown while the video loads", type: "text", placeholder: "/videos/hero-poster.jpg" },
     ] },
+    { name: "stats", label: "Stats bar over the video (e.g. 10+ / Years of experience)", type: "list", itemLabel: "Stat", fields: [
+      { name: "value", label: "Value (a trailing + or % is shown in orange)", type: "text" },
+      { name: "label", label: "Label", type: "text" },
+    ] },
   ],
   stats: [...heading, { name: "items", label: "Statistics", type: "list", itemLabel: "Statistic", fields: [
     { name: "value", label: "Value (e.g. 500+)", type: "text" },

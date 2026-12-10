@@ -148,6 +148,8 @@ export type HeroSection = SectionBase<
     urlForm?: { enabled: boolean; placeholder: string; buttonLabel: string; targetPage: string };
     /** Full-width background video behind the hero text (replaces the side image/illustration). */
     backgroundVideo?: { url: string; mobileUrl?: string; poster?: string } | null;
+    /** Stats bar shown over the background video (e.g. 10+ Years of experience). */
+    stats?: { value: string; label: string }[];
   }
 >;
 

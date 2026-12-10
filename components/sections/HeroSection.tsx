@@ -115,15 +115,15 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
   const v = d.backgroundVideo!;
   const phone = ctx.settings.contact.phone;
   return (
-    <section className="relative isolate flex min-h-[620px] items-center overflow-hidden py-20 text-white md:min-h-[680px] md:py-28">
+    <section className="relative isolate flex min-h-[640px] flex-col justify-center overflow-hidden pb-8 pt-16 text-white md:min-h-[min(56.25vw,880px)] md:pt-24">
       <HeroVideo url={v.url} mobileUrl={v.mobileUrl} poster={v.poster} />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-dark/75 via-dark/60 to-dark/80" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(8_47_48/0.82)_0%,rgb(19_78_74/0.62)_45%,rgb(17_24_33/0.88)_100%)]" />
       <div className="container-site">
         <div className="animate-fade-up mx-auto flex max-w-4xl flex-col items-center text-center">
           {d.eyebrow && (
             <p className="mb-5 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[0.8rem] font-medium text-white backdrop-blur">{d.eyebrow}</p>
           )}
-          <h1 className="text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:text-secondary">
+          <h1 className="text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:!text-accent">
             <Accent text={d.title} />
           </h1>
           <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/85">{d.description}</p>
@@ -131,7 +131,7 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
             <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
               {d.highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2 text-[0.93rem] text-white/90">
-                  <CheckCircle2 className="size-[18px] text-secondary" aria-hidden="true" /> {h}
+                  <CheckCircle2 className="size-[18px] text-accent" aria-hidden="true" /> {h}
                 </li>
               ))}
             </ul>
@@ -156,7 +156,29 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
             </p>
           )}
         </div>
+        {d.stats && d.stats.length > 0 && <HeroStatsBar items={d.stats} />}
       </div>
     </section>
+  );
+}
+
+/** Glass stats bar over the hero video: big white numbers with the "+"/"%" suffix in brand orange. */
+function HeroStatsBar({ items }: { items: { value: string; label: string }[] }) {
+  return (
+    <dl className="animate-fade-up mx-auto mt-12 grid max-w-6xl grid-cols-2 overflow-hidden rounded-2xl border border-white/15 bg-[rgb(17_24_33/0.72)] shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md [animation-delay:200ms] md:mt-16 md:flex md:divide-x md:divide-white/15 [&>*:last-child:nth-child(odd)]:col-span-2">
+      {items.map((s) => {
+        const [, num, suffix] = s.value.match(/^(.*?)([+%×x]*)$/) ?? [s.value, s.value, ""];
+        return (
+          <div key={s.label} className="flex flex-1 flex-col items-center justify-center px-4 py-4 text-center md:py-5">
+            <dt className="sr-only">{s.label}</dt>
+            <dd className="text-[1.7rem] font-bold leading-none text-white md:text-[1.9rem]">
+              {num}
+              {suffix && <span className="text-accent">{suffix}</span>}
+            </dd>
+            <dd className="mt-1.5 text-[0.82rem] text-white/80">{s.label}</dd>
+          </div>
+        );
+      })}
+    </dl>
   );
 }
