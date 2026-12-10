@@ -51,3 +51,6 @@ supabase/.branches/
 
 # test artefacts
 /test-results
+
+# original source media (compressed copies live in /public/videos)
+/New folder/

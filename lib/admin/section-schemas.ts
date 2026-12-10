@@ -47,7 +47,12 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
       { name: "targetPage", label: "Opens this page (website is pre-filled there)", type: "text", placeholder: "/get-started" },
     ] },
     { name: "note", label: "Small note under the buttons (phone number is added automatically when the URL box is on)", type: "text" },
-    { name: "image", label: "Hero image (leave empty for the built-in illustration)", type: "image" },
+    { name: "image", label: "Side image (used only when no background video; empty = built-in illustration)", type: "image" },
+    { name: "backgroundVideo", label: "Background video (plays muted on loop behind the text)", type: "group", fields: [
+      { name: "url", label: "Video URL (MP4) — leave empty for no video", type: "text", placeholder: "/videos/hero-720.mp4" },
+      { name: "mobileUrl", label: "Smaller video for phones (optional)", type: "text", placeholder: "/videos/hero-480.mp4" },
+      { name: "poster", label: "Poster image shown while the video loads", type: "text", placeholder: "/videos/hero-poster.jpg" },
+    ] },
   ],
   stats: [...heading, { name: "items", label: "Statistics", type: "list", itemLabel: "Statistic", fields: [
     { name: "value", label: "Value (e.g. 500+)", type: "text" },

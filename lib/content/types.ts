@@ -146,6 +146,8 @@ export type HeroSection = SectionBase<
     highlights?: string[];
     /** Optional "enter your website" box; submitting opens targetPage?website=… */
     urlForm?: { enabled: boolean; placeholder: string; buttonLabel: string; targetPage: string };
+    /** Full-width background video behind the hero text (replaces the side image/illustration). */
+    backgroundVideo?: { url: string; mobileUrl?: string; poster?: string } | null;
   }
 >;
 

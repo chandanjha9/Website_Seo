@@ -72,6 +72,7 @@ const home: Page = {
           "From Google rankings to AI answers in ChatGPT and Gemini, we build search visibility that turns into qualified leads and measurable revenue.",
         ctas: [],
         urlForm: { enabled: true, placeholder: "yourwebsite.com", buttonLabel: "Show Me What I'm Missing", targetPage: "/get-started" },
+        backgroundVideo: { url: "/videos/hero-720.mp4", mobileUrl: "/videos/hero-480.mp4", poster: "/videos/hero-poster.jpg" },
         image: null,
         note: "Reply within 1 business day",
         highlights: ["Transparent monthly reporting", "No long-term lock-in", "Dedicated account manager"],

@@ -5,9 +5,11 @@ import { Accent } from "@/components/ui/Accent";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SectionShell, type SectionContext } from "./shared";
 import { HeroUrlForm } from "./HeroUrlForm";
+import { HeroVideo } from "./HeroVideo";
 
 export function HeroSection({ section, ctx }: { section: T; ctx: SectionContext }) {
   const d = section.data;
+  if (d.backgroundVideo?.url) return <VideoHero section={section} ctx={ctx} />;
   return (
     <SectionShell style={{ paddingY: "lg", ...section.style }} className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full bg-primary/10 blur-3xl" />
@@ -104,5 +106,57 @@ function HeroIllustration() {
         <p className="font-semibold">Found everywhere</p>
       </div>
     </div>
+  );
+}
+
+/** Hero with a full-bleed background video; content centred in white over a dark overlay. */
+function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
+  const d = section.data;
+  const v = d.backgroundVideo!;
+  const phone = ctx.settings.contact.phone;
+  return (
+    <section className="relative isolate flex min-h-[620px] items-center overflow-hidden py-20 text-white md:min-h-[680px] md:py-28">
+      <HeroVideo url={v.url} mobileUrl={v.mobileUrl} poster={v.poster} />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-dark/75 via-dark/60 to-dark/80" />
+      <div className="container-site">
+        <div className="animate-fade-up mx-auto flex max-w-4xl flex-col items-center text-center">
+          {d.eyebrow && (
+            <p className="mb-5 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[0.8rem] font-medium text-white backdrop-blur">{d.eyebrow}</p>
+          )}
+          <h1 className="text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:text-secondary">
+            <Accent text={d.title} />
+          </h1>
+          <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/85">{d.description}</p>
+          {d.highlights && d.highlights.length > 0 && (
+            <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              {d.highlights.map((h) => (
+                <li key={h} className="flex items-center gap-2 text-[0.93rem] text-white/90">
+                  <CheckCircle2 className="size-[18px] text-secondary" aria-hidden="true" /> {h}
+                </li>
+              ))}
+            </ul>
+          )}
+          {d.urlForm?.enabled && (
+            <div className="mt-8 flex w-full justify-center">
+              <HeroUrlForm placeholder={d.urlForm.placeholder || "yourwebsite.com"} buttonLabel={d.urlForm.buttonLabel || "Show Me What I'm Missing"} targetPage={d.urlForm.targetPage || "/get-started"} />
+            </div>
+          )}
+          {d.ctas.length > 0 && (
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              {d.ctas.map((c) => <CtaButton key={c.label} cta={c} size="lg" whatsappHref={ctx.whatsappHref} arrow={c.variant === "primary"} />)}
+            </div>
+          )}
+          {d.note && (
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-sm text-white/80">
+              <Clock className="size-4" aria-hidden="true" />
+              {d.urlForm?.enabled && phone && (
+                <>or call <a href={`tel:${phone.replace(/s/g, "")}`} className="font-semibold text-white underline underline-offset-4">{phone}</a> ·</>
+              )}{" "}
+              {d.note}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
