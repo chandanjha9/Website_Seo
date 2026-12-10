@@ -91,11 +91,13 @@ export function PricingBlock({ section, ctx }: { section: PricingSection; ctx: S
             )}
             <h3 className="text-xl">{p.name}</h3>
             {p.description && <p className="mt-1 text-sm text-muted">{p.description}</p>}
-            <p className="mt-5 flex items-baseline gap-1">
-              <span className="text-xs text-muted">Starts at</span>
-              <span className="font-mono text-[2.2rem] font-medium text-ink">{p.price}</span>
-              {p.period && <span className="text-sm text-muted">{p.period}</span>}
-            </p>
+            <div className="mt-5">
+              <span className="block text-xs font-medium uppercase tracking-wide text-muted">Starts at</span>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
+                <span className="whitespace-nowrap font-mono text-[clamp(1.6rem,2.3vw,2rem)] font-medium tracking-tight text-ink">{p.price}</span>
+                {p.period && <span className="text-sm text-muted">{p.period}</span>}
+              </p>
+            </div>
             <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
               {p.features.map((f) => (
                 <li key={f} className="flex gap-2 text-[0.93rem]">

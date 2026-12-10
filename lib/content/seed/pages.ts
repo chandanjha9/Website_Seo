@@ -116,10 +116,10 @@ const home: Page = {
         title: "Affordable plans for *every stage* of growth",
         subtitle: "Transparent monthly pricing. Pick a starting point — we customise every plan to your goals.",
         plans: [
-          { name: "SEO", price: "$299", period: "/month", description: "Organic growth on Google", features: ["Keyword research & mapping", "On-page optimisation", "Technical fixes", "Monthly reporting"], cta: { label: "View Plans", url: "/packages/seo-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
-          { name: "PPC", price: "$249", period: "/month", description: "Google & social ads management", features: ["Campaign setup", "Ad copy & A/B testing", "Conversion tracking", "Bid optimisation"], cta: { label: "View Plans", url: "/packages/ppc-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
-          { name: "AI SEO", price: "$399", period: "/month", description: "Visibility in AI answers", badge: "Most Popular", highlighted: true, features: ["AI visibility audit", "Entity & schema optimisation", "Answer-ready content", "LLM mention tracking"], cta: { label: "View Plans", url: "/services/ai-seo", variant: "primary" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
-          { name: "Digital Marketing", price: "$499", period: "/month", description: "Full-funnel growth", features: ["SEO + PPC + Social", "Content calendar", "Landing page CRO", "Dedicated strategist"], cta: { label: "View Plans", url: "/contact", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "SEO", price: "₹24,999", period: "/month", description: "Organic growth on Google", features: ["Keyword research & mapping", "On-page optimisation", "Technical fixes", "Monthly reporting"], cta: { label: "View Plans", url: "/packages/seo-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "PPC", price: "₹19,999", period: "/month", description: "Google & social ads management", features: ["Campaign setup", "Ad copy & A/B testing", "Conversion tracking", "Bid optimisation"], cta: { label: "View Plans", url: "/packages/ppc-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "AI SEO", price: "₹32,999", period: "/month", description: "Visibility in AI answers", badge: "Most Popular", highlighted: true, features: ["AI visibility audit", "Entity & schema optimisation", "Answer-ready content", "LLM mention tracking"], cta: { label: "View Plans", url: "/services/ai-seo", variant: "primary" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
+          { name: "Digital Marketing", price: "₹39,999", period: "/month", description: "Full-funnel growth", features: ["SEO + PPC + Social", "Content calendar", "Landing page CRO", "Dedicated strategist"], cta: { label: "View Plans", url: "/contact", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
         ],
       },
     },
@@ -334,12 +334,12 @@ const ppcPackages = servicePage({
     title: "Compare our *PPC plans*",
     subtitle: "Management fee only — ad spend is paid directly to the platforms.",
     plans: [
-      { name: "Starter", price: "$249", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
-      { name: "Growth", price: "$449", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
-      { name: "Scale", price: "$799", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+      { name: "Starter", price: "₹19,999", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+      { name: "Growth", price: "₹36,999", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
+      { name: "Scale", price: "₹64,999", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
     ],
     rows: [
-      { feature: "Monthly ad spend managed", values: ["Up to $2,000", "Up to $7,500", "Up to $20,000"] },
+      { feature: "Monthly ad spend managed", values: ["Up to ₹1,50,000", "Up to ₹6,00,000", "Up to ₹15,00,000"] },
       { feature: "Platforms", values: ["Google", "Google + Microsoft", "Google, Microsoft, Meta"] },
       { feature: "Campaign setup & structure", values: [true, true, true] },
       { feature: "Conversion tracking", values: [true, true, true] },
@@ -378,8 +378,8 @@ const seoPackages = servicePage({
     eyebrow: "Pricing",
     title: "Compare our *SEO plans*",
     plans: [
-      { name: "Local", price: "$299", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
-      { name: "Business", price: "$549", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
+      { name: "Local", price: "₹24,999", period: "/mo", cta: { label: "Get Started", url: "/contact", variant: "outline" } },
+      { name: "Business", price: "₹44,999", period: "/mo", highlighted: true, cta: { label: "Get Started", url: "/contact", variant: "primary" } },
       { name: "Enterprise", price: "Custom", cta: { label: "Contact Us", url: "/contact", variant: "outline" } },
     ],
     rows: [
