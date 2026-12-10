@@ -16,6 +16,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u("/blog"), priority: 0.6 },
     ...posts.map((p) => ({ url: u(`/blog/${p.slug}`), lastModified: p.publishedAt, priority: 0.6 })),
     { url: u("/tools"), priority: 0.7 },
-    ...tools.filter((t) => t.availability === "ready").map((t) => ({ url: u(`/tools/${t.slug}`), priority: 0.6 })),
+    ...tools.filter((t) => t.availability !== "requires_api").map((t) => ({ url: u(`/tools/${t.slug}`), priority: 0.6 })),
   ];
 }

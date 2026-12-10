@@ -1,6 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { processOutbox } from "@/lib/notifications/telegram";
 import { z } from "zod";
 import { inquirySchema } from "@/lib/inquiries/schema";
 import { RateLimitError, saveInquiry } from "@/lib/inquiries/store";
@@ -35,6 +37,9 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
   const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
   try {
     const saved = await saveInquiry(parsed.data, { ip, userAgent: h.get("user-agent") ?? "" });
+    // Send the Telegram alert after the response, so the visitor never waits on Telegram.
+    // If it fails, the outbox row stays queued for retry (cron / admin "Retry").
+    after(() => processOutbox(10).catch((e) => console.error("[telegram] outbox processing failed", e)));
     return { status: "success", id: `INQ-${saved.number}` };
   } catch (err) {
     if (err instanceof RateLimitError) {

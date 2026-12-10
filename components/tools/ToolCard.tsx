@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 
 const BADGE: Record<SeoTool["availability"], { label: string; cls: string } | null> = {
   ready: { label: "Free", cls: "bg-success/10 text-success" },
-  server: { label: "Coming soon", cls: "bg-secondary/15 text-[#9a6500]" },
+  server: { label: "Free", cls: "bg-success/10 text-success" },
   requires_api: { label: "Coming soon", cls: "bg-secondary/15 text-[#9a6500]" },
 };
 

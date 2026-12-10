@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, after, type NextRequest } from "next/server";
+import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { decideRoute, isMaintenanceOn } from "@/lib/routing/route-index";
 
@@ -86,6 +87,14 @@ export async function proxy(request: NextRequest) {
       const target = decision.destination.startsWith("/")
         ? new URL(decision.destination + request.nextUrl.search, request.url)
         : new URL(decision.destination);
+      if (decision.source) {
+        const source = decision.source;
+        // Count the hit after responding (never slows the redirect down).
+        after(async () => {
+          const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
+          await db.rpc("record_redirect_hit", { p_source: source });
+        });
+      }
       return NextResponse.redirect(target, decision.status);
     }
     case "not_found":

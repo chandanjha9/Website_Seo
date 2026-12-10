@@ -48,8 +48,8 @@ export const ADMIN_NAV: NavGroup[] = [
     items: [
       { label: "WhatsApp", href: "/admin/whatsapp", icon: "MessageCircle", permission: "whatsapp.manage" },
       { label: "Social Media", href: "/admin/social", icon: "Share2", permission: "social.manage" },
-      { label: "Telegram", href: "/admin/telegram", icon: "Send", permission: "telegram.manage", soon: "Phase 6" },
-      { label: "Notifications", href: "/admin/notifications", icon: "Bell", permission: "notifications.manage", soon: "Phase 6" },
+      { label: "Telegram", href: "/admin/telegram", icon: "Send", permission: "telegram.manage" },
+      { label: "Notifications", href: "/admin/notifications", icon: "Bell", permission: "notifications.manage" },
     ],
   },
   {
@@ -59,7 +59,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Roles & Permissions", href: "/admin/roles", icon: "ShieldCheck", permission: "roles.manage" },
       { label: "Website Settings", href: "/admin/settings", icon: "Settings", permission: "settings.manage" },
       { label: "Activity Logs", href: "/admin/activity", icon: "History", permission: "activity.view" },
-      { label: "Backup & Database", href: "/admin/backup", icon: "DatabaseBackup", permission: "backup.manage", soon: "Phase 6" },
+      { label: "Backup & Database", href: "/admin/backup", icon: "DatabaseBackup", permission: "backup.manage" },
     ],
   },
 ];

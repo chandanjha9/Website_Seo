@@ -60,7 +60,12 @@ await step("staff account is refused on the administrator login", async () => {
 });
 await step("staff account signs in on the staff login", async () => {
   await login(staffPage, "/staff-access", creds.staff);
-  await staffPage.waitForURL(/\/admin$/, { timeout: 45000 });
+  try {
+    await staffPage.waitForURL(/\/admin$/, { timeout: 45000 });
+  } catch {
+    const alerts = await staffPage.locator("[role=alert]").allInnerTexts().catch(() => []);
+    throw new Error(`still at ${staffPage.url()} · alert: ${alerts.join(" | ") || "none"}`);
+  }
 });
 await step("content editor sidebar hides Users / Roles / Inquiries", async () => {
   const nav = await staffPage.locator("aside nav").innerText();

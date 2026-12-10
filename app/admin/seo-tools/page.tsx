@@ -9,10 +9,10 @@ export default async function SeoToolsAdmin() {
   await requirePage("seo_tools.manage");
   const db = await serverClient();
   const { data } = await db.from("seo_tools").select("key, name, slug, category, availability, provider, is_enabled, daily_limit").order("sort_order");
-  const avail = { ready: <Badge color="green">working</Badge>, server: <Badge color="amber">server engine — Phase 6</Badge>, requires_api: <Badge color="blue">needs API key</Badge> } as const;
+  const avail = { ready: <Badge color="green">working</Badge>, server: <Badge color="green">working (server)</Badge>, requires_api: <Badge color="blue">needs API key</Badge> } as const;
   return (
     <>
-      <PageHeader title="SEO Tools Management" description="Show or hide tools on the public website. Tools that need a paid data provider stay in “coming soon” mode until a key is configured (Phase 6)." />
+      <PageHeader title="SEO Tools Management" description="Show or hide tools on the public website. Tools that need a paid data provider stay in “coming soon” mode until a provider key is configured. Daily limits are per visitor IP." />
       <Table head={["Tool", "Category", "Engine", "Provider", "Visible"]}>
         {(data ?? []).map((t) => (
           <tr key={t.key}>

@@ -8,7 +8,9 @@
 | 2. Project Architecture | **Complete. Waiting for approval.** See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (2026-12-10) |
 | 3. Frontend Design | **Complete (seed data). Waiting for review.** See §3 below (2026-12-10) |
 | 4. Admin Dashboard | **Complete. Waiting for review** (2026-12-10). Supabase integration (Phase 5) was also done, since the admin panel needs it |
-| 5–8 | Not started |
+| 5. Supabase Integration | **Complete** (done together with Phase 4) |
+| 6. Integrations | **Complete. Waiting for review** (2026-12-10) |
+| 7–8 | Not started |
 
 ---
 
@@ -315,3 +317,70 @@ npm run build && npm start
 - Redirect hit counts are not tracked yet.
 - Maintenance mode and new or removed slugs take effect within about 10 s (proxy cache).
 - The project region is Sydney; a Mumbai project would be faster for Indian visitors. It can be moved before go-live.
+
+---
+
+## Phase 6: Integrations (complete, 2026-12-10)
+
+### Telegram notifications
+- The bot token is stored in **Supabase Vault**, through `set_integration_secret()`, which requires `telegram.manage`.
+  - Staff only ever see "configured ✓". The value can be read only by the service role (`get_integration_secret()`).
+  - It never reaches the browser and is not kept in env files.
+- Flow:
+  1. The inquiry is inserted.
+  2. A DB trigger queues an outbox row in the **same transaction**, so the inquiry is never lost.
+  3. `after()` sends the alert once the visitor already has their response.
+  4. On failure, retries back off at 1/5/15/60/240 minutes, up to 6 attempts.
+- **No duplicates**: `UNIQUE(event, entity_id, channel)`, plus atomic claiming with `FOR UPDATE SKIP LOCKED` (`claim_notifications()`). Rows stuck in processing are released after 5 minutes.
+- Every attempt is written to `notification_logs`.
+- Admin → **Telegram**:
+  - Token field (write-only), chat ID, **Detect chat ID** (reads bot updates), **Send test message**, enable switch, remove token.
+  - Step-by-step @BotFather guide on the page.
+- Admin → **Notifications**: queue plus delivery log, "Retry N failed".
+- Retry worker `GET /api/cron/notifications` with `Authorization: Bearer $CRON_SECRET` (timing-safe comparison).
+  - Schedule it after deployment with Supabase pg_cron + pg_net, or any pinger.
+  - Each new inquiry also drains the queue.
+
+### Server-side SEO tools (live, no login)
+- Engine: `lib/tools/safe-fetch.ts`
+  - **SSRF-safe**: only http/https on ports 80/443.
+  - DNS answers are checked at connect time (blocks private, loopback, link-local, metadata, CGNAT and multicast; defeats DNS rebinding).
+  - Redirects are re-validated; 3 MB body cap; timeouts.
+- Tools:
+  - **Meta Tag Checker**: every meta, OG, Twitter and hreflang tag, with recommendations.
+  - **SEO Score Checker**: 23 weighted checks across meta, content, technical, social and performance, with a score ring.
+  - **Website SEO Audit**: crawls up to 15 pages; issues by severity (broken pages, missing or duplicate titles and descriptions, H1, thin content, noindex, alt text, slow pages, robots.txt, sitemap).
+  - **Broken Link Checker**: 8 pages and up to 150 links; status codes and where each link was found.
+  - **Sitemap Generator**: crawls up to 100 pages, skips noindex and non-canonical pages; copy or download the XML.
+  - **Page Speed**: Google PageSpeed Insights (lab metrics, real-user CrUX data, opportunities). Mobile or desktop.
+- API: `POST /api/tools/[tool]`, limited per IP per tool per day (limit set in Admin → SEO Tools; crawlers 20/day, others 50/day). Results are stored in `seo_audit_results`.
+- Paid-data tools (keyword research, backlinks, competitor analysis, rank tracking, AI assistant, AI visibility) still show an honest "coming soon / provider not configured" page. No fake data.
+
+### Other
+- **Redirect hit counter**: the proxy records hits after responding (`record_redirect_hit()`); the admin list shows Hits and Last hit.
+- **Backup**: JSON export (content / CRM / all) for `backup.manage`, logged in the activity log. There is no one-click restore by design: restores need approval.
+- WhatsApp, social links, GA4 and Search Console verification were already admin-managed (Phases 3–4).
+
+### Testing
+- SSRF checks: localhost, 127.0.0.1, 169.254.169.254, 10.x, 192.168.x, [::1], file://, :8080 and a DNS name that resolves to 127.0.0.1 are **all blocked**.
+- Real runs:
+  - Meta tags and score on example.com: correct (that page really has no H1).
+  - books.toscrape.com: audit of 15 pages in 3.3 s; 150 links checked with 0 broken; sitemap of 100 URLs.
+- `tests/e2e/phase6-flow.mjs`: **12/12 pass**, using a deliberately invalid bot token:
+  - Format validation; can't enable without a chat ID.
+  - Token stored in Vault and **not present in the page HTML**.
+  - Test message reports the rejected token.
+  - **Inquiry saved while Telegram failed** (HTTP 401 logged, retry scheduled); duplicate outbox row rejected; retry button works; remove token disables notifications.
+  - Backup JSON valid; public SEO score UI renders; redirect hit counter goes 0 → 1.
+- `tests/e2e/admin-flow.mjs` regression:
+  - Everything passed when run on its own.
+  - The 4 staff-login steps failed when it ran immediately after the Phase 6 suite. Suspected cause: Supabase sign-in rate limiting from repeated logins on one IP (not confirmed). The test now prints the page's alert text if it happens again.
+
+### Needs your input
+1. **PageSpeed API key (free).** Google currently rejects keyless requests ("quota reached"). Create a key at Google Cloud Console → APIs & Services → enable "PageSpeed Insights API" → Credentials → API key, then add `GOOGLE_PAGESPEED_API_KEY=` to `.env.local`.
+2. **Telegram bot.** Create it with @BotFather and set it up in Admin → Telegram (guide on the page).
+3. **CRON_SECRET.** Add a long random value to `.env.local`. The retry schedule is wired up at deployment (Phase 8).
+4. **Paid SEO data and AI tools** need a provider decision (e.g. DataForSEO, an LLM API) before they can be built.
+
+### Known notes
+- `node-html-parser` pulls in `css-what`, which has a moderate advisory (deeply nested *selector* strings). It's not exploitable here: we only use fixed selectors and never parse user-supplied selectors.

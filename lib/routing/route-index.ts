@@ -11,7 +11,7 @@ import { normalizePath } from "./redirects";
 
 export type RouteDecision =
   | { kind: "pass" }
-  | { kind: "redirect"; destination: string; status: 301 | 302 | 307 }
+  | { kind: "redirect"; destination: string; status: 301 | 302 | 307; source?: string }
   | { kind: "not_found" };
 
 interface Index {
@@ -84,7 +84,7 @@ export async function decideRoute(rawPath: string, now = Date.now()): Promise<Ro
   if (!idx) return { kind: "pass" };
 
   const rule = idx.redirects.get(path);
-  if (rule) return { kind: "redirect", destination: rule.destination, status: rule.status };
+  if (rule) return { kind: "redirect", destination: rule.destination, status: rule.status, source: path };
   if (STATIC_PATHS.has(path)) return { kind: "pass" };
 
   const parts = path.slice(1).split("/");

@@ -10,8 +10,9 @@ import { ToolCard } from "@/components/tools/ToolCard";
 import { KeywordDensityTool } from "@/components/tools/KeywordDensityTool";
 import { MetaDescriptionTool, MetaTitleTool } from "@/components/tools/MetaTools";
 import { RobotsTool, SchemaTool, SlugTool } from "@/components/tools/GeneratorTools";
+import { BrokenLinkTool, MetaTagCheckerTool, PageSpeedTool, SeoScoreTool, SiteAuditTool, SitemapGeneratorTool } from "@/components/tools/ServerTools";
 
-/** Tools that run fully in the browser today. Server/API tools are wired in Phase 6. */
+/** Working tools: browser-only generators + server-side analysers (/api/tools/[tool]). */
 const READY: Record<string, () => React.JSX.Element> = {
   "keyword-density-checker": KeywordDensityTool,
   "meta-title-generator": MetaTitleTool,
@@ -19,6 +20,12 @@ const READY: Record<string, () => React.JSX.Element> = {
   "url-slug-generator": SlugTool,
   "robots-txt-generator": RobotsTool,
   "schema-markup-generator": SchemaTool,
+  "meta-tag-checker": MetaTagCheckerTool,
+  "seo-score-checker": SeoScoreTool,
+  "website-seo-audit": SiteAuditTool,
+  "broken-link-checker": BrokenLinkTool,
+  "sitemap-generator": SitemapGeneratorTool,
+  "page-speed-analysis": PageSpeedTool,
 };
 
 export async function generateStaticParams() {
@@ -59,7 +66,7 @@ async function ToolPageContent({ params }: PageProps<"/tools/[slug]">) {
             <p className="mt-3 text-muted">
               {tool.availability === "requires_api"
                 ? "This tool needs a live data provider, which hasn't been configured yet."
-                : "We're finishing the server-side analysis engine for this tool."}{" "}
+                : "This tool is being prepared."}{" "}
               Meanwhile, our team can run this analysis for you for free.
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
