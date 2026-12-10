@@ -33,7 +33,7 @@ export function MetaTitleTool() {
 
   const current = selected || titles[0] || "";
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+    <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] [&>*]:min-w-0">
       <Panel className="space-y-4">
         <div><label htmlFor="mt-k" className="label">Primary keyword *</label><input id="mt-k" value={keyword} onChange={(e) => { setKeyword(e.target.value); setSelected(""); }} className="input" placeholder="e.g. seo services" /></div>
         <div><label htmlFor="mt-b" className="label">Brand name</label><input id="mt-b" value={brand} onChange={(e) => setBrand(e.target.value)} className="input" placeholder="e.g. RankVista" /></div>
@@ -87,7 +87,7 @@ export function MetaDescriptionTool() {
   const current = edited || options[0] || "";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+    <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] [&>*]:min-w-0">
       <Panel className="space-y-4">
         <div><label htmlFor="md-k" className="label">Primary keyword *</label><input id="md-k" value={keyword} onChange={(e) => { setKeyword(e.target.value); setEdited(""); }} className="input" placeholder="e.g. local seo services" /></div>
         <div><label htmlFor="md-b" className="label">Key benefit</label><input id="md-b" value={benefit} onChange={(e) => { setBenefit(e.target.value); setEdited(""); }} className="input" placeholder="e.g. more calls from Google Maps" /></div>

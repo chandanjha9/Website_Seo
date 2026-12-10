@@ -10,7 +10,7 @@ import { TAGS } from "@/lib/content/tags";
 import type { SectionType } from "@/lib/content/types";
 
 const SLUG = /^$|^[a-z0-9]+(-[a-z0-9]+)*(\/[a-z0-9]+(-[a-z0-9]+)*)*$/;
-const SECTION_TYPES = ["hero","stats","trust_strip","card_grid","pricing","pricing_table","process","testimonials","case_studies","faq","cta","rich_text","tools","offers","blog_feed","contact_form"] as const;
+const SECTION_TYPES = ["hero","stats","trust_strip","card_grid","pricing","pricing_table","process","testimonials","case_studies","faq","cta","rich_text","tools","offers","blog_feed","contact_form","project_form"] as const;
 
 const urlish = z.string().max(500).refine((v) => v === "" || v.startsWith("/") || /^https?:\/\//i.test(v), "Must be a path (/…) or http(s) URL");
 

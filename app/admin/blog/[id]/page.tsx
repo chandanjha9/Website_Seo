@@ -7,8 +7,8 @@ import { PostForm } from "./PostForm";
 export const metadata = { title: "Edit post" };
 
 export default async function PostEdit(props: PageProps<"/admin/blog/[id]">) {
-  const staff = await requirePage("blog.view");
   const { id } = await props.params;
+  const staff = await requirePage(id === "new" ? "blog.edit" : "blog.view");
   const db = await serverClient();
   const { data: cats } = await db.from("blog_categories").select("id, name").order("sort_order");
   let initial: Record<string, unknown> = {

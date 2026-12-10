@@ -24,6 +24,7 @@ export const SECTION_LABELS: Record<SectionType, string> = {
   offers: "Active offers",
   blog_feed: "Latest blog posts",
   contact_form: "Contact / inquiry form",
+  project_form: "Project inquiry form (detailed)",
 };
 
 export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
@@ -39,7 +40,13 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
         { value: "primary", label: "Primary" }, { value: "outline", label: "Outline" }, { value: "secondary", label: "Secondary" }, { value: "whatsapp", label: "WhatsApp" },
       ] },
     ] },
-    { name: "note", label: "Small note under buttons", type: "text" },
+    { name: "urlForm", label: "Website URL box (“Show me what I'm missing”)", type: "group", fields: [
+      { name: "enabled", label: "Show the website URL box", type: "boolean" },
+      { name: "placeholder", label: "Placeholder", type: "text", placeholder: "yourwebsite.com" },
+      { name: "buttonLabel", label: "Button text", type: "text", placeholder: "Show Me What I'm Missing" },
+      { name: "targetPage", label: "Opens this page (website is pre-filled there)", type: "text", placeholder: "/get-started" },
+    ] },
+    { name: "note", label: "Small note under the buttons (phone number is added automatically when the URL box is on)", type: "text" },
     { name: "image", label: "Hero image (leave empty for the built-in illustration)", type: "image" },
   ],
   stats: [...heading, { name: "items", label: "Statistics", type: "list", itemLabel: "Statistic", fields: [
@@ -128,6 +135,25 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
   offers: [{ name: "title", label: "Internal title", type: "text", help: "Shows all active offers placed on the homepage (manage them in Offers & Promotions)." }],
   blog_feed: [...heading, { name: "limit", label: "Number of posts", type: "number" }, { name: "featuredOnly", label: "Featured posts only", type: "boolean" }, { name: "cta", label: "Button", type: "cta" }],
   contact_form: [...heading, { name: "services", label: "Service options", type: "strings" }, { name: "showContactDetails", label: "Show contact details next to the form", type: "boolean" }],
+  project_form: [
+    ...heading,
+    { name: "services", label: "“Looking for” options", type: "strings" },
+    { name: "submitLabel", label: "Submit button text", type: "text" },
+    { name: "sideTitle", label: "Side card title", type: "text", placeholder: "Hate filling out forms?" },
+    { name: "showContactDetails", label: "Show email, phone & WhatsApp from Website Settings", type: "boolean" },
+    { name: "sideItems", label: "Extra contact lines", type: "list", itemLabel: "Line", fields: [
+      { name: "label", label: "Label (e.g. For Reseller Partners)", type: "text" },
+      { name: "value", label: "Value (email / phone / text)", type: "text" },
+      { name: "href", label: "Link (mailto:…, tel:…, https://…) — optional", type: "text" },
+    ] },
+    { name: "stepsTitle", label: "Steps title", type: "text", placeholder: "What happens next?" },
+    { name: "steps", label: "Steps", type: "strings" },
+    { name: "quote", label: "Quote", type: "group", fields: [
+      { name: "text", label: "Quote text", type: "textarea" },
+      { name: "author", label: "Author", type: "text" },
+      { name: "role", label: "Role", type: "text" },
+    ] },
+  ],
 };
 
 export const STYLE_FIELDS: Field[] = [

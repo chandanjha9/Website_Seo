@@ -8,8 +8,8 @@ import { ClientForm } from "./ClientForm";
 export const metadata = { title: "Client" };
 
 export default async function ClientDetail(props: PageProps<"/admin/clients/[id]">) {
-  const staff = await requirePage("clients.view");
   const { id } = await props.params;
+  const staff = await requirePage(id === "new" ? "clients.edit" : "clients.view");
   const db = await serverClient();
   const { data: staffList } = await db.from("profiles").select("id, full_name, email").eq("is_active", true).order("full_name");
   let initial: Record<string, unknown> = { name: "", company: "", email: "", phone: "", website_url: "", services: [], status: "lead", project_details: "", notes: "", assigned_to: "" };

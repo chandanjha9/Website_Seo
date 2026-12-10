@@ -4,6 +4,7 @@ import type { HeroSection as T } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SectionShell, type SectionContext } from "./shared";
+import { HeroUrlForm } from "./HeroUrlForm";
 
 export function HeroSection({ section, ctx }: { section: T; ctx: SectionContext }) {
   const d = section.data;
@@ -30,14 +31,25 @@ export function HeroSection({ section, ctx }: { section: T; ctx: SectionContext 
               ))}
             </ul>
           )}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {d.ctas.map((c) => (
-              <CtaButton key={c.label} cta={c} size="lg" whatsappHref={ctx.whatsappHref} arrow={c.variant === "primary"} />
-            ))}
-          </div>
+          {d.urlForm?.enabled && (
+            <div className="mt-8">
+              <HeroUrlForm placeholder={d.urlForm.placeholder || "yourwebsite.com"} buttonLabel={d.urlForm.buttonLabel || "Show Me What I'm Missing"} targetPage={d.urlForm.targetPage || "/get-started"} />
+            </div>
+          )}
+          {d.ctas.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {d.ctas.map((c) => (
+                <CtaButton key={c.label} cta={c} size="lg" whatsappHref={ctx.whatsappHref} arrow={c.variant === "primary"} />
+              ))}
+            </div>
+          )}
           {d.note && (
-            <p className="mt-4 flex items-center gap-1.5 text-sm text-muted">
-              <Clock className="size-4" aria-hidden="true" /> {d.note}
+            <p className="mt-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+              <Clock className="size-4" aria-hidden="true" />
+              {d.urlForm?.enabled && ctx.settings.contact.phone && (
+                <>or call <a href={`tel:${ctx.settings.contact.phone.replace(/s/g, "")}`} className="font-semibold text-ink underline underline-offset-4">{ctx.settings.contact.phone}</a> ·</>
+              )}{" "}
+              {d.note}
             </p>
           )}
         </div>

@@ -3,25 +3,9 @@
 import { useMemo, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { CopyButton, DownloadButton, Panel } from "./shared";
+import { slugify } from "@/lib/tools/slug";
 
 /* ---------------- URL slug ---------------- */
-const SLUG_STOP = new Set("a an the and or but of in on at to for with by is are was were be from as".split(" "));
-
-export function slugify(input: string, opts: { removeStop: boolean; maxLength: number; separator: "-" | "_" }) {
-  let words = input
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .split(/[\s-]+/)
-    .filter(Boolean);
-  if (opts.removeStop && words.length > 2) words = words.filter((w) => !SLUG_STOP.has(w));
-  let slug = words.join(opts.separator);
-  if (slug.length > opts.maxLength) slug = slug.slice(0, opts.maxLength).replace(new RegExp(`\\${opts.separator}[^\\${opts.separator}]*$`), "");
-  return slug;
-}
-
 export function SlugTool() {
   const [text, setText] = useState("");
   const [removeStop, setRemoveStop] = useState(true);
@@ -30,7 +14,7 @@ export function SlugTool() {
   const lines = text.split("\n").filter((l) => l.trim());
   const slugs = lines.map((l) => slugify(l, { removeStop, maxLength, separator }));
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
       <Panel className="space-y-4">
         <div>
           <label htmlFor="sl-in" className="label">Titles (one per line)</label>
@@ -89,7 +73,7 @@ export function RobotsTool() {
   const update = (i: number, patch: Partial<Rule>) => setRules((rs) => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)));
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
       <div className="space-y-4">
         {rules.map((r, i) => (
           <Panel key={i} className="space-y-3">
@@ -160,7 +144,7 @@ export function SchemaTool() {
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
       <Panel className="space-y-4">
         <div>
           <label htmlFor="sc-type" className="label">Schema type</label>

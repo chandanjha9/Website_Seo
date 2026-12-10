@@ -144,6 +144,8 @@ export type HeroSection = SectionBase<
     image: MediaRef | null;
     note?: string;
     highlights?: string[];
+    /** Optional "enter your website" box; submitting opens targetPage?website=… */
+    urlForm?: { enabled: boolean; placeholder: string; buttonLabel: string; targetPage: string };
   }
 >;
 
@@ -248,6 +250,20 @@ export type ContactFormSection = SectionBase<
   Heading & { services: string[]; showContactDetails?: boolean }
 >;
 
+export type ProjectFormSection = SectionBase<
+  "project_form",
+  Heading & {
+    services: string[];
+    submitLabel?: string;
+    sideTitle?: string;
+    showContactDetails?: boolean;
+    sideItems?: { label: string; value: string; href?: string }[];
+    stepsTitle?: string;
+    steps?: string[];
+    quote?: { text: string; author: string; role?: string } | null;
+  }
+>;
+
 export type PageSection =
   | HeroSection
   | StatsSection
@@ -264,7 +280,8 @@ export type PageSection =
   | ToolsSection
   | OffersSection
   | BlogFeedSection
-  | ContactFormSection;
+  | ContactFormSection
+  | ProjectFormSection;
 
 export type SectionType = PageSection["type"];
 

@@ -70,10 +70,8 @@ const home: Page = {
         title: "Modern SEO Agency Helping Your Business *Get Found Everywhere*",
         description:
           "From Google rankings to AI answers in ChatGPT and Gemini, we build search visibility that turns into qualified leads and measurable revenue.",
-        ctas: [
-          { label: "Get My Free Audit", url: "/free-consultation", variant: "primary" },
-          { label: "View Packages", url: "/packages/seo-packages", variant: "outline" },
-        ],
+        ctas: [],
+        urlForm: { enabled: true, placeholder: "yourwebsite.com", buttonLabel: "Show Me What I'm Missing", targetPage: "/get-started" },
         image: null,
         note: "Reply within 1 business day",
         highlights: ["Transparent monthly reporting", "No long-term lock-in", "Dedicated account manager"],
@@ -487,6 +485,28 @@ const freeConsultation: Page = {
   ]),
 };
 
+/** Second step of the hero URL box: detailed project form with the website pre-filled. */
+export const PROJECT_FORM_DATA = {
+  title: "Let's Discuss Your *Project*",
+  services: ["SEO Services", "AI SEO / GEO", "Local SEO", "PPC Management", "Social Media Marketing", "Content Marketing", "Web Design", "Free Website Audit", "Other"],
+  submitLabel: "Submit",
+  sideTitle: "Hate filling out forms?",
+  showContactDetails: true,
+  sideItems: [],
+  stepsTitle: "What do we have for you?",
+  steps: [
+    "A growth consultant reviews your website and contacts you using the details you share.",
+    "We discuss your goals and challenges, then recommend what's best for your business.",
+    "Once you're happy with the plan, we start executing it and report progress every month.",
+  ],
+  quote: { text: "Our goal is simple: help every client get found by the customers already searching for them.", author: "Founder Name", role: "Founder & CEO" },
+};
+
+const getStarted: Page = {
+  ...simplePage("get-started", "Get Started", "Get Your Free *Growth Plan*", "Share a few details and a strategist will review your website and reply within 1 business day.", "", "landing"),
+  sections: order([{ id: id(), type: "project_form", isEnabled: true, sortOrder: 0, style: { background: "primary" }, data: PROJECT_FORM_DATA }]),
+};
+
 export const seedPages: Page[] = [
   home,
   seoPackages,
@@ -494,6 +514,7 @@ export const seedPages: Page[] = [
   ...services,
   contact,
   freeConsultation,
+  getStarted,
   simplePage("about", "About Us", "About *RankVista Digital*", "A team of search specialists helping businesses grow online.", "<p>We're a team of SEO strategists, content writers, developers and paid-media specialists. Our mission is simple: make search the most reliable growth channel for every client we work with.</p><p><em>Placeholder content — edit this page from Admin → Pages.</em></p>"),
   simplePage("why-choose-us", "Why Choose Us", "Why Businesses *Choose Us*", "Transparent, white-hat and focused on revenue — not vanity metrics.", "<ul><li>Month-to-month plans with no lock-in</li><li>You own every account, asset and report</li><li>Specialists in SEO, AI search and paid media under one roof</li><li>Clear monthly reporting tied to business outcomes</li></ul>"),
   simplePage("our-process", "Our Process", "Our *Proven Process*", "From audit to growth in four clear stages.", "<ol><li><strong>Audit & discovery</strong> — technical, content and competitor analysis.</li><li><strong>Strategy</strong> — a prioritised 90-day roadmap.</li><li><strong>Execution</strong> — monthly implementation by specialists.</li><li><strong>Reporting</strong> — measure, learn and scale.</li></ol>"),

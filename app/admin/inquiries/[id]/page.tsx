@@ -23,6 +23,11 @@ export default async function InquiryDetail(props: PageProps<"/admin/inquiries/[
   return (
     <>
       <PageHeader title={`Inquiry #${q.number}`} description={`From ${q.name}`} actions={<Link href="/admin/inquiries" className="text-sm text-slate-500 hover:underline">← All inquiries</Link>} />
+      {q.spam_reason && (
+        <p className="mb-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          Auto-flagged as possible spam ({q.spam_reason}) and saved as <b>rejected</b> without a Telegram alert. If this is a real lead, change the status below.
+        </p>
+      )}
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
           <Card title="Details">

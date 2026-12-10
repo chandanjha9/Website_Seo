@@ -34,7 +34,7 @@ export function KeywordDensityTool() {
   const focusDensity = words.length ? ((focusCount * focus.trim().split(/\s+/).length) / words.length) * 100 : 0;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
+    <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] [&>*]:min-w-0">
       <Panel>
         <label htmlFor="kd-text" className="label">Paste your content</label>
         <textarea id="kd-text" rows={14} value={text} onChange={(e) => setText(e.target.value)} className="input font-[inherit]" placeholder="Paste article or page text here…" />

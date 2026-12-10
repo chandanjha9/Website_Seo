@@ -2,6 +2,7 @@ import { NextResponse, after, type NextRequest } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { decideRoute, isMaintenanceOn } from "@/lib/routing/route-index";
+import { AUTH_COOKIE_OPTIONS } from "@/lib/supabase/cookies";
 
 /**
  * Runs before rendering:
@@ -27,6 +28,7 @@ async function notFoundResponse(request: NextRequest) {
 /** Creates a Supabase client bound to the request/response cookies and returns the user (if any). */
 async function getSessionUser(request: NextRequest, response: NextResponse) {
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookieOptions: AUTH_COOKIE_OPTIONS,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll: (toSet, headers) => {

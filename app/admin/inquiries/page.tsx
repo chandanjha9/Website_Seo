@@ -13,7 +13,7 @@ export default async function InquiriesPage(props: PageProps<"/admin/inquiries">
   const staff = await requirePage("inquiries.view");
   const f = parseInquiryFilters(await props.searchParams);
   const db = await serverClient();
-  const base = db.from("inquiries").select("id, number, name, email, phone, service, status, created_at, profiles!inquiries_assigned_to_fkey(full_name)", { count: "exact" });
+  const base = db.from("inquiries").select("id, number, name, email, phone, service, status, spam_reason, created_at, profiles!inquiries_assigned_to_fkey(full_name)", { count: "exact" });
   const { data, count, error } = await applyInquiryFilters(base, f).order("created_at", { ascending: false }).range((f.page - 1) * PER, f.page * PER - 1);
   const params = new URLSearchParams({ ...(f.q && { q: f.q }), ...(f.status && { status: f.status }), ...(f.from && { from: f.from }), ...(f.to && { to: f.to }) });
   return (
@@ -44,7 +44,7 @@ export default async function InquiriesPage(props: PageProps<"/admin/inquiries">
               <Td className="text-xs">{q.email}<br />{q.phone}</Td>
               <Td className="text-xs">{q.service || "—"}</Td>
               <Td className="text-xs">{(q.profiles as unknown as { full_name: string } | null)?.full_name ?? "—"}</Td>
-              <Td><StatusBadge status={q.status} /></Td>
+              <Td><StatusBadge status={q.status} />{q.spam_reason && <span className="ml-1 text-xs text-amber-700" title={q.spam_reason}>· spam?</span>}</Td>
               <Td className="text-xs text-slate-500">{fmtDateTime(q.created_at)}</Td>
             </tr>
           ))}

@@ -82,7 +82,7 @@ export function MetaTagCheckerTool() {
       {t.error && <ErrorBox msg={t.error} />}
       {t.loading && <Loading text="Fetching page and reading its meta tags…" />}
       {d && (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
           <Panel className="p-0">
             <table className="w-full"><tbody>
               {row("Final URL", <a href={d.url} target="_blank" rel="noopener noreferrer nofollow" className="text-primary-dark underline">{d.url}</a>)}
