@@ -1,15 +1,30 @@
 "use client";
 
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import type { WebsiteSettings } from "@/lib/content/types";
 import { whatsappLink } from "@/lib/utils";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 
+type WA = WebsiteSettings["whatsapp"];
+
 /** Floating WhatsApp button; respects visibility setting and per-page number/message overrides. */
-export function WhatsAppFloat({ whatsapp }: { whatsapp: WebsiteSettings["whatsapp"] }) {
-  const pathname = usePathname();
+export function WhatsAppFloat({ whatsapp }: { whatsapp: WA }) {
+  // usePathname() is request data → behind Suspense; the fallback uses the default number/message.
+  return (
+    <Suspense fallback={<FloatButton whatsapp={whatsapp} />}>
+      <FloatWithPath whatsapp={whatsapp} />
+    </Suspense>
+  );
+}
+
+function FloatWithPath({ whatsapp }: { whatsapp: WA }) {
+  return <FloatButton whatsapp={whatsapp} path={usePathname()} />;
+}
+
+function FloatButton({ whatsapp, path }: { whatsapp: WA; path?: string }) {
   if (!whatsapp.showFloatingButton) return null;
-  const href = whatsappLink(whatsapp, { path: pathname });
+  const href = whatsappLink(whatsapp, { path });
   if (!href) return null;
   return (
     <a

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): 
   };
 }
 
-export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
+async function ToolPageContent({ params }: PageProps<"/tools/[slug]">) {
   const { slug } = await params;
   const tool = await getToolBySlug(slug);
   if (!tool) notFound();
@@ -76,5 +78,14 @@ export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
         </section>
       )}
     </>
+  );
+}
+
+/** Request-dependent content sits behind Suspense so on-demand revalidation can rebuild the shell (Cache Components). */
+export default function ToolPage(props: PageProps<"/tools/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ToolPageContent {...props} />
+    </Suspense>
   );
 }

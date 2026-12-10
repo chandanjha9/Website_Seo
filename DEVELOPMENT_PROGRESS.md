@@ -7,7 +7,7 @@
 | 1. Reference Analysis | **Complete. Waiting for approval to start Phase 2** (2026-12-10) |
 | 2. Project Architecture | **Complete. Waiting for approval.** See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (2026-12-10) |
 | 3. Frontend Design | **Complete (seed data). Waiting for review.** See §3 below (2026-12-10) |
-| 4. Admin Dashboard | **In progress. Blocked:** C: drive is full, so Docker/local Supabase cannot start (see §4) |
+| 4. Admin Dashboard | **Complete. Waiting for review** (2026-12-10). Supabase integration (Phase 5) was also done, since the admin panel needs it |
 | 5–8 | Not started |
 
 ---
@@ -228,35 +228,90 @@ npm run build && npm start
 
 ---
 
-## Phase 4: Admin Dashboard (in progress, 2026-12-10)
+## Phase 4: Admin Dashboard + Supabase integration (complete, 2026-12-10)
 
-The admin panel needs a real database and real authentication, so the Supabase layer (originally Phase 5) is being built together with Phase 4. Building on a throwaway local store would have to be rewritten later.
-
-### Done (code written, not yet run against a database)
-- `supabase/migrations/…_core_schema.sql`:
-  - All tables, with FKs, checks and indexes.
-  - Helpers: `has_permission()`, `is_staff()`, `my_permissions()`.
-  - RLS on every table; column grants hide `pages.draft` from anon.
-  - Triggers: privilege-escalation guard, last-super-admin guard, redirect normalization + loop check, redirect history, inquiry → notification outbox, generic activity log.
-  - Atomic `publish_page()` that saves a revision first.
-- `…_roles_permissions_storage.sql`:
+### Infrastructure
+- **Supabase Cloud** project (the free plan; local Docker wasn't possible because C: was full). Region: ap-southeast-2 (Sydney).
+- 4 migrations applied with `supabase db push`:
+  - Core schema: 29 tables, FKs, checks and indexes.
+  - RLS on every table.
   - 32 permissions and 6 roles.
-  - `media` bucket (public, images only, 5 MB) and a `private` bucket, with storage policies.
-- `scripts/generate-seed.ts` generates `supabase/seed.sql` from the existing seed content.
-- `supabase/config.jsonc`: public signup disabled, minimum password length 10.
-- Supabase clients:
-  - public: anon, used in cached reads
-  - server: cookie session
-  - admin: service role, server-only
-- Repository and proxy route index switched to Supabase.
-- Proxy: session refresh, `/admin` guard, maintenance mode with 503 + staff bypass.
-- Inquiry insert via service role with a per-IP rate limit.
-- Hidden login pages `/control-panel-access` (admin roles only) and `/staff-access`; auth DAL `requirePage` / `requireAction`.
+  - Storage buckets.
+  - Anon helper grants.
+  - Per-key settings policy and activity insert policy.
+- `supabase/seed.sql` (generated from `lib/content/seed`) loaded the starting content.
+- Clients:
+  - public: anon, used in `use cache` reads
+  - server: cookie session; `await io()` first so background prefetch prerenders never touch the session
+  - admin: service role, server-only, used only for user admin and public inquiry inserts
+- **proxy.ts**:
+  - Session refresh.
+  - `/admin` and `/preview` guard.
+  - Maintenance mode with 503 and a staff bypass.
+  - Redirects.
+  - Disabled pages.
+  - Real 404s, using a 10 s in-memory route index from Supabase.
 
-### Blocker
-Docker Desktop stopped with "There is not enough space on the disk". C: has only about 1.1 GB free, and Docker's disk image (`C:\Users\DELL\AppData\Local\Docker\wsl\disk\docker_data.vhdx`) is about 15 GB. Local Supabase needs about 3–5 GB more.
+### Admin modules (sidebar is filtered by permission)
+- **Dashboard**: live counts (inquiries today/7 days/by status, conversion rate, clients, live pages, unpublished drafts, posts, active offers), recent inquiries, recent activity.
+- **Pages & Content / Homepage**:
+  - Create pages; edit with a section editor covering 16 section types (schema-driven form builder).
+  - Add, reorder, hide and delete sections; edit section style.
+  - Page settings (slug, template, banner, enable/disable with 404 or redirect) and an SEO tab with a Google preview.
+  - **Draft → Preview (/preview/[id]) → Publish** (atomic `publish_page()` saves a revision), discard draft, and load an old revision.
+  - The homepage is protected (slug can't change, can't be disabled).
+- **Header & Footer, Website Settings, WhatsApp, SEO Settings**:
+  - Settings cards, validated on save: hex colors, GA ID, E.164 WhatsApp numbers, URLs.
+  - Saving updates the live site immediately through `updateTag`.
+- **Menus**: header mega menu (three levels), footer columns, legal links.
+- **Social Media**: add, edit, remove, reorder, enable/disable.
+- **Media Library**: upload (PNG/JPEG/WebP/AVIF/GIF, 5 MB, dimensions read; SVG blocked), alt text, copy URL, delete. The image field in every form can upload or replace.
+- **Blog**:
+  - Posts with draft/publish/schedule (a future date becomes scheduled).
+  - Categories, auto-created tags, featured image, author, SEO fields, sanitized HTML, reading time.
+  - List with search and filters.
+- **Offers**: schedule window (start/end validated), placement, priority, active toggle; live/scheduled/expired status shown.
+- **Redirects**: 301/302, search, enable/disable, per-redirect history, loop/self/chain validation in the app and again in a DB trigger.
+- **Inquiries**:
+  - Search, status filter and date range, with pagination.
+  - Detail view with status, assign to staff, internal notes, convert to client, delete.
+  - **CSV export** (formula-injection safe).
+- **Clients**: search, status filter, pagination, detail view with linked inquiries, account manager.
+- **Users**:
+  - Create user (one-time temporary password), edit, deactivate (Auth ban), reset password, delete.
+  - Guards: only a super admin can manage super admins; the last super admin is protected; you can't delete or deactivate yourself.
+- **Roles & Permissions**: permission matrix, create and delete custom roles (system roles are locked).
+- **Activity Logs**: append-only audit trail with a type filter.
+- **SEO Tools**: show/hide each tool on the website.
+- **My account**: change your own password (re-verifies the current one).
+- Telegram, Notifications and Backup are shown as "Phase 6" in the sidebar and are not clickable. There are no fake screens.
 
-### Remaining
-- Admin layout and dashboard.
-- Module screens: pages + section editor + preview/publish, blog, offers, clients, inquiries, redirects, settings, users and roles.
-- Migrations run and tested; RLS tests.
+### Security
+- Public sign-up is blocked in the app: there is no route for it, and login requires an active profile with a role.
+- **To do in the Supabase dashboard:** Authentication → turn off "Allow new users to sign up". The `config.jsonc` setting only applies to local Supabase.
+- `/control-panel-access` accepts only roles with `is_admin_role`; `/staff-access` accepts other active staff. Both are noindex and never linked.
+- Every server action checks the permission (`runAction`); RLS enforces it again. Rich text is sanitized server-side with an allow-list.
+- `scripts/rls-check.mjs`: **14/14 pass**. The anon key can read published content only; it cannot read inquiries, clients, profiles, logs or drafts; it cannot write anything.
+
+### Testing (tests/e2e/admin-flow.mjs, Edge via playwright-core, temporary QA accounts created and then deleted)
+- Every feature passed across the final runs:
+  - RBAC: signed-out redirect; staff refused on the admin login and accepted on the staff login; content editor menu filtered, blocked from /admin/users, no Publish button.
+  - Pages: create → publish → live; disable → 404; delete; a draft doesn't leak to the live site; preview shows the draft; discard.
+  - Redirects: 301 works; a loop is rejected.
+  - Settings: top bar saved and reverted.
+  - **Public pages still return 200 after revalidation.**
+  - Public inquiry → admin status, note, delete; CSV download.
+  - Media upload and delete; offer date validation; all admin pages load; sign out.
+- One staff-login step timed out in one run (slow Supabase response). It passed in isolation, and the login wait was raised to 45 s.
+- Bugs found by the tests and fixed:
+  1. A Supabase clock read during a prefetch prerender cleared the session cookie. Fixed with `await io()`.
+  2. Public CMS pages returned **500 after any publish**: `usePathname` and `params` were outside Suspense. Fixed with Suspense boundaries.
+
+### Your next steps
+1. Supabase dashboard: disable sign-ups (see above).
+2. Create your super admin: `node --env-file=.env.local scripts/create-admin.mjs --email you@company.com --name "Your Name"`, sign in at `/control-panel-access`, then change the password in **My account**.
+
+### Known limitations
+- Redirect hit counts are not tracked yet.
+- Maintenance mode and new or removed slugs take effect within about 10 s (proxy cache).
+- The project region is Sydney; a Mumbai project would be faster for Indian visitors. It can be moved before go-live.

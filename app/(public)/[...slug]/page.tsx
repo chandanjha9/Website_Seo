@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getPageBySlug, getPublicPageSlugs, getSettings } from "@/lib/content/repository";
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[...slug]">): Pro
   return res.kind === "ok" ? pageMetadata(res.page, settings) : { title: "Page not found", robots: { index: false } };
 }
 
-export default async function CmsPage({ params }: PageProps<"/[...slug]">) {
+async function CmsPageContent({ params }: PageProps<"/[...slug]">) {
   const { slug: parts } = await params;
   const slug = parts.map(decodeURIComponent).join("/");
   const [res, settings] = await Promise.all([getPageBySlug(slug), getSettings()]);
@@ -57,5 +59,14 @@ export default async function CmsPage({ params }: PageProps<"/[...slug]">) {
         ctx={{ settings, whatsappHref: whatsappLink(settings.whatsapp, { path }), pathname: path }}
       />
     </>
+  );
+}
+
+/** Request-dependent content sits behind Suspense so on-demand revalidation can rebuild the shell (Cache Components). */
+export default function CmsPage(props: PageProps<"/[...slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <CmsPageContent {...props} />
+    </Suspense>
   );
 }

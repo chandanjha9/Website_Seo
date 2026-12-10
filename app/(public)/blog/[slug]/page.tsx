@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { PageSkeleton } from "@/components/layout/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
-export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">) {
+async function BlogPostPageContent({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
@@ -90,5 +92,14 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </section>
       )}
     </>
+  );
+}
+
+/** Request-dependent content sits behind Suspense so on-demand revalidation can rebuild the shell (Cache Components). */
+export default function BlogPostPage(props: PageProps<"/blog/[slug]">) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <BlogPostPageContent {...props} />
+    </Suspense>
   );
 }

@@ -2,13 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type { MenuItem } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 
-export function NavMenu({ items, ctas }: { items: MenuItem[]; ctas: ReactNode[] }) {
-  const pathname = usePathname();
+type Props = { items: MenuItem[]; ctas: ReactNode[] };
+
+/**
+ * usePathname() is request data, so it must sit behind <Suspense> (Cache Components).
+ * The fallback renders the same menu without the active-link highlight, so the static
+ * HTML still contains every navigation link for crawlers.
+ */
+export function NavMenu(props: Props) {
+  return (
+    <Suspense fallback={<NavMenuInner {...props} pathname="" />}>
+      <NavMenuWithPath {...props} />
+    </Suspense>
+  );
+}
+
+function NavMenuWithPath(props: Props) {
+  return <NavMenuInner {...props} pathname={usePathname()} />;
+}
+
+function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<number | null>(null);
