@@ -13,9 +13,9 @@ export function ToolCard({ tool }: { tool: SeoTool }) {
   return (
     <Link
       href={`/tools/${tool.slug}`}
-      className="group flex gap-4 rounded-[var(--radius-card)] border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]"
+      className="pcard group flex h-full gap-4 rounded-[var(--radius-card)] border border-line bg-white p-5 shadow-[var(--shadow-card)]"
     >
-      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white">
+      <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary-dark ring-1 ring-primary/10 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] group-hover:text-white">
         <Icon name={tool.icon} className="size-6" />
       </span>
       <span className="min-w-0">

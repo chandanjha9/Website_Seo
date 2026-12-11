@@ -18,9 +18,9 @@ export function StatsBlock({ section }: { section: StatsSection }) {
   return (
     <SectionShell style={{ paddingY: "sm", ...section.style }}>
       <SectionHeading heading={d} />
-      <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
+      <dl data-stagger className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
         {d.items.map((s) => (
-          <div key={s.label} className="rounded-[var(--radius-card)] border border-line bg-white px-5 py-6 text-center">
+          <div key={s.label} className="pcard flex h-full flex-col justify-center rounded-[var(--radius-card)] border border-line bg-white px-5 py-7 text-center shadow-[var(--shadow-card)]">
             <dt className="sr-only">{s.label}</dt>
             <dd className="font-mono text-[2rem] font-medium leading-none text-primary-dark">{s.value}</dd>
             <dd className="mt-2 text-sm text-muted">{s.label}</dd>
@@ -36,9 +36,9 @@ export function TrustStripBlock({ section }: { section: TrustStripSection }) {
   return (
     <SectionShell style={{ paddingY: "sm", ...section.style }}>
       {d.title && <p className="mb-5 text-center text-sm font-medium uppercase tracking-wider text-muted">{d.title}</p>}
-      <ul className="flex flex-wrap justify-center gap-3">
+      <ul data-stagger className="flex flex-wrap justify-center gap-3">
         {d.items.map((i) => (
-          <li key={i} className="rounded-full border border-line bg-surface px-5 py-2 text-sm font-medium text-ink">{i}</li>
+          <li key={i} className="rounded-full border border-line bg-white px-5 py-2 text-sm font-medium text-ink shadow-[0_1px_2px_rgb(16_24_40/0.04)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary-dark hover:shadow-[0_10px_20px_-12px_var(--color-primary)]">{i}</li>
         ))}
       </ul>
     </SectionShell>
@@ -51,11 +51,11 @@ export function CardGridBlock({ section }: { section: CardGridSection }) {
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className={cn("grid gap-6", cols)}>
+      <div data-stagger className={cn("grid gap-6", cols)}>
         {d.items.map((item) => (
-          <article key={item.title} className="group flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-card-hover)]">
+          <article key={item.title} className="pcard group flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[var(--shadow-card)]">
             {item.icon && (
-              <span className="mb-5 grid size-12 place-items-center rounded-xl bg-primary-soft text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white">
+              <span className="mb-5 grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-dark ring-1 ring-primary/10 transition-all duration-300 group-hover:-rotate-6 group-hover:bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] group-hover:text-white group-hover:shadow-[0_10px_22px_-10px_var(--color-primary)]">
                 <Icon name={item.icon} className="size-6" />
               </span>
             )}
@@ -78,20 +78,20 @@ export function PricingBlock({ section, ctx }: { section: PricingSection; ctx: S
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div data-stagger className="grid gap-6 pt-3 md:grid-cols-2 xl:grid-cols-4">
         {d.plans.map((p) => (
           <article
             key={p.name}
             className={cn(
-              "relative flex flex-col rounded-[var(--radius-card)] border bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]",
-              p.highlighted ? "border-primary shadow-[var(--shadow-card-hover)] ring-1 ring-primary" : "border-line shadow-[var(--shadow-card)]",
+              "pcard flex h-full flex-col rounded-[var(--radius-card)] border bg-white p-7",
+              p.highlighted ? "border-primary bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-primary)_7%,white),white_45%)] shadow-[var(--shadow-card-hover)] ring-1 ring-primary xl:-translate-y-2" : "border-line shadow-[var(--shadow-card)]",
             )}
           >
             {p.badge && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">{p.badge}</span>
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-[0_8px_18px_-8px_var(--color-accent)]">{p.badge}</span>
             )}
-            <h3 className="text-xl">{p.name}</h3>
-            {p.description && <p className="mt-1 text-sm text-muted">{p.description}</p>}
+            <h3 className="truncate text-xl">{p.name}</h3>
+            <p className="mt-1 line-clamp-2 min-h-[2.9em] text-sm leading-[1.45] text-muted">{p.description}</p>
             <div className="mt-5">
               <span className="block text-xs font-medium uppercase tracking-wide text-muted">Starts at</span>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
@@ -176,10 +176,10 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <ol className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <ol data-stagger className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
         {d.steps.map((s, i) => (
-          <li key={s.title} className="relative">
-            <span className="grid size-14 place-items-center rounded-2xl bg-primary font-mono text-xl font-medium text-white shadow-[0_10px_24px_-10px_var(--color-primary)]">
+          <li key={s.title} className="group relative">
+            <span className="relative z-10 grid size-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] font-mono text-xl font-medium text-white shadow-[0_12px_26px_-10px_var(--color-primary)] ring-4 ring-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
               {String(i + 1).padStart(2, "0")}
             </span>
             {i < d.steps.length - 1 && <span aria-hidden="true" className="absolute left-16 right-0 top-7 hidden border-t-2 border-dashed border-primary/30 lg:block" />}
@@ -197,9 +197,9 @@ export function TestimonialsBlock({ section }: { section: TestimonialsSection })
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="grid gap-6 md:grid-cols-3">
+      <div data-stagger className="grid gap-6 md:grid-cols-3">
         {d.items.map((t, i) => (
-          <figure key={i} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[var(--shadow-card)]">
+          <figure key={i} className="pcard flex h-full flex-col rounded-[var(--radius-card)] border border-line bg-white p-7 shadow-[var(--shadow-card)]">
             <Quote className="size-8 text-primary/30" aria-hidden="true" />
             {t.rating && (
               <div className="mt-3 flex gap-0.5" role="img" aria-label={`${t.rating} out of 5 stars`}>
@@ -210,7 +210,7 @@ export function TestimonialsBlock({ section }: { section: TestimonialsSection })
             )}
             <blockquote className="mt-3 flex-1 text-[0.97rem] leading-relaxed text-ink">“{t.quote}”</blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-              <span className="grid size-10 place-items-center rounded-full bg-primary-soft font-semibold text-primary-dark">{t.name.charAt(0)}</span>
+              <span className="grid size-11 place-items-center rounded-full bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] font-semibold text-white ring-4 ring-primary-soft">{t.name.charAt(0)}</span>
               <span>
                 <span className="block font-semibold text-ink">{t.name}</span>
                 <span className="block text-sm text-muted">{t.role}</span>
@@ -228,13 +228,13 @@ export function CaseStudiesBlock({ section }: { section: CaseStudiesSection }) {
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div data-stagger className="grid gap-6 lg:grid-cols-3">
         {d.items.map((c) => (
-          <article key={c.client} className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-            <div className="bg-dark p-6 text-white">
+          <article key={c.client} className="pcard flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] lg:row-span-2 lg:grid lg:grid-rows-subgrid lg:gap-0">
+            <div className="relative flex flex-col overflow-hidden bg-dark bg-[radial-gradient(120%_90%_at_100%_0%,color-mix(in_srgb,var(--color-primary)_35%,transparent),transparent_60%)] p-6 text-white">
               <p className="text-xs font-medium uppercase tracking-wider text-primary">{c.industry}</p>
               <h3 className="mt-1 text-lg text-white">{c.client}</h3>
-              <p className="mt-4 text-xl font-semibold text-secondary">{c.result}</p>
+              <p className="mt-auto pt-4 text-xl font-semibold leading-snug text-secondary">{c.result}</p>
             </div>
             <div className="flex flex-1 flex-col p-6">
               <p className="text-sm"><span className="font-semibold text-ink">Challenge: </span>{c.challenge}</p>
@@ -264,12 +264,12 @@ export function FaqBlock({ section }: { section: FaqSection }) {
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="mx-auto max-w-3xl space-y-3">
+      <div data-stagger className="mx-auto max-w-3xl space-y-3">
         {d.items.map((f, i) => (
-          <details key={f.question} className="group rounded-xl border border-line bg-white px-6 open:border-primary/40 open:shadow-[var(--shadow-card)]" open={i === 0}>
+          <details key={f.question} className="group rounded-2xl border border-line bg-white px-6 transition-all duration-300 hover:border-primary/40 hover:shadow-[var(--shadow-card)] open:border-primary/40 open:shadow-[var(--shadow-card-hover)]" open={i === 0}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
               {f.question}
-              <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" aria-hidden="true" />
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-dark transition-all duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-white"><ChevronDown className="size-4" aria-hidden="true" /></span>
             </summary>
             <p className="pb-5 text-[0.95rem] text-muted"><LinkedText text={f.answer} /></p>
           </details>
@@ -283,9 +283,10 @@ export function CtaBlock({ section, ctx }: { section: CtaSection; ctx: SectionCo
   const d = section.data;
   return (
     <SectionShell style={{ paddingY: "md", ...section.style }} className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-white/5" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-10 size-96 rounded-full bg-white/5" />
-      <div className="relative mx-auto max-w-3xl text-center">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-40 size-[30rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_55%,transparent),transparent_65%)] opacity-60 blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-0 size-[32rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-accent)_35%,transparent),transparent_65%)] opacity-50 blur-2xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.07)_1px,transparent_0)] [background-size:22px_22px]" />
+      <div data-reveal className="relative mx-auto max-w-3xl text-center">
         <h2 className="text-[clamp(1.7rem,3.2vw,2.4rem)]"><Accent text={d.title} /></h2>
         {d.text && <p className="mt-4 text-[1.05rem] opacity-90"><LinkedText text={d.text} /></p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">

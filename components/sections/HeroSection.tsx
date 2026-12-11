@@ -124,7 +124,7 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
           {d.eyebrow && (
             <p className="mb-5 inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-[0.8rem] font-medium text-white backdrop-blur">{d.eyebrow}</p>
           )}
-          <h1 className="text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:!text-accent">
+          <h1 className="solid-accent text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:!text-accent">
             <Accent text={d.title} />
           </h1>
           <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/85"><LinkedText text={d.description} tone="dark" /></p>

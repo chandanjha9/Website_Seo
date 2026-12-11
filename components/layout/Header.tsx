@@ -49,7 +49,7 @@ export async function Header() {
           </div>
         </div>
       )}
-      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+      <header className="site-header sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
         <div className="container-site flex h-[72px] items-center justify-between gap-6">
           <Link href="/" aria-label={`${settings.general.siteName} home`}>
             <Logo general={settings.general} />

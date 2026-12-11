@@ -49,15 +49,15 @@ export function SectionHeading({
 }) {
   if (!heading.title && !heading.eyebrow) return null;
   return (
-    <div className={cn("mb-10 md:mb-12", align === "center" && "mx-auto max-w-3xl text-center", className)}>
+    <div data-reveal className={cn("mb-10 md:mb-14", align === "center" && "mx-auto max-w-3xl text-center", className)}>
       {heading.eyebrow && (
-        <p className="mb-3 inline-flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-primary-dark">
-          <span className="h-px w-6 bg-primary" aria-hidden="true" />
+        <p className="eyebrow-pill mb-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-dark">
+          <span className="size-1.5 rounded-full bg-[linear-gradient(135deg,var(--color-primary),var(--color-accent))] shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-primary)_18%,transparent)]" aria-hidden="true" />
           {heading.eyebrow}
         </p>
       )}
       {heading.title && (
-        <h2 className="text-[clamp(1.75rem,3.2vw,2.5rem)]">
+        <h2 className="text-[clamp(1.8rem,3.4vw,2.7rem)] tracking-[-0.02em]">
           <Accent text={heading.title} />
         </h2>
       )}

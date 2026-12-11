@@ -89,7 +89,7 @@ export function ContactForm({
         {err("message") && <p className="mt-1 text-xs text-red-600">{err("message")}</p>}
       </div>
       {state.status === "error" && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{state.message}</p>}
-      <button type="submit" disabled={pending} className={cn("inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3.5 font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60", project && "sm:w-fit sm:px-10")}>
+      <button type="submit" disabled={pending} className={cn("btn-fx inline-flex items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-6 py-3.5 font-semibold text-white shadow-[0_10px_24px_-10px_var(--color-accent)] disabled:opacity-60", project && "sm:w-fit sm:px-10")}>
         {pending ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Send className="size-5" aria-hidden="true" />}
         {pending ? "Sending…" : submitLabel ?? (project ? "Submit" : "Send Inquiry")}
       </button>

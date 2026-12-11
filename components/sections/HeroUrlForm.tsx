@@ -37,7 +37,7 @@ export function HeroUrlForm({ placeholder, buttonLabel, targetPage }: { placehol
           aria-describedby={error ? "hero-url-error" : undefined}
           className="min-w-0 flex-1 rounded-lg px-4 py-3 text-[1rem] text-ink outline-none placeholder:text-muted/70"
         />
-        <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-hover">
+        <button type="submit" className="btn-fx inline-flex items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-10px_var(--color-accent)]">
           {buttonLabel} <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </div>

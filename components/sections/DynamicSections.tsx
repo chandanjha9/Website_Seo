@@ -15,9 +15,9 @@ export async function OffersBlock({ section, ctx }: { section: OffersSection; ct
   if (offers.length === 0) return null;
   return (
     <SectionShell style={section.style}>
-      <div className="grid gap-5">
+      <div data-stagger className="grid gap-5">
         {offers.map((o) => (
-          <article key={o.id} className="relative flex flex-col items-start gap-5 overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-r from-primary-dark to-primary p-7 text-white md:flex-row md:items-center md:justify-between md:p-9">
+          <article key={o.id} className="relative flex flex-col items-start gap-5 overflow-hidden rounded-[var(--radius-card)] bg-[radial-gradient(70%_120%_at_100%_0%,color-mix(in_srgb,var(--color-secondary)_30%,transparent),transparent_60%),linear-gradient(120deg,var(--color-primary-dark),var(--color-primary))] p-7 text-white shadow-[var(--shadow-card-hover)] md:flex-row md:items-center md:justify-between md:p-9">
             {o.banner && <Image src={o.banner.url} alt={o.banner.alt} fill className="object-cover opacity-20" sizes="100vw" />}
             <div className="relative">
               <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
@@ -40,7 +40,7 @@ export async function ToolsBlock({ section, ctx }: { section: ToolsSection; ctx:
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div data-stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {tools.map((t) => <ToolCard key={t.key} tool={t} />)}
       </div>
       {d.cta && (
@@ -62,7 +62,7 @@ export async function BlogFeedBlock({ section, ctx }: { section: BlogFeedSection
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div data-stagger className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => <PostCard key={p.id} post={p} category={categories.find((c) => c.id === p.categoryId)} />)}
       </div>
       {d.cta && (
@@ -90,7 +90,7 @@ export function ContactFormBlock({ section, ctx }: { section: ContactFormSection
               {c.hours && <li className="flex gap-3"><Clock className="mt-0.5 size-5 text-primary" aria-hidden="true" /><span>{c.hours}</span></li>}
               {ctx.whatsappHref && (
                 <li>
-                  <a href={ctx.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-5 py-3 font-semibold text-white">
+                  <a href={ctx.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-fx inline-flex items-center gap-2 rounded-xl bg-whatsapp px-5 py-3 font-semibold text-white shadow-[0_10px_24px_-12px_rgb(37_211_102)]">
                     <BrandIcon platform="whatsapp" className="size-5" /> Chat on WhatsApp
                   </a>
                 </li>

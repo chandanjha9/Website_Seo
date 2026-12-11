@@ -20,7 +20,7 @@ export async function Footer() {
     .replace("{siteName}", settings.general.siteName);
 
   return (
-    <footer className="bg-dark text-[0.9rem] text-white/65">
+    <footer className="relative overflow-hidden bg-dark bg-[radial-gradient(60%_80%_at_0%_0%,color-mix(in_srgb,var(--color-primary)_16%,transparent),transparent_60%)] text-[0.9rem] text-white/65 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,var(--color-primary),var(--color-accent),transparent)]">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.3fr]">
         <div>
           <Logo general={settings.general} inverted />
@@ -34,7 +34,7 @@ export async function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary"
+                    className="grid size-9 place-items-center rounded-full bg-white/10 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:shadow-[0_8px_18px_-8px_var(--color-primary)]"
                   >
                     <BrandIcon platform={s.platform} className="size-4" />
                   </a>
@@ -50,7 +50,7 @@ export async function Footer() {
             <ul className="space-y-2.5">
               {(col.children ?? []).map((l) => (
                 <li key={l.url + l.label}>
-                  <Link href={l.url} className="text-white/80 transition-colors hover:text-primary">
+                  <Link href={l.url} className="inline-block text-white/80 transition-all duration-200 hover:translate-x-1 hover:text-primary">
                     {l.label}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ export async function Footer() {
             )}
             {wa && (
               <li>
-                <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-sm font-semibold text-white hover:brightness-95">
+                <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-fx mt-1 inline-flex items-center gap-2 rounded-xl bg-whatsapp px-4 py-2 text-sm font-semibold text-white hover:brightness-95">
                   <BrandIcon platform="whatsapp" className="size-4" /> Chat on WhatsApp
                 </a>
               </li>

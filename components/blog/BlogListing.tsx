@@ -33,7 +33,7 @@ export async function BlogListing({
         {result.items.length === 0 ? (
           <div className="rounded-[var(--radius-card)] border border-dashed border-line p-12 text-center text-muted">No articles found.</div>
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div data-stagger className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {result.items.map((p) => (
               <PostCard key={p.id} post={p} category={categories.find((c) => c.id === p.categoryId)} />
             ))}

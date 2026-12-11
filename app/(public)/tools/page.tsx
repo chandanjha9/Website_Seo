@@ -31,7 +31,7 @@ export default async function ToolsPage() {
           return (
             <section key={g.key} aria-labelledby={`g-${g.key}`}>
               <h2 id={`g-${g.key}`} className="mb-6 text-2xl">{g.label}</h2>
-              <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div data-stagger className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {list.map((t) => <ToolCard key={t.key} tool={t} />)}
               </div>
             </section>

@@ -38,7 +38,7 @@ function UrlForm({ onRun, loading, hint, extra }: { onRun: (url: string) => void
       <div className="flex flex-col gap-3 sm:flex-row">
         <input id="tool-url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="example.com or https://example.com/page" className="input flex-1" inputMode="url" autoComplete="url" required />
         {extra}
-        <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-white hover:bg-accent-hover disabled:opacity-60">
+        <button type="submit" disabled={loading} className="btn-fx inline-flex items-center justify-center gap-2 rounded-xl bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-6 py-3 font-semibold text-white shadow-[0_10px_24px_-10px_var(--color-accent)] disabled:opacity-60">
           {loading ? <Loader2 className="size-5 animate-spin" /> : <Search className="size-5" />} {loading ? "Analysing…" : "Analyse"}
         </button>
       </div>

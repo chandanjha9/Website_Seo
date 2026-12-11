@@ -417,3 +417,21 @@ See **docs/TESTING_REPORT.md**. Highlights:
   - Code: `components/admin/TextEditor.tsx`, `app/admin/link-targets.ts`, `components/ui/LinkedText.tsx`.
 - Editor images and tables can no longer overflow the page.
 - New test: `tests/e2e/content-features.mjs`, added to `npm run test:e2e`.
+
+## Premium design pass (2026-12-12)
+- **Cards:**
+  - `.pcard` gives every card a soft lift, a gradient hairline border on hover and a press effect on click.
+  - Applies to services, pricing, case studies, testimonials, blog, tools and stats.
+  - Every card in a row has the same height.
+- **Buttons:** `.btn-fx` adds a gloss sweep on hover, a press-down and a ripple on click. Primary buttons use a brand gradient.
+- **Scroll reveal:** headings and card grids fade up with a stagger (`[data-reveal]`, `[data-stagger]`, `components/layout/Interactions.tsx`).
+  - Content stays visible without JavaScript.
+  - Reduced-motion is respected.
+- **Header:** frosted glass with a shadow once the page is scrolled.
+- **Section headings:** eyebrow pill and gradient accent words.
+- **Backgrounds:** dotted texture on tinted sections, glowing CTA band and footer.
+- **Alignment fixes:**
+  - Pricing cards keep prices and features on one line across cards.
+  - Case-study headers line up using CSS subgrid.
+  - Blog cards without an image show branded artwork instead of repeating the title.
+- **Overlap fix:** on phones the floating WhatsApp button is smaller and appears only after scrolling, so it no longer covers the hero text.

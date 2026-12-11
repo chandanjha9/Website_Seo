@@ -36,9 +36,9 @@
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --radius-card: 14px;
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 8px 24px -12px rgb(16 24 40 / 0.12);
-  --shadow-card-hover: 0 2px 4px rgb(16 24 40 / 0.05), 0 18px 40px -16px rgb(16 24 40 / 0.22);
+  --radius-card: 18px;
+  --shadow-card: 0 1px 1px rgb(16 24 40 / 0.03), 0 2px 6px -2px rgb(16 24 40 / 0.05), 0 12px 28px -14px rgb(16 24 40 / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(16 24 40 / 0.04), 0 10px 20px -8px rgb(16 24 40 / 0.08), 0 30px 60px -24px color-mix(in srgb, var(--brand-primary-dark) 45%, transparent);
 }
 
 /* Base styles live in @layer base so Tailwind utilities (e.g. text-white on headings) override them. */
@@ -229,4 +229,169 @@
   color: var(--color-ink);
   margin-bottom: 0.35rem;
 }
+}
+
+/* ======================================================================
+   Premium polish: cards, buttons, click feedback, scroll reveal, header.
+   Everything degrades gracefully: without JS content is fully visible,
+   and prefers-reduced-motion turns the motion off.
+   ====================================================================== */
+
+::selection {
+  background: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  color: var(--color-ink);
+}
+
+/* Accent words get a subtle brand gradient (solid colour fallback stays) */
+@supports (background-clip: text) {
+  h1 .accent,
+  h2 .accent {
+    background: linear-gradient(100deg, var(--color-primary) 10%, color-mix(in srgb, var(--color-primary) 55%, var(--color-primary-dark)) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Elements that force a colour on accents (hero on video, CTA band) keep it */
+  .solid-accent .accent,
+  .on-dark .accent,
+  .site-popup .accent {
+    background: none;
+    color: var(--color-accent) !important;
+  }
+}
+
+@layer components {
+  /* Card: soft lift, gradient hairline border on hover, pressed state on click */
+  .pcard {
+    position: relative;
+    isolation: isolate;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    will-change: transform;
+  }
+  .pcard::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--color-primary), transparent 40%, transparent 60%, var(--color-accent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .pcard:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: transparent;
+  }
+  .pcard:hover::before {
+    opacity: 1;
+  }
+  .pcard:active {
+    transform: translateY(-2px) scale(0.985);
+    transition-duration: 0.12s;
+  }
+
+  /* Button: gloss sweep on hover, press-down on click (ripple added by JS) */
+  .btn-fx {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn-fx::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  .btn-fx:hover::after {
+    transform: translateX(120%);
+  }
+  .btn-fx:active {
+    transform: translateY(1px) scale(0.97);
+    transition-duration: 0.08s;
+  }
+}
+
+/* Click ripple (spawned by components/layout/Interactions.tsx) */
+.fx-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: currentColor;
+  opacity: 0.22;
+  transform: scale(0);
+  animation: fx-ripple 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes fx-ripple {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Scroll reveal: only hidden once JS has marked the page ready */
+html.fx-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.fx-ready [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sticky header turns into frosted glass with a soft shadow once scrolled */
+.site-header {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.site-header[data-scrolled="true"] {
+  border-color: transparent;
+  box-shadow: 0 10px 30px -18px rgb(16 24 40 / 0.35);
+}
+
+/* Section backgrounds: faint texture so large areas don't feel flat */
+.bg-surface,
+.bg-primary-soft {
+  background-image: radial-gradient(circle at 1px 1px, rgb(16 24 40 / 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Eyebrow label above section titles */
+.eyebrow-pill {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 7%, white);
+}
+.on-dark .eyebrow-pill {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fx-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pcard,
+  .pcard:hover,
+  .pcard:active,
+  .btn-fx:active {
+    transform: none;
+  }
+  .btn-fx::after,
+  .fx-ripple {
+    display: none;
+  }
 }
