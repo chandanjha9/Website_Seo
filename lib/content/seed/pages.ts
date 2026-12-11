@@ -1,4 +1,4 @@
-import type { LogoCarouselSection, Page, PageSection, PricingTableSection } from "../types";
+import type { CtaSection, LogoCarouselSection, Page, PageSection, PricingTableSection } from "../types";
 
 const NOW = "2026-12-10T00:00:00.000Z";
 let sid = 0;
@@ -86,6 +86,23 @@ export const LOGO_CAROUSEL_DATA: LogoCarouselSection["data"] = {
     { name: "Shieldwise", place: "Delhi", industry: "Insurance", mark: "shield", color: "#2b4c7e", typeStyle: "sans-light", quote: "Comparison pages win high-intent searches the aggregators used to own.", author: "Digital Head", statValue: "+64%", statLabel: "policy leads", sample: true },
     { name: "Craftnest", place: "Jodhpur", industry: "Furniture", mark: "hammer", color: "#9c5b2e", typeStyle: "mono", quote: "Export buyers find our catalogue in Google and in AI shopping answers.", author: "Export Manager", statValue: "+3.2×", statLabel: "export enquiries", sample: true },
   ],
+};
+
+/** Homepage "talk to a strategist" card (CTA section, team layout). Names are role placeholders until real team members are added. */
+export const TEAM_CTA_DATA: CtaSection["data"] = {
+  layout: "team",
+  title: "Talk to our senior strategists *directly*",
+  text: "Start a quick WhatsApp conversation and get answers without forms, delays or unnecessary calls.",
+  ctas: [],
+  points: ["Discuss your business goals", "Get personalised recommendations", "Understand what to prioritise next", "Turn ideas into clear, actionable steps"],
+  meta: [{ value: "10+", label: "years" }, { value: "500+", label: "projects" }, { value: "24h", label: "response time" }],
+  hours: { from: "09:30", to: "18:30", days: "mon-sat" },
+  team: [
+    { name: "SEO Strategist", role: "Organic growth", replyTime: "replies in minutes", message: "Hi, I'd like to talk to your SEO strategist about my website." },
+    { name: "Paid Ads Lead", role: "Google & Meta ads", replyTime: "replies in minutes", message: "Hi, I'd like to talk to your paid ads lead about my campaigns." },
+    { name: "AI Search Specialist", role: "AI SEO / GEO", replyTime: "usually replies within 10 min", message: "Hi, I'd like to know how my brand can show up in AI answers." },
+  ],
+  call: { title: "Prefer a call? Book a free 30-min strategy session", text: "Pick any slot that works for you, no obligation.", cta: { label: "Pick a time", url: "/free-consultation", variant: "primary" } },
 };
 
 /** Homepage review wall. SAMPLE reviews: no real names, no dates and no verified ticks until real reviews are entered. */
@@ -325,7 +342,7 @@ const home: Page = {
         ],
       },
     },
-    defaultCta("Ready to grow your organic traffic?"),
+    { ...defaultCta("Ready to grow your organic traffic?"), style: { background: "surface" }, data: TEAM_CTA_DATA } as PageSection,
   ]),
 };
 

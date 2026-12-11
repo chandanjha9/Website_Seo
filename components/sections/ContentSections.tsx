@@ -9,10 +9,11 @@ import type {
 import { Accent } from "@/components/ui/Accent";
 import { TestimonialWall } from "./TestimonialWall";
 import { PricingPlans } from "./PricingPlans";
+import { CtaTeamCard, type TeamContact } from "./CtaTeamCard";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { Icon } from "@/components/ui/Icon";
-import { cn } from "@/lib/utils";
+import { cn, normalizeWhatsappNumber, whatsappLink } from "@/lib/utils";
 import { SectionHeading, SectionShell, type SectionContext } from "./shared";
 
 export function StatsBlock({ section }: { section: StatsSection }) {
@@ -255,6 +256,20 @@ export function FaqBlock({ section }: { section: FaqSection }) {
 
 export function CtaBlock({ section, ctx }: { section: CtaSection; ctx: SectionContext }) {
   const d = section.data;
+  if (d.layout === "team" && (d.team?.length ?? 0) > 0) {
+    const wa = ctx.settings.whatsapp;
+    const contacts: TeamContact[] = d.team!.filter((m) => m.name).map((m) => {
+      const message = (m.message || "Hi {name}, I'd like to discuss SEO for my business.").replace(/{name}/g, m.name);
+      const own = m.whatsapp ? normalizeWhatsappNumber(m.whatsapp) : null;
+      const href = own && wa.enabled ? `https://wa.me/${own}?text=${encodeURIComponent(message)}` : whatsappLink(wa, { message });
+      return { name: m.name, role: m.role, photo: m.photo ?? null, replyTime: m.replyTime, href };
+    });
+    return (
+      <SectionShell style={{ background: "surface", ...section.style }}>
+        <CtaTeamCard data={d} contacts={contacts} />
+      </SectionShell>
+    );
+  }
   return (
     <SectionShell style={{ paddingY: "md", ...section.style }} className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-40 size-[30rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-primary)_55%,transparent),transparent_65%)] opacity-60 blur-2xl" />

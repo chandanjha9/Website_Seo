@@ -299,9 +299,34 @@ export type FaqSection = SectionBase<
   Heading & { items: { question: string; answer: string }[] }
 >;
 
+export interface CtaTeamMember {
+  name: string;
+  /** e.g. "SEO Strategist" — shown under the name */
+  role?: string;
+  photo?: MediaRef | null;
+  /** Optional own WhatsApp number (digits with country code); falls back to the site number. */
+  whatsapp?: string;
+  /** Pre-filled WhatsApp message; {name} is replaced with the member name. */
+  message?: string;
+  /** e.g. "replies in minutes" / "usually replies within 10 min" */
+  replyTime?: string;
+}
+
 export type CtaSection = SectionBase<
   "cta",
-  { title: string; text?: string; ctas: CtaLink[] }
+  {
+    title: string;
+    text?: string;
+    ctas: CtaLink[];
+    /** "band" = classic coloured band; "team" = talk-to-a-strategist card with WhatsApp contacts. */
+    layout?: "band" | "team";
+    points?: string[];
+    meta?: { value: string; label: string }[];
+    team?: CtaTeamMember[];
+    /** Office hours in India time, used for the "online now" badge. */
+    hours?: { from: string; to: string; days: string };
+    call?: { title: string; text?: string; cta?: CtaLink | null } | null;
+  }
 >;
 
 export type RichTextSection = SectionBase<

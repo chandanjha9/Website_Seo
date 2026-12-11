@@ -480,3 +480,9 @@ See **docs/TESTING_REPORT.md**. Highlights:
   - Hero video is no longer zoomed:
     - Desktop: the section follows the video's 16:9 shape, capped at 1200px.
     - Phones: the full frame sits at the top with a blurred still behind the rest.
+- 2026-12-12 (client request): the homepage "Ready to grow…" CTA band became a **"Talk to our senior strategists directly" card**.
+  - Uses the CTA section's new `layout: "team"`.
+  - Left side: tick list and small facts. Right side: WhatsApp contacts with initials or photo, and a "book a call" box.
+  - The "online" badge follows office hours in India time (admin-set), so it never claims the team is online outside hours.
+  - Team names are role placeholders. Add real people (name, photo, own WhatsApp number) in Admin → Homepage → CTA section.
+  - Applied via `scripts/apply-team-cta.mts`.

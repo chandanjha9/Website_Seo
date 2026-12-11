@@ -162,8 +162,37 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
     { name: "answer", label: "Answer", type: "textarea", links: true },
   ] }],
   cta: [
-    { name: "title", label: "Title", type: "text" },
+    { name: "layout", label: "Layout", type: "select", options: [
+      { value: "band", label: "Coloured band with buttons" },
+      { value: "team", label: "Talk to our strategists (WhatsApp team card)" },
+    ] },
+    { name: "title", label: "Title", type: "text", help: "Wrap words in *asterisks* to highlight them." },
     { name: "text", label: "Text", type: "textarea", links: true },
+    { name: "points", label: "Team card: tick list", type: "strings" },
+    { name: "meta", label: "Team card: small facts under the list", type: "list", itemLabel: "Fact", fields: [
+      { name: "value", label: "Value (e.g. 10+)", type: "text" },
+      { name: "label", label: "Label (e.g. years)", type: "text" },
+    ] },
+    { name: "hours", label: "Team card: office hours (India time) for the “online now” badge", type: "group", fields: [
+      { name: "from", label: "From (24h, e.g. 09:30)", type: "text" },
+      { name: "to", label: "To (24h, e.g. 18:30)", type: "text" },
+      { name: "days", label: "Days", type: "select", options: [
+        { value: "mon-sat", label: "Monday – Saturday" }, { value: "mon-fri", label: "Monday – Friday" }, { value: "all", label: "Every day" },
+      ] },
+    ] },
+    { name: "team", label: "Team card: people", type: "list", itemLabel: "Person", fields: [
+      { name: "name", label: "Name", type: "text" },
+      { name: "role", label: "Role", type: "text" },
+      { name: "photo", label: "Photo (optional; initials are shown otherwise)", type: "image" },
+      { name: "replyTime", label: "Reply time text", type: "text", placeholder: "replies in minutes" },
+      { name: "whatsapp", label: "Own WhatsApp number (optional, with country code)", type: "text" },
+      { name: "message", label: "Pre-filled message ({name} = this person)", type: "textarea" },
+    ] },
+    { name: "call", label: "Team card: book-a-call box", type: "group", fields: [
+      { name: "title", label: "Title", type: "text" },
+      { name: "text", label: "Text", type: "text" },
+      { name: "cta", label: "Button", type: "cta" },
+    ] },
     { name: "ctas", label: "Buttons", type: "list", itemLabel: "Button", fields: [
       { name: "label", label: "Text", type: "text" },
       { name: "url", label: "Link", type: "url" },
