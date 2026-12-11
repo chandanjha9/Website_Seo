@@ -3,12 +3,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent as RPointerEvent } from "react";
 import {
   Building2, Coffee, Cpu, Dumbbell, Feather, Flame, Flower2, GraduationCap, Hammer, Leaf, Mountain, PawPrint,
-  Shield, Shirt, ShoppingBasket, Smile, Sofa, Stethoscope, Sun, Tent, TrendingUp, UtensilsCrossed, Wheat, Wrench, Zap,
+  Shield, Shirt, ShoppingBasket, Smile, Sofa, Stethoscope, Sun, Tent, UtensilsCrossed, Wheat, Wrench, Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { LogoCarouselItem, LogoCarouselSection } from "@/lib/content/types";
-import { Accent } from "@/components/ui/Accent";
-import { SectionShell } from "./shared";
+import { SectionHeading, SectionShell } from "./shared";
 import { cn } from "@/lib/utils";
 
 const MARKS: Record<LogoCarouselItem["mark"], LucideIcon> = {
@@ -16,15 +15,6 @@ const MARKS: Record<LogoCarouselItem["mark"], LucideIcon> = {
   smile: Smile, shirt: Shirt, sofa: Sofa, basket: ShoppingBasket, sun: Sun, coffee: Coffee, stethoscope: Stethoscope,
   building: Building2, graduation: GraduationCap, wrench: Wrench, flower: Flower2, feather: Feather, zap: Zap, tent: Tent,
   wheat: Wheat, shield: Shield, hammer: Hammer,
-};
-
-const TYPE: Record<NonNullable<LogoCarouselItem["typeStyle"]>, string> = {
-  serif: "font-serif text-[1.3rem] leading-none md:text-[1.45rem]",
-  "serif-italic": "font-serif italic text-[1.3rem] leading-none md:text-[1.45rem]",
-  "sans-heavy": "font-extrabold tracking-[-0.03em] text-[0.98rem] leading-none md:text-[1.08rem]",
-  "sans-caps": "font-semibold uppercase tracking-[0.16em] text-[0.68rem] leading-tight md:text-[0.74rem]",
-  mono: "font-mono font-medium tracking-tight text-[0.86rem] leading-none md:text-[0.95rem]",
-  "sans-light": "font-light tracking-[0.04em] text-[1rem] leading-none md:text-[1.1rem]",
 };
 
 const safeColor = (c: string) => (/^#[0-9a-f]{6}$/i.test(c) ? c : "#1ea8aa");
@@ -39,33 +29,17 @@ export function LogoCarouselBlock({ section }: { section: LogoCarouselSection })
 
   return (
     <SectionShell style={section.style}>
-      <div className="overflow-hidden rounded-[30px] border border-line bg-[linear-gradient(180deg,white,color-mix(in_srgb,var(--color-primary-soft)_55%,white))] py-8 shadow-[var(--shadow-card)] md:py-10" data-reveal>
-        <div className="flex items-start justify-between gap-5 px-6 md:px-10">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-primary-dark">
-              <span aria-hidden="true" className="grid size-7 place-items-center rounded-lg bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] text-white">
-                <TrendingUp className="size-4" />
-              </span>
-              {d.eyebrow || "Our clients"}
-            </p>
-            <h2 className="mt-3 font-serif text-[clamp(1.9rem,4vw,2.9rem)] font-normal leading-[1.08] tracking-[-0.01em] [&_.accent]:italic">
-              <Accent text={d.title} />
-            </h2>
-            {d.subtitle && <p className="mt-3 max-w-2xl text-[1rem] text-muted">{d.subtitle}</p>}
-          </div>
-        </div>
-
-        <div className="mt-8 space-y-4">
-          {rows.map((row, r) => (
-            <MarqueeRow key={r} items={row} direction={r === 0 ? -1 : 1} selected={selected} onSelect={setSelected} />
-          ))}
-        </div>
-
-        <div className="px-6 md:px-10" aria-live="polite">
-          {selected && <QuotePanel item={selected} onClose={() => setSelected(null)} />}
-        </div>
-        {!selected && <p className="mt-5 px-6 text-center text-xs text-muted md:px-10">Tap a logo to see what we did for them.</p>}
+      {/* Same heading as every other section (eyebrow pill, bold title, teal accent) */}
+      <SectionHeading heading={{ eyebrow: d.eyebrow, title: d.title, subtitle: d.subtitle }} />
+      <div className="-mx-5 space-y-4 md:mx-0">
+        {rows.map((row, r) => (
+          <MarqueeRow key={r} items={row} direction={r === 0 ? -1 : 1} selected={selected} onSelect={setSelected} />
+        ))}
       </div>
+      <div className="mx-auto max-w-5xl" aria-live="polite">
+        {selected && <QuotePanel item={selected} onClose={() => setSelected(null)} />}
+      </div>
+      {!selected && <p className="mt-6 text-center text-sm text-muted">Tap a logo to see what we did for them.</p>}
     </SectionShell>
   );
 }
@@ -201,12 +175,14 @@ function LogoTile({ item, clone, active, onSelect }: { item: LogoCarouselItem; c
       onClick={() => onSelect(item)}
       onDragStart={(e) => e.preventDefault()}
       style={{ "--brand": safeColor(item.color) } as CSSProperties}
-      className={cn("logo-tile flex h-[70px] w-[166px] shrink-0 items-center gap-2.5 rounded-[20px] bg-white px-3.5 text-left md:h-24 md:w-56 md:gap-3 md:px-5", active && "is-active")}
+      className={cn("logo-tile flex h-[70px] w-[166px] shrink-0 items-center gap-2.5 rounded-[var(--radius-card)] bg-white px-3 text-left md:h-24 md:w-56 md:gap-3.5 md:px-4", active && "is-active")}
     >
-      <Mark aria-hidden="true" className="logo-mark size-7 shrink-0 md:size-9" strokeWidth={1.75} />
+      <span aria-hidden="true" className="logo-mark grid size-10 shrink-0 place-items-center rounded-xl md:size-12 md:rounded-2xl">
+        <Mark className="size-5 md:size-6" strokeWidth={1.9} />
+      </span>
       <span className="min-w-0">
-        <span className={cn("logo-word block truncate", TYPE[item.typeStyle ?? "sans-heavy"])}>{item.name}</span>
-        <span className="mt-1 block truncate text-[0.66rem] uppercase tracking-[0.12em] text-muted md:text-[0.7rem]">{item.place}</span>
+        <span className="logo-word block truncate text-[0.92rem] font-semibold leading-tight text-ink md:text-[1.02rem]">{item.name}</span>
+        <span className="mt-0.5 block truncate text-[0.72rem] text-muted md:text-[0.78rem]">{[item.industry, item.place].filter(Boolean).join(" · ")}</span>
       </span>
     </button>
   );
@@ -215,7 +191,7 @@ function LogoTile({ item, clone, active, onSelect }: { item: LogoCarouselItem; c
 function QuotePanel({ item, onClose }: { item: LogoCarouselItem; onClose: () => void }) {
   const Mark = MARKS[item.mark] ?? Leaf;
   return (
-    <figure className="quote-panel on-dark relative mt-6 grid gap-6 overflow-hidden rounded-[24px] bg-dark bg-[radial-gradient(80%_120%_at_100%_0%,color-mix(in_srgb,var(--color-primary)_32%,transparent),transparent_60%)] p-6 text-white/85 md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
+    <figure className="quote-panel on-dark relative mt-8 grid gap-6 overflow-hidden rounded-[var(--radius-card)] bg-primary-dark bg-[radial-gradient(70%_120%_at_100%_0%,color-mix(in_srgb,var(--color-primary)_55%,transparent),transparent_60%)] p-6 text-white/85 shadow-[var(--shadow-card-hover)] md:grid-cols-[auto_1fr_auto] md:items-center md:p-8">
       <span aria-hidden="true" className="grid size-14 place-items-center rounded-2xl" style={{ background: `color-mix(in srgb, ${safeColor(item.color)} 22%, transparent)`, color: "#fff" }}>
         <Mark className="size-7" strokeWidth={1.75} />
       </span>
@@ -224,12 +200,12 @@ function QuotePanel({ item, onClose }: { item: LogoCarouselItem; onClose: () => 
           {item.name} · {item.place}{item.industry ? ` · ${item.industry}` : ""}
           {item.sample && <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[0.62rem] tracking-[0.1em] text-secondary">Sample</span>}
         </p>
-        {item.quote && <blockquote className="mt-2 font-serif text-[1.25rem] leading-snug text-white md:text-[1.45rem]">“{item.quote}”</blockquote>}
+        {item.quote && <blockquote className="mt-2 text-[1.1rem] font-semibold leading-snug text-white md:text-[1.25rem]">“{item.quote}”</blockquote>}
         {item.author && <figcaption className="mt-2 text-sm text-white/65">— {item.author}, {item.name}</figcaption>}
       </div>
       {item.statValue && (
         <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4 md:text-right">
-          <p className="font-mono text-[2rem] font-medium leading-none text-[#a8e6dc]">{item.statValue}</p>
+          <p className="font-mono text-[2rem] font-medium leading-none text-secondary">{item.statValue}</p>
           {item.statLabel && <p className="mt-1.5 text-xs uppercase tracking-[0.12em] text-white/60">{item.statLabel}</p>}
         </div>
       )}

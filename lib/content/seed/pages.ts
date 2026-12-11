@@ -59,7 +59,7 @@ export const PRICING_EXTRAS = {
 export const LOGO_CAROUSEL_DATA: LogoCarouselSection["data"] = {
   eyebrow: "Our clients",
   title: "Smart marketing for *mid-size* businesses",
-  subtitle: "SEO, AI search, paid ads and content for growing brands that have outgrown freelancers but don't need a giant agency. Sample brands shown — replace them with your real clients in the admin panel.",
+  subtitle: "SEO, AI search, paid ads and content for growing brands across India. Sample brands shown — replace them with your clients in the admin panel.",
   items: [
     { name: "Verdant", place: "Pune", industry: "Organic food", mark: "leaf", color: "#3f8f4e", typeStyle: "serif", quote: "Our product pages now rank for the searches that actually turn into orders.", author: "Founder", statValue: "+164%", statLabel: "organic orders", sample: true },
     { name: "Kilnworks", place: "Jaipur", industry: "Ceramics", mark: "flame", color: "#c2562f", typeStyle: "sans-caps", quote: "Instagram and Google Shopping finally work as one channel instead of two.", author: "Co-founder", statValue: "3.8×", statLabel: "return on ad spend", sample: true },
