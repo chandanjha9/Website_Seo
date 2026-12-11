@@ -11,7 +11,7 @@ import { randomBytes } from "node:crypto";
 const BASE = process.argv[2] ?? "http://localhost:3100";
 const svc = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const ROUTES = [
-  ["/admin/pages", "pages.view"], ["/admin/homepage", "pages.view"], ["/admin/pages/new", "pages.edit"], ["/admin/header-footer", "settings.manage"],
+  ["/admin/pages", "pages.view"], ["/admin/homepage", "pages.view"], ["/admin/pages/new", "pages.edit"], ["/admin/header-footer", "settings.manage"], ["/admin/popup", "settings.manage"],
   ["/admin/menus", "menus.manage"], ["/admin/media", "media.manage"], ["/admin/blog", "blog.view"], ["/admin/blog/new", "blog.edit"], ["/admin/blog/categories", "blog.edit"],
   ["/admin/offers", "offers.manage"], ["/admin/seo-tools", "seo_tools.manage"], ["/admin/seo-settings", "seo_settings.manage"], ["/admin/redirects", "redirects.manage"],
   ["/admin/inquiries", "inquiries.view"], ["/admin/clients", "clients.view"], ["/admin/clients/new", "clients.edit"], ["/admin/whatsapp", "whatsapp.manage"],
@@ -40,13 +40,13 @@ try {
 
     const page = await (await browser.newContext()).newPage();
     // Admin login page: only admin roles may use it.
-    await page.goto(BASE + "/control-panel-access");
+    await page.goto(BASE + "/control-panel-access", { waitUntil: "networkidle" });
     await page.fill("#email", email); await page.fill("#password", password); await page.click("button[type=submit]");
     await page.waitForFunction(() => location.pathname === "/admin" || document.querySelector("[role=alert]"), null, { timeout: 45000 });
     const adminLoginWorked = new URL(page.url()).pathname === "/admin";
     record(adminLoginWorked === role.is_admin_role, `${role.name}: admin login ${adminLoginWorked ? "allowed" : "refused"}`);
     if (!adminLoginWorked) {
-      await page.goto(BASE + "/staff-access");
+      await page.goto(BASE + "/staff-access", { waitUntil: "networkidle" });
       await page.fill("#email", email); await page.fill("#password", password); await page.click("button[type=submit]");
       await page.waitForURL(/\/admin$/, { timeout: 45000 });
     }
@@ -56,7 +56,10 @@ try {
       // A denial is a streamed server redirect: give the client a moment to follow it.
       await page.waitForURL(/denied=1/, { timeout: shouldAllow ? 1500 : 15000 }).catch(() => {});
       const denied = /denied=1/.test(page.url());
-      record(denied !== shouldAllow && (denied || new URL(page.url()).pathname === route), `${role.name}: ${route} → ${denied ? "denied" : new URL(page.url()).pathname} (expected ${shouldAllow ? "allow" : "deny"})`);
+      // /admin/homepage opens the homepage in the page editor by design.
+      const landed = new URL(page.url()).pathname;
+      const sameRoute = landed === route || (route === "/admin/homepage" && /^\/admin\/pages\/[0-9a-f-]{36}$/.test(landed));
+      record(denied !== shouldAllow && (denied || sameRoute), `${role.name}: ${route} → ${denied ? "denied" : new URL(page.url()).pathname} (expected ${shouldAllow ? "allow" : "deny"})`);
     }
     await page.goto(BASE + "/admin");
     const navText = await page.locator("aside nav").innerText();

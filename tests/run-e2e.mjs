@@ -42,6 +42,8 @@ try {
   results.push(run("phase 6: telegram, tools, backup", ["tests/e2e/phase6-flow.mjs", creds, BASE]));
   results.push(run("inquiry delivery + hero URL box", ["tests/e2e/inquiry-debug.mjs", BASE]));
   pause(45);
+  results.push(run("image limits, interlinks, popup", ["tests/e2e/content-features.mjs", creds, BASE, path.join(tmp, "features")]));
+  pause(30);
   results.push(run("responsive (public + admin)", ["tests/e2e/responsive.mjs", BASE, path.join(tmp, "responsive"), creds]));
   pause(60);
   results.push(run("role routes (all roles)", ["tests/e2e/role-routes.mjs", BASE]));

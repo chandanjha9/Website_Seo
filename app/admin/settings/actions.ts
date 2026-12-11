@@ -26,6 +26,22 @@ function validate(key: string, value: Record<string, unknown>) {
   }
   if (key === "contact" && value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value.email))) throw new Error("Enter a valid contact email.");
   if (key === "general" && !urlOk(value.siteUrl)) throw new Error("Website URL must start with http(s)://");
+  if (key === "popup") {
+    const delay = Number(value.delaySeconds);
+    if (!Number.isFinite(delay) || delay < 0 || delay > 600) throw new Error("Popup delay must be between 0 and 600 seconds.");
+    value.delaySeconds = Math.round(delay);
+    if (value.enabled && !String(value.title ?? "").trim()) throw new Error("Give the popup a title before enabling it.");
+    const cta = value.cta as { url?: string; label?: string } | null;
+    if (value.content === "button" && value.enabled && (!cta?.label || !cta?.url)) throw new Error("Add the button text and link, or switch the popup content to “Lead form”.");
+    if (cta?.url && !urlOk(cta.url) && cta.url !== "whatsapp:") throw new Error("Popup button link must be a path (/…), http(s) URL or whatsapp:");
+    for (const k of ["paths", "excludePaths"] as const) {
+      const list = ((value[k] as string[]) ?? []).map((p) => p.trim()).filter(Boolean);
+      for (const p of list) if (!p.startsWith("/")) throw new Error(`Popup page paths must start with / (got “${p}”).`);
+      value[k] = list;
+    }
+    if (value.showOn === "paths" && value.enabled && (value.paths as string[]).length === 0) throw new Error("Add at least one page path, or choose “All pages”.");
+    value.services = ((value.services as string[]) ?? []).map((s) => s.trim()).filter(Boolean);
+  }
   if (key === "header_ctas") {
     for (const c of (value.items as { url: string }[]) ?? []) if (!urlOk(c.url)) throw new Error("Button links must be a path (/…) or http(s) URL.");
   }

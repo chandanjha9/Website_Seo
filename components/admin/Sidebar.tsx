@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   ArrowRightLeft, Bell, Briefcase, DatabaseBackup, FileText, History, House, Image, Inbox, LayoutDashboard,
-  Menu, MessageCircle, Newspaper, PanelTop, Search, Send, Settings, Share2, ShieldCheck, Tag, UserCog, Wrench, X,
+  Menu, MessageCircle, Newspaper, PanelTop, Search, Send, Settings, Share2, ShieldCheck, SquareStack, Tag, UserCog, Wrench, X,
   type LucideIcon,
 } from "lucide-react";
 import type { NavGroup } from "@/lib/admin/nav";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
   ArrowRightLeft, Bell, Briefcase, DatabaseBackup, FileText, History, House, Image, Inbox, LayoutDashboard,
-  Menu, MessageCircle, Newspaper, PanelTop, Search, Send, Settings, Share2, ShieldCheck, Tag, UserCog, Wrench,
+  Menu, MessageCircle, Newspaper, PanelTop, Search, Send, Settings, Share2, ShieldCheck, SquareStack, Tag, UserCog, Wrench,
 };
 
 export function Sidebar({ groups, siteName }: { groups: NavGroup[]; siteName: string }) {

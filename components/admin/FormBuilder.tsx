@@ -6,6 +6,8 @@ import { CTA_VARIANTS, emptyValue, type Field } from "@/lib/admin/fields";
 import { uploadMedia } from "@/app/admin/media/actions";
 import { ICON_NAMES } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
+import { ACCEPT_ATTR, prepareImageUpload } from "@/lib/media/prepare-upload";
+import { TextEditor } from "./TextEditor";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Obj = Record<string, any>;
@@ -66,7 +68,11 @@ function FieldInput({ field: f, id, value, onChange }: { field: Field; id: strin
       return (
         <>
           <label htmlFor={id} className={labelCls}>{f.label}{f.type === "html" && <span className="ml-1 font-normal text-slate-400">(HTML: p, h2, h3, ul, ol, li, a, strong, em…)</span>}</label>
-          <textarea id={id} rows={f.type === "html" ? 8 : 3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={f.placeholder} className={cn(input, f.type === "html" && "font-mono text-xs")} />
+          {f.type === "html" || f.links ? (
+            <TextEditor id={id} mode={f.type === "html" ? "html" : "text"} value={value ?? ""} onChange={onChange} placeholder={f.placeholder} />
+          ) : (
+            <textarea id={id} rows={3} value={value ?? ""} onChange={(e) => onChange(e.target.value)} placeholder={f.placeholder} className={input} />
+          )}
         </>
       );
     case "icon":
@@ -178,15 +184,26 @@ function ImageField({ label, value, onChange }: { label: string; value: Obj | nu
   const fileRef = useRef<HTMLInputElement>(null);
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const upload = (file: File) => {
+  const [note, setNote] = useState<string | null>(null);
+  const upload = (original: File) => {
     setError(null);
-    const fd = new FormData();
-    fd.set("file", file);
-    fd.set("folder", "content");
+    setNote(null);
     start(async () => {
-      const res = await uploadMedia(fd);
-      if (res.ok && res.data) onChange({ url: res.data.url, alt: value?.alt || file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "), width: res.data.width, height: res.data.height });
-      else if (!res.ok) setError(res.error);
+      const prepared = await prepareImageUpload(original);
+      if (fileRef.current) fileRef.current.value = "";
+      if (!prepared.ok) return setError(prepared.error);
+      const fd = new FormData();
+      fd.set("file", prepared.file);
+      fd.set("folder", "content");
+      try {
+        const res = await uploadMedia(fd);
+        if (res.ok && res.data) {
+          onChange({ url: res.data.url, alt: value?.alt || original.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "), width: res.data.width, height: res.data.height });
+          if (prepared.note) setNote(prepared.note);
+        } else if (!res.ok) setError(res.error);
+      } catch {
+        setError("Upload failed. Check your connection and that the image is under 5 MB.");
+      }
     });
   };
   return (
@@ -201,7 +218,7 @@ function ImageField({ label, value, onChange }: { label: string; value: Obj | nu
           <input aria-label={`${label} URL`} placeholder="Image URL" value={value?.url ?? ""} onChange={(e) => onChange(e.target.value ? { ...(value ?? { alt: "" }), url: e.target.value } : null)} className={input} />
           <input aria-label={`${label} alt text`} placeholder="Alt text (describe the image for SEO & accessibility)" value={value?.alt ?? ""} onChange={(e) => onChange({ ...(value ?? { url: "" }), alt: e.target.value })} className={input} disabled={!value?.url} />
           <div className="flex gap-2">
-            <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+            <input ref={fileRef} type="file" accept={ACCEPT_ATTR} className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
             <button type="button" onClick={() => fileRef.current?.click()} disabled={pending} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
               {pending ? <Loader2 className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />} {value?.url ? "Replace" : "Upload"}
             </button>
@@ -209,7 +226,9 @@ function ImageField({ label, value, onChange }: { label: string; value: Obj | nu
               <button type="button" onClick={() => onChange(null)} className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-red-600 hover:bg-red-50"><X className="size-3.5" /> Remove</button>
             )}
           </div>
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          <p className="text-xs text-slate-400">PNG, JPG, WebP, AVIF or GIF · max 5 MB. Large photos are optimised automatically.</p>
+          {note && <p className="text-xs text-emerald-600">{note}</p>}
+          {error && <p role="alert" className="rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700">{error}</p>}
         </div>
       </div>
     </div>

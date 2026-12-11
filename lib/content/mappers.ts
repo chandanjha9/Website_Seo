@@ -22,6 +22,7 @@ const SETTINGS_KEY_MAP: Record<string, keyof WebsiteSettings> = {
   seo_defaults: "seoDefaults",
   analytics: "analytics",
   maintenance: "maintenance",
+  popup: "popup",
 };
 export const SETTINGS_KEYS = Object.keys(SETTINGS_KEY_MAP);
 export const settingsKeyFor = (field: keyof WebsiteSettings) =>

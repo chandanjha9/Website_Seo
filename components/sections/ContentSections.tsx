@@ -7,6 +7,7 @@ import type {
   TrustStripSection,
 } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
@@ -59,7 +60,7 @@ export function CardGridBlock({ section }: { section: CardGridSection }) {
               </span>
             )}
             <h3 className="text-lg">{item.title}</h3>
-            <p className="mt-2 flex-1 text-[0.94rem] text-muted">{item.text}</p>
+            <p className="mt-2 flex-1 text-[0.94rem] text-muted"><LinkedText text={item.text} /></p>
             {item.link && (
               <Link href={item.link.url} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:gap-2.5 transition-all">
                 {item.link.label}<span className="sr-only"> about {item.title}</span> <ArrowRight className="size-4" aria-hidden="true" />
@@ -183,7 +184,7 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
             </span>
             {i < d.steps.length - 1 && <span aria-hidden="true" className="absolute left-16 right-0 top-7 hidden border-t-2 border-dashed border-primary/30 lg:block" />}
             <h3 className="mt-5 text-lg">{s.title}</h3>
-            <p className="mt-2 text-[0.94rem] text-muted">{s.text}</p>
+            <p className="mt-2 text-[0.94rem] text-muted"><LinkedText text={s.text} /></p>
           </li>
         ))}
       </ol>
@@ -270,7 +271,7 @@ export function FaqBlock({ section }: { section: FaqSection }) {
               {f.question}
               <ChevronDown className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <p className="pb-5 text-[0.95rem] text-muted">{f.answer}</p>
+            <p className="pb-5 text-[0.95rem] text-muted"><LinkedText text={f.answer} /></p>
           </details>
         ))}
       </div>
@@ -286,7 +287,7 @@ export function CtaBlock({ section, ctx }: { section: CtaSection; ctx: SectionCo
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-10 size-96 rounded-full bg-white/5" />
       <div className="relative mx-auto max-w-3xl text-center">
         <h2 className="text-[clamp(1.7rem,3.2vw,2.4rem)]"><Accent text={d.title} /></h2>
-        {d.text && <p className="mt-4 text-[1.05rem] opacity-90">{d.text}</p>}
+        {d.text && <p className="mt-4 text-[1.05rem] opacity-90"><LinkedText text={d.text} /></p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {d.ctas.map((c) => <CtaButton key={c.label} cta={c} whatsappHref={ctx.whatsappHref} size="lg" />)}
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Page, WebsiteSettings } from "./content/types";
 import { absoluteUrl } from "./utils";
 import { plain } from "@/components/ui/Accent";
+import { stripLinks } from "@/components/ui/LinkedText";
 
 export function pageMetadata(page: Page, settings: WebsiteSettings): Metadata {
   const path = page.slug ? `/${page.slug}` : "/";
@@ -64,7 +65,7 @@ export function faqLd(items: { question: string; answer: string }[]) {
     mainEntity: items.map((f) => ({
       "@type": "Question",
       name: f.question,
-      acceptedAnswer: { "@type": "Answer", text: f.answer },
+      acceptedAnswer: { "@type": "Answer", text: stripLinks(f.answer) },
     })),
   };
 }

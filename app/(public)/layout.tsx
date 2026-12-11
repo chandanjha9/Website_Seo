@@ -1,6 +1,8 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { SitePopup } from "@/components/layout/SitePopup";
+import { whatsappLink } from "@/lib/utils";
 import { getSettings } from "@/lib/content/repository";
 
 /**
@@ -18,6 +20,7 @@ export default async function PublicLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex-1">{children}</main>
       <Footer />
       <WhatsAppFloat whatsapp={settings.whatsapp} />
+      {settings.popup && <SitePopup settings={settings.popup} whatsappHref={whatsappLink(settings.whatsapp)} />}
     </>
   );
 }

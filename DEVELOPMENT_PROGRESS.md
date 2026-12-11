@@ -395,3 +395,25 @@ See **docs/TESTING_REPORT.md**. Highlights:
 - New feature (client request): hero website box opens **/get-started** with the URL pre-filled; new admin-editable **project_form** section (migration 6).
 - Commands: `npm test`, `npm run test:security`, `npm run test:e2e [-- --slow]`.
 - Open decision: brand colour contrast (WCAG AA). The reference colours were kept; accessible variants are suggested in the report.
+
+---
+
+## Client changes after Phase 7 (2026-12-11)
+- **Large image uploads no longer break the page.** Uploads used to fail on the server's 1 MB request limit.
+  - The browser now checks every image before upload (type, size).
+  - Photos over 800 KB or wider than 2400 px are resized and converted to WebP automatically.
+  - Anything still over 5 MB, or over 25 MB to begin with, gets a clear message.
+  - Server action body limit raised to 6 MB (`next.config.ts`).
+  - Code: `lib/media/prepare-upload.ts`, used by Media Library and every image field.
+- **Website popup** (Admin → Website → Popup, settings key `popup`, no migration):
+  - Centred modal with a lead form (saved to Inquiries, source `<page> (popup)`) or a button.
+  - Settings: delay, exit intent, frequency (session/day/week), show on all pages, homepage only or listed paths (`/blog/*` wildcards), and excluded paths.
+  - Preview on any URL with `?popup=preview`. Automated browsers don't get it.
+  - Code: `components/layout/SitePopup.tsx`.
+- **Interlinking:**
+  - Rich-text and section text fields have an editor toolbar (bold, headings, lists, link, preview) and an **Internal link** picker. The picker searches every published page, blog post and tool.
+  - Section texts (subtitles, hero description, cards, process steps, FAQ answers, CTA text) accept `[text](/page)`. FAQ JSON-LD strips the link markup.
+  - Internal links are highlighted on the website (`.internal-link`, `.prose-cms a[href^="/"]`), with a light variant on dark backgrounds.
+  - Code: `components/admin/TextEditor.tsx`, `app/admin/link-targets.ts`, `components/ui/LinkedText.tsx`.
+- Editor images and tables can no longer overflow the page.
+- New test: `tests/e2e/content-features.mjs`, added to `npm run test:e2e`.

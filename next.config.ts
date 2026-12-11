@@ -11,6 +11,11 @@ const supabaseHost = (() => {
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Image uploads go through a server action. The browser already enforces 5 MB;
+    // this leaves headroom for multipart overhead so the server can return a clear error.
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   images: {
     // Media uploaded in the admin panel is served from Supabase Storage.
     remotePatterns: supabaseHost ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }] : [],

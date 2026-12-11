@@ -40,7 +40,7 @@ const newPage = async () => {
   return p;
 };
 const login = async (p, route, who) => {
-  await p.goto(BASE + route);
+  await p.goto(BASE + route, { waitUntil: "networkidle" }); // form must be hydrated before typing
   await p.fill("#email", who.email);
   await p.fill("#password", who.password);
   await p.click("button[type=submit]");
@@ -164,20 +164,19 @@ await step("redirect loop is rejected (/about → /qa-old)", async () => {
   await admin.getByRole("alert").getByText("loop").waitFor({ timeout: 15000 });
 });
 
-await step("settings: change top bar text → live header updates → revert", async () => {
+await step("settings: change footer text → live site updates → revert", async () => {
   await admin.goto(BASE + "/admin/header-footer");
-  const card = admin.locator("section", { has: admin.getByRole("heading", { name: "Top bar" }) });
-  const input = card.locator("#top_bar-text");
+  const card = admin.locator("section", { has: admin.getByRole("heading", { name: "Footer" }) });
+  const input = card.locator("#footer-about");
   const original = await input.inputValue();
-  await input.fill("QA TOP BAR TEXT");
+  await input.fill("QA FOOTER ABOUT TEXT");
   await card.getByRole("button", { name: "Save" }).click();
-  await toast(admin, "Top bar saved");
+  await toast(admin, "Footer saved");
   const html = await (await fetch(BASE + "/about")).text();
-  const ok = html.includes("QA TOP BAR TEXT") || html.includes("Offer"); // an active top-bar offer takes precedence
   await input.fill(original);
   await card.getByRole("button", { name: "Save" }).click();
-  await toast(admin, "Top bar saved");
-  expectTrue(ok, "header not updated");
+  await toast(admin, "Footer saved");
+  expectTrue(html.includes("QA FOOTER ABOUT TEXT"), "footer not updated on the live site");
 });
 
 await step("public pages still render after revalidation", async () => {

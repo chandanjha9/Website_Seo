@@ -8,7 +8,7 @@ import type { Staff } from "@/lib/auth/dal";
 const DEFAULTS: Record<string, unknown> = {
   general: seedSettings.general, branding: seedSettings.branding, contact: seedSettings.contact, analytics: seedSettings.analytics,
   maintenance: seedSettings.maintenance, top_bar: seedSettings.topBar, header_ctas: seedSettings.headerCtas, footer: seedSettings.footer,
-  whatsapp: seedSettings.whatsapp, seo_defaults: seedSettings.seoDefaults,
+  whatsapp: seedSettings.whatsapp, seo_defaults: seedSettings.seoDefaults, popup: seedSettings.popup,
 };
 
 /** Renders a SettingsEditor card for each key the user may edit. */

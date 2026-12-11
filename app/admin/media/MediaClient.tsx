@@ -6,6 +6,7 @@ import { Copy, Loader2, Trash2, Upload } from "lucide-react";
 import { deleteMedia, updateMediaAlt, uploadMedia } from "./actions";
 import { btn } from "@/components/admin/ui";
 import { useToast } from "@/components/admin/Toast";
+import { ACCEPT_ATTR, prepareImageUpload } from "@/lib/media/prepare-upload";
 
 export function MediaUploader() {
   const ref = useRef<HTMLInputElement>(null);
@@ -18,17 +19,26 @@ export function MediaUploader() {
         ref={ref}
         type="file"
         multiple
-        accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
+        accept={ACCEPT_ATTR}
         className="hidden"
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
           start(async () => {
             for (const f of files) {
+              const prepared = await prepareImageUpload(f);
+              if (!prepared.ok) {
+                toast(prepared.error, "error");
+                continue;
+              }
               const fd = new FormData();
-              fd.set("file", f);
+              fd.set("file", prepared.file);
               fd.set("folder", "library");
-              const r = await uploadMedia(fd);
-              toast(r.ok ? `Uploaded ${f.name}` : `${f.name}: ${r.error}`, r.ok ? "success" : "error");
+              try {
+                const r = await uploadMedia(fd);
+                toast(r.ok ? `Uploaded ${f.name}${prepared.note ? ` — ${prepared.note}` : ""}` : `${f.name}: ${r.error}`, r.ok ? "success" : "error");
+              } catch {
+                toast(`${f.name}: upload failed. Check your connection and that the image is under 5 MB.`, "error");
+              }
             }
             router.refresh();
             if (ref.current) ref.current.value = "";

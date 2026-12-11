@@ -19,6 +19,7 @@ export function ContactForm({
   defaultWebsite = "",
   submitLabel,
   dark = false,
+  idPrefix = "f",
 }: {
   services: string[];
   sourcePage: string;
@@ -26,6 +27,8 @@ export function ContactForm({
   defaultWebsite?: string;
   submitLabel?: string;
   dark?: boolean;
+  /** Prefix for element ids, so two forms can share a page. */
+  idPrefix?: string;
 }) {
   const [state, action, pending] = useActionState(submitInquiry, initial);
   // Set after mount, so the server can tell bots (instant submit) from people.
@@ -50,9 +53,9 @@ export function ContactForm({
   const val = (f: string) => (state.status === "error" ? state.values?.[f] : undefined);
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div>
-      <label htmlFor={`f-${name}`} className="label">{label}</label>
-      <input id={`f-${name}`} name={name} className="input" defaultValue={val(name)} aria-invalid={!!err(name)} aria-describedby={err(name) ? `e-${name}` : undefined} {...props} />
-      {err(name) && <p id={`e-${name}`} className="mt-1 text-xs text-red-600">{err(name)}</p>}
+      <label htmlFor={`${idPrefix}-${name}`} className="label">{label}</label>
+      <input id={`${idPrefix}-${name}`} name={name} className="input" defaultValue={val(name)} aria-invalid={!!err(name)} aria-describedby={err(name) ? `${idPrefix}-e-${name}` : undefined} {...props} />
+      {err(name) && <p id={`${idPrefix}-e-${name}`} className="mt-1 text-xs text-red-600">{err(name)}</p>}
     </div>
   );
 
@@ -63,8 +66,8 @@ export function ContactForm({
       <input ref={startedRef} type="hidden" name="form_started_at" defaultValue="" />
       {/* Spam trap: display:none so browsers/password managers never autofill it; only bots fill it. */}
       <div style={{ display: "none" }} aria-hidden="true">
-        <label htmlFor="hp_extra_info">Leave this field empty</label>
-        <input id="hp_extra_info" name="hp_extra_info" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <label htmlFor={`${idPrefix}-hp`}>Leave this field empty</label>
+        <input id={`${idPrefix}-hp`} name="hp_extra_info" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", project ? "First name *" : "Full name *", { autoComplete: project ? "given-name" : "name", required: true })}
@@ -73,16 +76,16 @@ export function ContactForm({
         {field("website", "Website URL", { placeholder: "example.com", inputMode: "url", defaultValue: val("website") ?? defaultWebsite })}
       </div>
       <div>
-        <label htmlFor="f-service" className="label">{project ? "Looking for *" : "Service you're interested in"}</label>
-        <select key={val("service") ?? "init"} id="f-service" name="service" className="input" defaultValue={val("service") ?? ""} required={project} aria-invalid={!!err("service")}>
+        <label htmlFor={`${idPrefix}-service`} className="label">{project ? "Looking for *" : "Service you're interested in"}</label>
+        <select key={val("service") ?? "init"} id={`${idPrefix}-service`} name="service" className="input" defaultValue={val("service") ?? ""} required={project} aria-invalid={!!err("service")}>
           <option value="">Please select</option>
           {services.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         {err("service") && <p className="mt-1 text-xs text-red-600">{err("service")}</p>}
       </div>
       <div>
-        <label htmlFor="f-message" className="label">{project ? "What are your business challenges?" : "Message *"}</label>
-        <textarea id="f-message" name="message" defaultValue={val("message")} rows={project ? 4 : 5} className="input" required={!project} aria-invalid={!!err("message")} placeholder={project ? "e.g. low traffic, few leads, not showing on Google Maps…" : "Tell us about your business and goals"} />
+        <label htmlFor={`${idPrefix}-message`} className="label">{project ? "What are your business challenges?" : "Message *"}</label>
+        <textarea id={`${idPrefix}-message`} name="message" defaultValue={val("message")} rows={project ? 4 : 5} className="input" required={!project} aria-invalid={!!err("message")} placeholder={project ? "e.g. low traffic, few leads, not showing on Google Maps…" : "Tell us about your business and goals"} />
         {err("message") && <p className="mt-1 text-xs text-red-600">{err("message")}</p>}
       </div>
       {state.status === "error" && <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{state.message}</p>}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, Clock } from "lucide-react";
 import type { HeroSection as T } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
+import { LinkedText } from "@/components/ui/LinkedText";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SectionShell, type SectionContext } from "./shared";
 import { HeroUrlForm } from "./HeroUrlForm";
@@ -23,7 +24,7 @@ export function HeroSection({ section, ctx }: { section: T; ctx: SectionContext 
           <h1 className="text-[clamp(2.1rem,4.6vw,3.5rem)] font-bold leading-[1.12]">
             <Accent text={d.title} />
           </h1>
-          <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-muted">{d.description}</p>
+          <p className="mt-5 max-w-xl text-[1.08rem] leading-relaxed text-muted"><LinkedText text={d.description} /></p>
           {d.highlights && (
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {d.highlights.map((h) => (
@@ -126,7 +127,7 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
           <h1 className="text-[clamp(2.1rem,4.8vw,3.6rem)] font-bold leading-[1.12] !text-white [&_.accent]:!text-accent">
             <Accent text={d.title} />
           </h1>
-          <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/85">{d.description}</p>
+          <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-white/85"><LinkedText text={d.description} tone="dark" /></p>
           {d.highlights && d.highlights.length > 0 && (
             <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
               {d.highlights.map((h) => (

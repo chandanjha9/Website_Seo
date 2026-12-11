@@ -64,6 +64,23 @@ export const seedSettings: WebsiteSettings = {
     title: "We'll be right back",
     message: "Our website is getting a quick upgrade. Please check back shortly.",
   },
+  popup: {
+    enabled: true,
+    badge: "Free SEO audit",
+    title: "Find out what's holding your *rankings* back",
+    text: "Share a few details and our team will send you a personalised SEO audit with quick wins — free, within 1 business day.",
+    image: null,
+    content: "form",
+    services: ["SEO Services", "AI SEO / GEO", "Local SEO", "PPC Management", "Social Media Marketing", "Web Design", "Other"],
+    submitLabel: "Get my free audit",
+    cta: { label: "Book a free consultation", url: "/free-consultation", variant: "primary" },
+    delaySeconds: 8,
+    exitIntent: true,
+    showOn: "all",
+    paths: [],
+    excludePaths: ["/contact", "/get-started", "/free-consultation", "/privacy-policy", "/terms-and-conditions"],
+    frequency: "day",
+  },
 };
 
 export const seedMenus: NavigationMenu[] = [

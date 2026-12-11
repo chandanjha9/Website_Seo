@@ -116,6 +116,60 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+/* Images and tables from the editor never overflow the column */
+.prose-cms img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.prose-cms table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.prose-cms th,
+.prose-cms td {
+  border: 1px solid var(--color-line);
+  padding: 0.5em 0.75em;
+}
+
+/* Internal links (interlinks) — highlighted so they stand out from plain text.
+   Applies to [text](/page) in section text and <a href="/…"> in rich text. */
+.internal-link,
+.prose-cms a[href^="/"],
+.prose-cms a[href^="#"] {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0 0.15em;
+  margin: 0 -0.05em;
+  border-radius: 4px;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 22%, transparent) 38%, transparent 38%);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-primary) 70%, transparent);
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.internal-link:hover,
+.internal-link:focus-visible,
+.prose-cms a[href^="/"]:hover,
+.prose-cms a[href^="#"]:hover {
+  color: var(--color-ink);
+  background-color: color-mix(in srgb, var(--color-secondary) 35%, transparent);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
+}
+.on-dark .internal-link,
+.internal-link-dark {
+  color: #fff;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 45%, transparent) 38%, transparent 38%);
+  box-shadow: inset 0 -2px 0 var(--color-secondary);
+}
+.on-dark .internal-link:hover,
+.internal-link-dark:hover {
+  color: var(--color-ink);
+  background-color: var(--color-secondary);
+}
 .prose-cms code {
   background: var(--color-primary-soft);
   color: var(--color-primary-dark);

@@ -26,6 +26,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Media Library", href: "/admin/media", icon: "Image", permission: "media.manage" },
       { label: "Blog", href: "/admin/blog", icon: "Newspaper", permission: "blog.view" },
       { label: "Offers & Promotions", href: "/admin/offers", icon: "Tag", permission: "offers.manage" },
+      { label: "Popup", href: "/admin/popup", icon: "SquareStack", permission: "settings.manage" },
     ],
   },
   {

@@ -4,7 +4,7 @@ import type { SectionType } from "@/lib/content/types";
 const heading: Field[] = [
   { name: "eyebrow", label: "Eyebrow (small label above title)", type: "text" },
   { name: "title", label: "Title", type: "text", help: "Wrap words in *asterisks* to highlight them in the brand colour." },
-  { name: "subtitle", label: "Subtitle", type: "textarea" },
+  { name: "subtitle", label: "Subtitle", type: "textarea", links: true },
 ];
 
 export const SECTION_LABELS: Record<SectionType, string> = {
@@ -31,7 +31,7 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
   hero: [
     { name: "eyebrow", label: "Eyebrow", type: "text" },
     { name: "title", label: "Heading", type: "text", help: "Wrap words in *asterisks* to highlight them." },
-    { name: "description", label: "Description", type: "textarea" },
+    { name: "description", label: "Description", type: "textarea", links: true },
     { name: "highlights", label: "Highlights (tick list)", type: "strings" },
     { name: "ctas", label: "Buttons", type: "list", itemLabel: "Button", fields: [
       { name: "label", label: "Text", type: "text" },
@@ -69,7 +69,7 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
     { name: "items", label: "Cards", type: "list", itemLabel: "Card", fields: [
       { name: "title", label: "Title", type: "text" },
       { name: "icon", label: "Icon", type: "icon" },
-      { name: "text", label: "Text", type: "textarea" },
+      { name: "text", label: "Text", type: "textarea", links: true },
       { name: "link", label: "Link (optional)", type: "cta" },
     ] },
   ],
@@ -100,7 +100,7 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
   ],
   process: [...heading, { name: "steps", label: "Steps", type: "list", itemLabel: "Step", fields: [
     { name: "title", label: "Title", type: "text" },
-    { name: "text", label: "Text", type: "textarea" },
+    { name: "text", label: "Text", type: "textarea", links: true },
   ] }],
   testimonials: [...heading, { name: "items", label: "Testimonials", type: "list", itemLabel: "Testimonial", fields: [
     { name: "quote", label: "Quote", type: "textarea" },
@@ -121,11 +121,11 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
   ] }],
   faq: [...heading, { name: "items", label: "Questions", type: "list", itemLabel: "Question", fields: [
     { name: "question", label: "Question", type: "text" },
-    { name: "answer", label: "Answer", type: "textarea" },
+    { name: "answer", label: "Answer", type: "textarea", links: true },
   ] }],
   cta: [
     { name: "title", label: "Title", type: "text" },
-    { name: "text", label: "Text", type: "textarea" },
+    { name: "text", label: "Text", type: "textarea", links: true },
     { name: "ctas", label: "Buttons", type: "list", itemLabel: "Button", fields: [
       { name: "label", label: "Text", type: "text" },
       { name: "url", label: "Link", type: "url" },

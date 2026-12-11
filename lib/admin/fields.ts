@@ -1,6 +1,6 @@
 /** Field schema used by the generic admin FormBuilder. Pure data, so it can be shared server/client. */
 export type Field =
-  | { name: string; label: string; type: "text" | "textarea" | "url" | "number" | "html" | "color" | "datetime" | "icon"; help?: string; placeholder?: string; required?: boolean }
+  | { name: string; label: string; type: "text" | "textarea" | "url" | "number" | "html" | "color" | "datetime" | "icon"; help?: string; placeholder?: string; required?: boolean; /** textarea only: allow [text](/page) internal links (the public renderer must support them). */ links?: boolean }
   | { name: string; label: string; type: "boolean"; help?: string }
   | { name: string; label: string; type: "select"; options: { value: string; label: string }[]; help?: string }
   | { name: string; label: string; type: "image"; help?: string }

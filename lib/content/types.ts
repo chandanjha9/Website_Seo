@@ -74,6 +74,26 @@ export interface WebsiteSettings {
     title: string;
     message: string;
   };
+  popup: SitePopupSettings;
+}
+
+/** Centred lead popup shown to visitors (admin → Popup). */
+export interface SitePopupSettings {
+  enabled: boolean;
+  badge: string;
+  title: string; // *words* highlighted
+  text: string;
+  image: MediaRef | null;
+  content: "form" | "button";
+  services: string[];
+  submitLabel: string;
+  cta: CtaLink | null;
+  delaySeconds: number;
+  exitIntent: boolean;
+  showOn: "all" | "home" | "paths";
+  paths: string[];
+  excludePaths: string[];
+  frequency: "session" | "day" | "week" | "always";
 }
 
 /* ---------- navigation_menus ---------- */
