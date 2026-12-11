@@ -67,7 +67,7 @@ export function PricingPlans({
       <SectionHeading heading={heading} className="mb-8 md:mb-10" />
 
       {free > 0 && (
-        <div className="mb-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-3" data-reveal>
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3" data-reveal>
           <div role="group" aria-label="Billing period" className="price-toggle relative grid grid-cols-2 rounded-full border border-line bg-white p-1 shadow-[var(--shadow-card)]">
             <span aria-hidden="true" className={cn("price-toggle-knob absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-primary-dark shadow-[0_8px_18px_-8px_var(--color-primary-dark)]", yearly && "translate-x-full")} />
             {(["Monthly", "Yearly"] as const).map((label) => {
@@ -98,7 +98,7 @@ export function PricingPlans({
       <div
         ref={rowRef}
         data-stagger
-        className="-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-5 pt-4 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden"
       >
         {plans.map((p) => (
           <PlanCard key={p.name} plan={p} yearly={yearly && free > 0} free={free} whatsappHref={whatsappHref} />
@@ -147,43 +147,43 @@ function PlanCard({ plan: p, yearly, free, whatsappHref }: { plan: PricingPlan; 
     <article
       data-highlighted={dark}
       className={cn(
-        "pcard relative flex w-[84%] max-w-[340px] shrink-0 snap-center flex-col rounded-[var(--radius-card)] border p-7 md:w-auto md:max-w-none",
+        "pcard relative flex w-[84%] max-w-[340px] shrink-0 snap-center flex-col rounded-[var(--radius-card)] border p-5 md:w-auto md:p-6 md:max-w-none",
         dark
-          ? "border-primary-dark bg-primary-dark bg-[radial-gradient(120%_70%_at_100%_0%,color-mix(in_srgb,var(--color-primary)_45%,transparent),transparent_60%)] text-white/85 shadow-[0_30px_60px_-25px_var(--color-primary-dark)] xl:-translate-y-3"
+          ? "border-primary-dark bg-primary-dark bg-[radial-gradient(120%_70%_at_100%_0%,color-mix(in_srgb,var(--color-primary)_45%,transparent),transparent_60%)] text-white/85 shadow-[0_30px_60px_-25px_var(--color-primary-dark)] xl:-translate-y-1.5"
           : "border-line bg-white shadow-[var(--shadow-card)]",
       )}
     >
       {p.badge && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-[0_8px_18px_-8px_var(--color-accent)]">{p.badge}</span>
       )}
-      <h3 className={cn("truncate text-xl", dark && "text-white")}>{p.name}</h3>
-      <p className={cn("mt-1 line-clamp-2 min-h-[2.9em] text-sm leading-[1.45]", dark ? "text-white/70" : "text-muted")}>{p.description}</p>
+      <h3 className={cn("truncate text-lg", dark && "text-white")}>{p.name}</h3>
+      <p className={cn("mt-0.5 line-clamp-1 text-[0.82rem] leading-snug", dark ? "text-white/70" : "text-muted")}>{p.description}</p>
 
-      <div className="mt-5">
+      <div className="mt-3.5">
         <span className={cn("block text-xs font-medium uppercase tracking-wide", dark ? "text-white/60" : "text-muted")}>Starts at</span>
         <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
           <span className="sr-only" aria-live="polite">{`${p.name}: ${priceText}${p.period ?? ""}`}</span>
-          <Odometer text={priceText} className={cn("font-serif text-[clamp(2.6rem,9vw,64px)] leading-none tracking-tight md:text-[64px] xl:text-[3.3rem]", dark ? "text-white" : "text-ink")} />
+          <Odometer text={priceText} className={cn("font-serif text-[clamp(2.4rem,8vw,3rem)] leading-none tracking-tight xl:text-[2.75rem]", dark ? "text-white" : "text-ink")} />
           {p.period && <span aria-hidden="true" className={cn("text-sm", dark ? "text-white/60" : "text-muted")}>{p.period}</span>}
         </p>
-        <p className={cn("mt-2 min-h-[2.6em] text-[0.8rem] leading-snug", dark ? "text-secondary" : "text-primary-dark")}>{note}</p>
+        <p className={cn("mt-1.5 min-h-[2.5em] text-[0.74rem] leading-snug", dark ? "text-secondary" : "text-primary-dark")}>{note}</p>
       </div>
 
-      <ul className={cn("mt-4 flex-1 space-y-2.5 border-t pt-5", dark ? "border-white/15" : "border-line")}>
+      <ul className={cn("mt-3 flex-1 space-y-1.5 border-t pt-3.5", dark ? "border-white/15" : "border-line")}>
         {p.features.map((f) => (
-          <li key={f} className="flex gap-2.5 text-[0.93rem]">
-            <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", dark ? "bg-white/15 text-secondary" : "bg-primary-soft text-primary-dark")}>
-              <Check className="size-3.5" aria-hidden="true" />
+          <li key={f} className="flex gap-2 text-[0.86rem] leading-snug">
+            <span className={cn("grid size-[18px] shrink-0 place-items-center rounded-full", dark ? "bg-white/15 text-secondary" : "bg-primary-soft text-primary-dark")}>
+              <Check className="size-3" aria-hidden="true" />
             </span>
             <span className={dark ? "text-white/90" : undefined}>{f}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-7 grid gap-2">
-        <CtaButton cta={{ ...p.cta, variant: dark ? "primary" : p.cta.variant ?? "outline" }} whatsappHref={whatsappHref} className="w-full" />
+      <div className="mt-5 flex items-center gap-2">
+        <CtaButton cta={{ ...p.cta, variant: dark ? "primary" : p.cta.variant ?? "outline" }} whatsappHref={whatsappHref} size="sm" className="flex-1" />
         {p.secondaryCta && (
-          <CtaButton cta={{ ...p.secondaryCta, variant: "ghost" }} whatsappHref={whatsappHref} size="sm" className={cn("w-full", dark && "!text-white hover:!text-secondary")} />
+          <CtaButton cta={{ ...p.secondaryCta, variant: "ghost" }} whatsappHref={whatsappHref} size="sm" className={cn("shrink-0 !px-2.5", dark && "!text-white hover:!text-secondary")} />
         )}
       </div>
     </article>
