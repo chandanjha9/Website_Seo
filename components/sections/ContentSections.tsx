@@ -7,6 +7,8 @@ import type {
   TrustStripSection,
 } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
+import { TestimonialWall } from "./TestimonialWall";
+import { PricingPlans } from "./PricingPlans";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { Icon } from "@/components/ui/Icon";
@@ -77,42 +79,7 @@ export function PricingBlock({ section, ctx }: { section: PricingSection; ctx: S
   const d = section.data;
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={d} />
-      <div data-stagger className="grid gap-6 pt-3 md:grid-cols-2 xl:grid-cols-4">
-        {d.plans.map((p) => (
-          <article
-            key={p.name}
-            className={cn(
-              "pcard flex h-full flex-col rounded-[var(--radius-card)] border bg-white p-7",
-              p.highlighted ? "border-primary bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-primary)_7%,white),white_45%)] shadow-[var(--shadow-card-hover)] ring-1 ring-primary xl:-translate-y-2" : "border-line shadow-[var(--shadow-card)]",
-            )}
-          >
-            {p.badge && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[linear-gradient(135deg,var(--color-accent),var(--color-accent-hover))] px-3.5 py-1 text-xs font-semibold uppercase tracking-wide text-white shadow-[0_8px_18px_-8px_var(--color-accent)]">{p.badge}</span>
-            )}
-            <h3 className="truncate text-xl">{p.name}</h3>
-            <p className="mt-1 line-clamp-2 min-h-[2.9em] text-sm leading-[1.45] text-muted">{p.description}</p>
-            <div className="mt-5">
-              <span className="block text-xs font-medium uppercase tracking-wide text-muted">Starts at</span>
-              <p className="mt-1 flex flex-wrap items-baseline gap-x-1">
-                <span className="whitespace-nowrap font-mono text-[clamp(1.6rem,2.3vw,2rem)] font-medium tracking-tight text-ink">{p.price}</span>
-                {p.period && <span className="text-sm text-muted">{p.period}</span>}
-              </p>
-            </div>
-            <ul className="mt-5 flex-1 space-y-2.5 border-t border-line pt-5">
-              {p.features.map((f) => (
-                <li key={f} className="flex gap-2 text-[0.93rem]">
-                  <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" /> {f}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 grid gap-2">
-              <CtaButton cta={{ ...p.cta, variant: p.highlighted ? "primary" : p.cta.variant ?? "outline" }} whatsappHref={ctx.whatsappHref} className="w-full" />
-              {p.secondaryCta && <CtaButton cta={{ ...p.secondaryCta, variant: "ghost" }} whatsappHref={ctx.whatsappHref} size="sm" className="w-full" />}
-            </div>
-          </article>
-        ))}
-      </div>
+      <PricingPlans heading={d} plans={d.plans} yearlyMonthsFree={d.yearlyMonthsFree} compare={d.compare} whatsappHref={ctx.whatsappHref} />
     </SectionShell>
   );
 }
@@ -192,8 +159,15 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
   );
 }
 
-export function TestimonialsBlock({ section }: { section: TestimonialsSection }) {
+export function TestimonialsBlock({ section, ctx }: { section: TestimonialsSection; ctx?: SectionContext }) {
   const d = section.data;
+  if (d.layout === "wall" && d.items.length > 0) {
+    return (
+      <SectionShell style={section.style}>
+        <TestimonialWall heading={d} items={d.items} cta={d.cta} whatsappHref={ctx?.whatsappHref ?? null} />
+      </SectionShell>
+    );
+  }
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />

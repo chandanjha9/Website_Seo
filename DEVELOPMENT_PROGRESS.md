@@ -435,3 +435,26 @@ See **docs/TESTING_REPORT.md**. Highlights:
   - Case-study headers line up using CSS subgrid.
   - Blog cards without an image show branded artwork instead of repeating the title.
 - **Overlap fix:** on phones the floating WhatsApp button is smaller and appears only after scrolling, so it no longer covers the hero text.
+
+## Review wall, counting stats, pricing upgrade (2026-12-12)
+- **Testimonials → "Review wall" layout** (Admin → section Layout):
+  - Three columns of reviews scroll upwards forever at 54, 66 and 60 seconds; the middle column runs the other way.
+  - The top and bottom edges fade out.
+  - Hover, focus or a touch-press pauses a column, and a Pause button stops them all.
+  - Service filter chips (a radio group) dim the other reviews to 22% in grey instead of reflowing.
+  - **Calculated, not hard-coded:** the score and review counts come from the reviews themselves.
+  - New review fields: highlight phrase, tag, month, verified.
+  - **Phones:** one column, 460px tall. **Reduced motion:** an ordinary scroll box.
+  - The homepage gets 12 clearly-marked sample reviews (no names, dates or verified ticks) via `scripts/apply-review-wall.mts`.
+- **Hero stats bar:**
+  - A "By the numbers" label.
+  - Values count up from zero, with a thin bar filling under each number, when the bar comes into view.
+  - The server HTML has the real numbers, for SEO and reduced motion.
+- **Pricing cards (`PricingPlans.tsx`):**
+  - Monthly/Yearly toggle with a springy knob, driven by `yearlyMonthsFree`; yearly prices are calculated.
+  - Odometer prices.
+  - A "billed yearly, you save" note.
+  - The highlighted plan is a dark card.
+  - "Compare every feature" table: grouped, animated open with grid-template-rows, closed with Escape.
+  - **Phones:** the cards become a scroll-snap row centred on the highlighted plan, and the table shows one plan at a time.
+  - Homepage extras applied via `scripts/apply-pricing-extras.mts`.

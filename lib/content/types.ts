@@ -203,9 +203,20 @@ export interface PricingPlan {
   highlighted?: boolean;
 }
 
+export interface PricingCompareGroup {
+  group: string;
+  /** values: one per plan, in plan order — "yes" ✓, "no" –, or any short text */
+  rows: { feature: string; values: string[] }[];
+}
+
 export type PricingSection = SectionBase<
   "pricing",
-  Heading & { plans: PricingPlan[] }
+  Heading & {
+    plans: PricingPlan[];
+    /** Months free when paying yearly; 0 / empty hides the Monthly–Yearly toggle. */
+    yearlyMonthsFree?: number;
+    compare?: PricingCompareGroup[];
+  }
 >;
 
 export type PricingTableSection = SectionBase<
@@ -221,10 +232,28 @@ export type ProcessSection = SectionBase<
   Heading & { steps: { title: string; text: string }[] }
 >;
 
+export interface TestimonialItem {
+  quote: string;
+  name: string;
+  role: string;
+  rating?: number;
+  /** Wall layout: service the review is about (also the filter chip). */
+  tag?: string;
+  /** Wall layout: exact phrase inside the quote shown on a highlighter. */
+  highlight?: string;
+  /** Wall layout: e.g. "Nov 2026". */
+  date?: string;
+  /** Wall layout: show a verified tick (only for reviews you can verify). */
+  verified?: boolean;
+}
+
 export type TestimonialsSection = SectionBase<
   "testimonials",
   Heading & {
-    items: { quote: string; name: string; role: string; rating?: number }[];
+    /** "grid" (cards) or "wall" (auto-scrolling review wall with filters). */
+    layout?: "grid" | "wall";
+    cta?: CtaLink | null;
+    items: TestimonialItem[];
   }
 >;
 

@@ -395,3 +395,147 @@ html.fx-ready [data-reveal].is-in {
     display: none;
   }
 }
+
+/* ======================================================================
+   Review wall (components/sections/TestimonialWall.tsx)
+   ====================================================================== */
+/* Title: the *accent* word gets a marker band instead of a colour change */
+.review-wall-title .accent {
+  background: none;
+  color: var(--color-ink);
+  -webkit-text-fill-color: currentColor;
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+.review-wall-title .accent::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.06em;
+  height: 0.34em;
+  z-index: -1;
+  border-radius: 0.12em;
+  background: color-mix(in srgb, var(--color-accent) 78%, transparent);
+  transform: skew(-8deg) rotate(-1deg);
+}
+.review-mark {
+  color: inherit;
+  padding: 0 0.12em;
+  border-radius: 0.2em;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-primary) 32%, transparent) 62%, transparent 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.review-wall-viewport {
+  height: 640px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.review-col {
+  min-width: 0;
+  outline: none;
+  border-radius: var(--radius-card);
+}
+.review-col:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+.review-track {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem; /* keeps the gap between the two copies equal to the card gap */
+  animation: review-up linear infinite;
+  will-change: transform;
+}
+.review-track.is-reverse {
+  animation-direction: reverse;
+}
+@keyframes review-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.review-col:hover .review-track,
+.review-col:focus-within .review-track,
+.review-col.is-held .review-track,
+.review-wall.is-paused .review-track {
+  animation-play-state: paused;
+}
+.review-card.is-dimmed {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+.review-card:not(.is-dimmed):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+@media (max-width: 767px) {
+  .review-wall-viewport {
+    height: 460px;
+  }
+}
+
+/* Reduced motion: no scrolling animation; the wall becomes an ordinary scroll box */
+@media (prefers-reduced-motion: reduce) {
+  .review-track {
+    animation: none;
+  }
+  .review-copy,
+  .review-wall-pause {
+    display: none;
+  }
+  .review-wall-viewport {
+    overflow-y: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ======================================================================
+   Pricing (components/sections/PricingPlans.tsx)
+   ====================================================================== */
+.price-toggle-knob {
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.odometer {
+  font-variant-numeric: tabular-nums;
+}
+.odometer-digit {
+  display: inline-block;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  vertical-align: top;
+}
+.odometer-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.75s cubic-bezier(0.34, 1.32, 0.5, 1);
+}
+.odometer-strip > span {
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.compare-expander {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.compare-expander.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .price-toggle-knob,
+  .odometer-strip,
+  .compare-expander {
+    transition: none;
+  }
+}

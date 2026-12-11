@@ -73,9 +73,18 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
       { name: "link", label: "Link (optional)", type: "cta" },
     ] },
   ],
-  pricing: [...heading, { name: "plans", label: "Plans", type: "list", itemLabel: "Plan", fields: [
+  pricing: [...heading,
+    { name: "yearlyMonthsFree", label: "Months free on yearly billing (0 hides the Monthly / Yearly toggle)", type: "number", help: "Yearly prices are calculated from the monthly price, e.g. 2 → pay 10 months for 12." },
+    { name: "compare", label: "“Compare every feature” table (optional)", type: "list", itemLabel: "Group", fields: [
+      { name: "group", label: "Group name", type: "text", placeholder: "Reporting & Support" },
+      { name: "rows", label: "Rows", type: "list", itemLabel: "Row", fields: [
+        { name: "feature", label: "Feature", type: "text" },
+        { name: "values", label: "One value per plan, in plan order (yes = ✓, no = –, or short text)", type: "strings" },
+      ] },
+    ] },
+    { name: "plans", label: "Plans", type: "list", itemLabel: "Plan", fields: [
     { name: "name", label: "Plan name", type: "text" },
-    { name: "price", label: "Price (e.g. $299)", type: "text" },
+    { name: "price", label: "Monthly price (e.g. ₹24,999)", type: "text" },
     { name: "period", label: "Period (e.g. /month)", type: "text" },
     { name: "description", label: "Short description", type: "text" },
     { name: "badge", label: "Badge (e.g. Most Popular)", type: "text" },
@@ -102,12 +111,24 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
     { name: "title", label: "Title", type: "text" },
     { name: "text", label: "Text", type: "textarea", links: true },
   ] }],
-  testimonials: [...heading, { name: "items", label: "Testimonials", type: "list", itemLabel: "Testimonial", fields: [
-    { name: "quote", label: "Quote", type: "textarea" },
-    { name: "name", label: "Name", type: "text" },
-    { name: "role", label: "Role / company", type: "text" },
-    { name: "rating", label: "Rating (1–5)", type: "number" },
-  ] }],
+  testimonials: [
+    ...heading,
+    { name: "layout", label: "Layout", type: "select", options: [
+      { value: "grid", label: "Cards (grid)" },
+      { value: "wall", label: "Review wall (auto-scrolling columns + filters)" },
+    ], help: "Review wall: the score and counts are calculated from the reviews below. The highlighted title word (*word*) gets a marker band." },
+    { name: "cta", label: "Button (review wall)", type: "cta" },
+    { name: "items", label: "Testimonials", type: "list", itemLabel: "Testimonial", fields: [
+      { name: "quote", label: "Quote", type: "textarea" },
+      { name: "highlight", label: "Highlight phrase (must appear in the quote exactly)", type: "text" },
+      { name: "name", label: "Name", type: "text" },
+      { name: "role", label: "Role / company", type: "text" },
+      { name: "rating", label: "Rating (1–5)", type: "number" },
+      { name: "tag", label: "Service tag (used as the filter)", type: "text", placeholder: "Local SEO" },
+      { name: "date", label: "Month", type: "text", placeholder: "Nov 2026" },
+      { name: "verified", label: "Verified client (shows a tick)", type: "boolean" },
+    ] },
+  ],
   case_studies: [...heading, { name: "items", label: "Case studies", type: "list", itemLabel: "Case study", fields: [
     { name: "client", label: "Client", type: "text" },
     { name: "industry", label: "Industry", type: "text" },
@@ -177,6 +198,16 @@ export const STYLE_FIELDS: Field[] = [
 export function normalizeSectionData(type: SectionType, data: Record<string, unknown>) {
   const d = { ...data };
   if (type === "card_grid" && d.columns) d.columns = Number(d.columns);
+  if (type === "pricing") {
+    const n = Math.round(Number(d.yearlyMonthsFree));
+    d.yearlyMonthsFree = Number.isFinite(n) ? Math.min(11, Math.max(0, n)) : 0;
+  }
+  if (type === "testimonials" && Array.isArray(d.items)) {
+    d.items = (d.items as Record<string, unknown>[]).map((i) => {
+      const r = Math.round(Number(i.rating));
+      return { ...i, rating: Number.isFinite(r) && r > 0 ? Math.min(5, r) : undefined, tag: String(i.tag ?? "").trim() || undefined, highlight: String(i.highlight ?? "").trim() || undefined };
+    });
+  }
   if (type === "pricing_table" && Array.isArray(d.rows)) {
     d.rows = (d.rows as { feature: string; values: (string | boolean)[] }[]).map((r) => ({
       ...r,

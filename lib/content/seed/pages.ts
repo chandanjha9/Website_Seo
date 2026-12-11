@@ -24,6 +24,60 @@ const sampleTestimonials: PageSection = {
   },
 };
 
+
+/** Homepage pricing extras: yearly toggle + comparison table (columns follow the plan order: SEO, PPC, AI SEO, Digital Marketing). */
+export const PRICING_EXTRAS = {
+  yearlyMonthsFree: 2,
+  compare: [
+    { group: "Strategy & Research", rows: [
+      { feature: "Keyword research & mapping", values: ["yes", "yes", "yes", "yes"] },
+      { feature: "Competitor analysis", values: ["yes", "yes", "yes", "yes"] },
+      { feature: "AI visibility audit", values: ["no", "no", "yes", "no"] },
+    ] },
+    { group: "On-page & Technical", rows: [
+      { feature: "On-page optimisation", values: ["yes", "no", "yes", "yes"] },
+      { feature: "Technical SEO fixes", values: ["yes", "no", "yes", "yes"] },
+      { feature: "Entity & schema markup", values: ["Basic", "no", "yes", "Basic"] },
+      { feature: "Landing page CRO", values: ["no", "no", "no", "yes"] },
+    ] },
+    { group: "Campaigns & Content", rows: [
+      { feature: "Ad campaign setup & management", values: ["no", "yes", "no", "yes"] },
+      { feature: "Ad copy & A/B testing", values: ["no", "yes", "no", "yes"] },
+      { feature: "Answer-ready content", values: ["no", "no", "yes", "no"] },
+      { feature: "Social media & content calendar", values: ["no", "no", "no", "yes"] },
+    ] },
+    { group: "Reporting & Support", rows: [
+      { feature: "Monthly reporting", values: ["yes", "yes", "yes", "yes"] },
+      { feature: "Conversion tracking", values: ["Basic", "yes", "Basic", "yes"] },
+      { feature: "LLM mention tracking", values: ["no", "no", "yes", "no"] },
+      { feature: "Dedicated strategist", values: ["no", "no", "no", "yes"] },
+    ] },
+  ],
+};
+
+/** Homepage review wall. SAMPLE reviews: no real names, no dates and no verified ticks until real reviews are entered. */
+export const REVIEW_WALL_DATA = {
+  layout: "wall" as const,
+  eyebrow: "Client reviews",
+  title: "Brands that used to be *invisible* on Google",
+  subtitle: "Sample reviews. Replace them with real client reviews in Admin → Homepage → Testimonials.",
+  cta: { label: "Book a free strategy call", url: "/free-consultation", variant: "primary" as const },
+  items: [
+    { quote: "We were stuck on page three for years. Within five months our main service pages reached the top three and enquiries finally started coming from search.", highlight: "reached the top three", name: "Interior design studio", role: "Founder", rating: 5, tag: "Local SEO" },
+    { quote: "Our brand now shows up when people ask ChatGPT and Gemini for recommendations in our category. That simply was not happening before.", highlight: "shows up when people ask ChatGPT", name: "B2B SaaS company", role: "Head of Marketing", rating: 5, tag: "AI SEO" },
+    { quote: "Category pages were rewritten and the product feed cleaned up. Organic revenue grew every single month after the fix.", highlight: "Organic revenue grew every single month", name: "D2C skincare brand", role: "Co-founder", rating: 5, tag: "E-commerce SEO" },
+    { quote: "They cut our wasted ad spend in the first fortnight and the cost per lead dropped without losing volume.", highlight: "cost per lead dropped", name: "Real estate developer", role: "Sales Director", rating: 5, tag: "PPC" },
+    { quote: "The technical audit found crawl problems three previous agencies had missed. Once fixed, indexed pages doubled.", highlight: "indexed pages doubled", name: "Online education platform", role: "CTO", rating: 5, tag: "Technical SEO" },
+    { quote: "We now appear in the map pack for all four of our clinic locations, and phone calls from Google have gone up a lot.", highlight: "map pack for all four", name: "Multi-location clinic", role: "Operations Manager", rating: 5, tag: "Local SEO" },
+    { quote: "Clear monthly reports that our management actually reads. Every number is tied to leads, not vanity metrics.", highlight: "tied to leads", name: "Manufacturing company", role: "Managing Director", rating: 4, tag: "Technical SEO" },
+    { quote: "Answer-ready content and schema helped our guides get quoted in AI Overviews. Traffic quality improved straight away.", highlight: "quoted in AI Overviews", name: "Fintech startup", role: "Growth Lead", rating: 5, tag: "AI SEO" },
+    { quote: "Shopping campaigns and SEO finally work together. We stopped paying for clicks on terms we already rank for.", highlight: "finally work together", name: "Home decor store", role: "Owner", rating: 5, tag: "E-commerce SEO" },
+    { quote: "Landing pages were rebuilt around search intent and our conversion rate from ads nearly doubled.", highlight: "nearly doubled", name: "Travel agency", role: "Marketing Manager", rating: 5, tag: "PPC" },
+    { quote: "Honest advice, no long lock-in and a dedicated manager who replies the same day. Exactly what a small business needs.", highlight: "replies the same day", name: "Local bakery chain", role: "Owner", rating: 5, tag: "Local SEO" },
+    { quote: "Core Web Vitals moved from red to green across the site and rankings followed within weeks.", highlight: "from red to green", name: "News publisher", role: "Product Manager", rating: 4, tag: "Technical SEO" },
+  ],
+};
+
 const defaultCta = (title: string): PageSection => ({
   id: id(),
   type: "cta",
@@ -123,6 +177,7 @@ const home: Page = {
         eyebrow: "Plans & Pricing",
         title: "Affordable plans for *every stage* of growth",
         subtitle: "Transparent monthly pricing. Pick a starting point — we customise every plan to your goals.",
+        ...PRICING_EXTRAS,
         plans: [
           { name: "SEO", price: "₹24,999", period: "/month", description: "Organic growth on Google", features: ["Keyword research & mapping", "On-page optimisation", "Technical fixes", "Monthly reporting"], cta: { label: "View Plans", url: "/packages/seo-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
           { name: "PPC", price: "₹19,999", period: "/month", description: "Google & social ads management", features: ["Campaign setup", "Ad copy & A/B testing", "Conversion tracking", "Bid optimisation"], cta: { label: "View Plans", url: "/packages/ppc-packages", variant: "outline" }, secondaryCta: { label: "Contact Us", url: "/contact" } },
@@ -199,7 +254,7 @@ const home: Page = {
         cta: { label: "View all tools", url: "/tools", variant: "primary" },
       },
     },
-    sampleTestimonials,
+    { ...sampleTestimonials, id: id(), data: REVIEW_WALL_DATA },
     {
       id: id(),
       type: "card_grid",

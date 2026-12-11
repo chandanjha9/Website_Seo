@@ -3,6 +3,7 @@ import { CheckCircle2, Clock } from "lucide-react";
 import type { HeroSection as T } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
 import { LinkedText } from "@/components/ui/LinkedText";
+import { HeroStatCounters } from "./HeroStatCounters";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { SectionShell, type SectionContext } from "./shared";
 import { HeroUrlForm } from "./HeroUrlForm";
@@ -169,21 +170,8 @@ function HeroStatsBar({ items }: { items: { value: string; label: string }[] }) 
     // Brand styling: teal glass panel, teal→orange accent line, mono numbers like the site's other stats.
     <div className="animate-fade-up relative mx-auto mt-12 max-w-6xl overflow-hidden rounded-[var(--radius-card)] border border-primary/40 bg-primary-dark/60 shadow-[0_24px_60px_-24px_rgb(8_47_48/0.9)] backdrop-blur-md [animation-delay:200ms] md:mt-16">
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-primary to-accent" />
-      <dl className="grid grid-cols-2 md:flex md:divide-x md:divide-white/15 [&>*:last-child:nth-child(odd)]:col-span-2">
-        {items.map((s) => {
-          const [, num, suffix] = s.value.match(/^(.*?)([+%×x]*)$/) ?? [s.value, s.value, ""];
-          return (
-            <div key={s.label} className="group flex flex-1 flex-col items-center justify-center px-4 py-5 text-center transition-colors hover:bg-white/5 md:py-6">
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-mono text-[1.75rem] font-medium leading-none tracking-tight text-white md:text-[2.1rem]">
-                {num}
-                {suffix && <span className="text-secondary">{suffix}</span>}
-              </dd>
-              <dd className="mt-2 text-[0.8rem] font-medium uppercase tracking-[0.08em] text-primary-soft/85">{s.label}</dd>
-            </div>
-          );
-        })}
-      </dl>
+      <p className="pt-4 text-center text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-secondary/90 md:absolute md:left-1/2 md:top-0 md:-translate-x-1/2 md:rounded-b-lg md:bg-primary-dark/90 md:px-3 md:pb-1 md:pt-1.5">By the numbers</p>
+      <HeroStatCounters items={items} />
     </div>
   );
 }

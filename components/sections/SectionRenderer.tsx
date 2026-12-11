@@ -21,7 +21,7 @@ export function SectionRenderer({ sections, ctx }: { sections: PageSection[]; ct
           case "pricing": return <PricingBlock key={s.id} section={s} ctx={ctx} />;
           case "pricing_table": return <PricingTableBlock key={s.id} section={s} ctx={ctx} />;
           case "process": return <ProcessBlock key={s.id} section={s} />;
-          case "testimonials": return <TestimonialsBlock key={s.id} section={s} />;
+          case "testimonials": return <TestimonialsBlock key={s.id} section={s} ctx={ctx} />;
           case "case_studies": return <CaseStudiesBlock key={s.id} section={s} />;
           case "faq": return <FaqBlock key={s.id} section={s} />;
           case "cta": return <CtaBlock key={s.id} section={s} ctx={ctx} />;
