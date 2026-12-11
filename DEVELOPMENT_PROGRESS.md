@@ -458,3 +458,25 @@ See **docs/TESTING_REPORT.md**. Highlights:
   - "Compare every feature" table: grouped, animated open with grid-template-rows, closed with Escape.
   - **Phones:** the cards become a scroll-snap row centred on the highlighted plan, and the table shows one plan at a time.
   - Homepage extras applied via `scripts/apply-pricing-extras.mts`.
+
+## Client logo carousel: "Smart marketing for mid-size businesses" (2026-12-12)
+- **New section type `logo_carousel`** (migration 7 only widens the allowed section types).
+  - Admin-editable per logo: name, town, industry, mark, brand colour, wordmark style, quote, author, result, and a "sample" flag.
+- **Two rows of 12 logo tiles:**
+  - Row 1 drifts left and row 2 right, at 46 px/s (34 on phones).
+  - Each row is one real set plus aria-hidden clones, wrapped by the width of one set, with masked edges.
+  - Logos rest in greyscale at 82% opacity; hover, focus or selection shows the brand colour with an outline and a 3px lift.
+- **Interaction:**
+  - Hover eases a row to a stop; dragging scrubs it with momentum.
+  - Tapping a logo opens a dark quote panel with the result.
+  - Keyboard focus stops the row and centres the logo; Enter opens it.
+  - Round pause button.
+  - Phones: 166×70 tiles. Reduced motion: still rows that can still be dragged.
+- **Homepage content:** 24 invented sample brands, each labelled "Sample" in the panel.
+  - Added after "What We Do" via `scripts/apply-logo-carousel.mts`, which refreshes only all-sample data.
+  - Replace them with real clients before launch.
+- 2026-12-12 (client request):
+  - Pause removed from the review wall and the logo carousel: no buttons, and they keep moving on hover, focus or touch. Reduced-motion still stops them.
+  - Hero video is no longer zoomed:
+    - Desktop: the section follows the video's 16:9 shape, capped at 1200px.
+    - Phones: the full frame sits at the top with a blurred still behind the rest.

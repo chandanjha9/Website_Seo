@@ -458,12 +458,6 @@ html.fx-ready [data-reveal].is-in {
   from { transform: translateY(0); }
   to { transform: translateY(-50%); }
 }
-.review-col:hover .review-track,
-.review-col:focus-within .review-track,
-.review-col.is-held .review-track,
-.review-wall.is-paused .review-track {
-  animation-play-state: paused;
-}
 .review-card.is-dimmed {
   opacity: 0.22;
   filter: grayscale(1);
@@ -484,8 +478,7 @@ html.fx-ready [data-reveal].is-in {
   .review-track {
     animation: none;
   }
-  .review-copy,
-  .review-wall-pause {
+  .review-copy {
     display: none;
   }
   .review-wall-viewport {
@@ -537,5 +530,52 @@ html.fx-ready [data-reveal].is-in {
   .odometer-strip,
   .compare-expander {
     transition: none;
+  }
+}
+
+/* ======================================================================
+   Client logo carousel (components/sections/LogoCarousel.tsx)
+   ====================================================================== */
+.logo-row {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.logo-tile {
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-line);
+  filter: grayscale(1);
+  opacity: 0.82;
+  transition: filter 0.35s ease, opacity 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.logo-tile .logo-mark,
+.logo-tile .logo-word {
+  transition: color 0.35s ease;
+}
+.logo-tile:hover,
+.logo-tile:focus-visible,
+.logo-tile.is-active {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--brand);
+  box-shadow: 0 14px 28px -18px var(--brand);
+  outline: none;
+}
+.logo-tile:hover .logo-mark,
+.logo-tile:focus-visible .logo-mark,
+.logo-tile.is-active .logo-mark,
+.logo-tile:hover .logo-word,
+.logo-tile:focus-visible .logo-word,
+.logo-tile.is-active .logo-word {
+  color: var(--brand);
+}
+.quote-panel {
+  animation: fade-up 0.45s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-tile,
+  .quote-panel {
+    transition: none;
+    animation: none;
   }
 }

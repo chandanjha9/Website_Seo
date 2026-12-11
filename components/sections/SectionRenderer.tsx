@@ -7,6 +7,7 @@ import {
 } from "./ContentSections";
 import { BlogFeedBlock, ContactFormBlock, OffersBlock, ToolsBlock } from "./DynamicSections";
 import { ProjectFormBlock } from "./ProjectFormSection";
+import { LogoCarouselBlock } from "./LogoCarousel";
 
 /** Renders CMS sections in their configured order. Unknown types are skipped safely. */
 export function SectionRenderer({ sections, ctx }: { sections: PageSection[]; ctx: SectionContext }) {
@@ -31,6 +32,7 @@ export function SectionRenderer({ sections, ctx }: { sections: PageSection[]; ct
           case "blog_feed": return <BlogFeedBlock key={s.id} section={s} ctx={ctx} />;
           case "contact_form": return <ContactFormBlock key={s.id} section={s} ctx={ctx} />;
           case "project_form": return <ProjectFormBlock key={s.id} section={s} ctx={ctx} />;
+          case "logo_carousel": return <LogoCarouselBlock key={s.id} section={s} />;
           default: return null;
         }
       })}

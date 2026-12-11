@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import { BadgeCheck, Pause, Play, Star } from "lucide-react";
+import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { BadgeCheck, Star } from "lucide-react";
 import type { CtaLink, Heading, TestimonialItem } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -18,7 +18,6 @@ const DURATIONS = [54, 66, 60]; // seconds per loop for the three desktop column
  */
 export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading: Heading; items: TestimonialItem[]; cta?: CtaLink | null; whatsappHref: string | null }) {
   const [filter, setFilter] = useState(ALL);
-  const [paused, setPaused] = useState(false);
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const uid = useId();
 
@@ -45,7 +44,7 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
   };
 
   return (
-    <div className={cn("review-wall grid items-start gap-10 lg:grid-cols-[350px_1fr] lg:gap-14", paused && "is-paused")}>
+    <div className="review-wall grid items-start gap-10 lg:grid-cols-[350px_1fr] lg:gap-14">
       {/* ---------- Left: summary + controls ---------- */}
       <div className="min-w-0" data-reveal>
         {heading.eyebrow && (
@@ -107,16 +106,6 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           {cta?.label && cta.url && <CtaButton cta={{ ...cta, variant: cta.variant ?? "primary" }} whatsappHref={whatsappHref} />}
-          <button
-            type="button"
-            aria-pressed={paused}
-            aria-controls={`${uid}-wall`}
-            onClick={() => setPaused((p) => !p)}
-            className="btn-fx review-wall-pause inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink hover:border-primary-dark"
-          >
-            {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
-            {paused ? "Play" : "Pause"}
-          </button>
         </div>
       </div>
 
@@ -138,20 +127,9 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
 }
 
 function Column({ items, filter, duration, reverse }: { items: TestimonialItem[]; filter: string; duration: number; reverse?: boolean }) {
-  const [held, setHeld] = useState(false);
   if (items.length === 0) return <div />;
-  // Touch: a press toggles the pause (mouse users pause by hovering, keyboard users by focusing).
-  const onPointerDown = (e: PointerEvent) => {
-    if (e.pointerType === "touch") setHeld((h) => !h);
-  };
   return (
-    <div
-      className={cn("review-col", held && "is-held")}
-      onPointerDown={onPointerDown}
-      tabIndex={0}
-      role="group"
-      aria-label="Scrolling reviews (paused while focused)"
-    >
+    <div className="review-col">
       <ul className={cn("review-track", reverse && "is-reverse")} style={{ animationDuration: `${duration}s` }}>
         {items.map((it, i) => <Card key={`a${i}`} item={it} filter={filter} />)}
         {/* Second copy makes the loop seamless; hidden from screen readers and keyboard */}

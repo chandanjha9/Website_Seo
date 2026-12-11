@@ -1,4 +1,4 @@
-import type { Page, PageSection, PricingTableSection } from "../types";
+import type { LogoCarouselSection, Page, PageSection, PricingTableSection } from "../types";
 
 const NOW = "2026-12-10T00:00:00.000Z";
 let sid = 0;
@@ -52,6 +52,39 @@ export const PRICING_EXTRAS = {
       { feature: "LLM mention tracking", values: ["no", "no", "yes", "no"] },
       { feature: "Dedicated strategist", values: ["no", "no", "no", "yes"] },
     ] },
+  ],
+};
+
+/** Homepage client logo carousel. SAMPLE brands (invented names, marked "Sample") until real clients are added. */
+export const LOGO_CAROUSEL_DATA: LogoCarouselSection["data"] = {
+  eyebrow: "Our clients",
+  title: "Smart marketing for *mid-size* businesses",
+  subtitle: "SEO, AI search, paid ads and content for growing brands that have outgrown freelancers but don't need a giant agency. Sample brands shown — replace them with your real clients in the admin panel.",
+  items: [
+    { name: "Verdant", place: "Pune", industry: "Organic food", mark: "leaf", color: "#3f8f4e", typeStyle: "serif", quote: "Our product pages now rank for the searches that actually turn into orders.", author: "Founder", statValue: "+164%", statLabel: "organic orders", sample: true },
+    { name: "Kilnworks", place: "Jaipur", industry: "Ceramics", mark: "flame", color: "#c2562f", typeStyle: "sans-caps", quote: "Instagram and Google Shopping finally work as one channel instead of two.", author: "Co-founder", statValue: "3.8×", statLabel: "return on ad spend", sample: true },
+    { name: "Northpeak", place: "Dehradun", industry: "Travel", mark: "mountain", color: "#2f6fa8", typeStyle: "sans-heavy", quote: "Our trek guides get quoted in AI answers, and bookings followed.", author: "Marketing Head", statValue: "+92%", statLabel: "enquiries", sample: true },
+    { name: "Brightbyte", place: "Bengaluru", industry: "B2B SaaS", mark: "cpu", color: "#6b4fd8", typeStyle: "mono", quote: "Demo requests from search doubled without raising the ad budget.", author: "Head of Growth", statValue: "2.1×", statLabel: "demo requests", sample: true },
+    { name: "Saffron", place: "Lucknow", industry: "Restaurants", mark: "utensils", color: "#d9822b", typeStyle: "serif-italic", quote: "All three outlets now show in the map pack for “dinner near me”.", author: "Owner", statValue: "+210%", statLabel: "calls from Maps", sample: true },
+    { name: "Pawsome", place: "Chandigarh", industry: "Pet clinic", mark: "paw", color: "#c94f7c", typeStyle: "sans-light", quote: "We stopped relying on walk-ins — appointments now come from Google.", author: "Clinic Manager", statValue: "+138%", statLabel: "online bookings", sample: true },
+    { name: "Ironleaf", place: "Mumbai", industry: "Gyms", mark: "dumbbell", color: "#1f8a8a", typeStyle: "sans-heavy", quote: "Local landing pages for each branch filled our trial classes.", author: "Operations Lead", statValue: "-41%", statLabel: "cost per lead", sample: true },
+    { name: "Harbour", place: "Kochi", industry: "Dental", mark: "smile", color: "#2a9d8f", typeStyle: "serif", quote: "Reviews, Maps and a faster website brought in new patients every week.", author: "Practice Owner", statValue: "+87%", statLabel: "new patients", sample: true },
+    { name: "Loomline", place: "Surat", industry: "Textiles", mark: "shirt", color: "#a23b5c", typeStyle: "sans-caps", quote: "Wholesale buyers now find us before they find the big marketplaces.", author: "Director", statValue: "+120%", statLabel: "B2B leads", sample: true },
+    { name: "Cedar & Co", place: "Gurugram", industry: "Interiors", mark: "sofa", color: "#8a5a2b", typeStyle: "serif-italic", quote: "Project galleries rank for every locality we work in.", author: "Principal Designer", statValue: "Top 3", statLabel: "for 40+ keywords", sample: true },
+    { name: "Swiftcart", place: "Hyderabad", industry: "Grocery", mark: "basket", color: "#e0662c", typeStyle: "sans-heavy", quote: "Search, social and email now tell one story — and repeat orders show it.", author: "Growth Manager", statValue: "+56%", statLabel: "repeat orders", sample: true },
+    { name: "Clearwave", place: "Ahmedabad", industry: "Solar", mark: "sun", color: "#e6a417", typeStyle: "mono", quote: "Qualified rooftop enquiries instead of random form fills.", author: "Sales Head", statValue: "+73%", statLabel: "qualified leads", sample: true },
+    { name: "Brewbay", place: "Coorg", industry: "Coffee", mark: "coffee", color: "#6f4e37", typeStyle: "serif", quote: "Our D2C store outsells the marketplaces for the first time.", author: "Founder", statValue: "+148%", statLabel: "D2C revenue", sample: true },
+    { name: "Medisure", place: "Nagpur", industry: "Diagnostics", mark: "stethoscope", color: "#2f7bc4", typeStyle: "sans-light", quote: "Test pages for every city bring patients straight to our booking form.", author: "Marketing Manager", statValue: "+95%", statLabel: "home-test bookings", sample: true },
+    { name: "Riverstone", place: "Noida", industry: "Real estate", mark: "building", color: "#3d5a80", typeStyle: "sans-caps", quote: "Site-visit bookings rose while our cost per lead went down.", author: "Sales Director", statValue: "-38%", statLabel: "cost per lead", sample: true },
+    { name: "Scholarly", place: "Indore", industry: "Education", mark: "graduation", color: "#5b3fa3", typeStyle: "serif-italic", quote: "Course pages rank on Google and get cited by ChatGPT.", author: "Admissions Head", statValue: "+2,400", statLabel: "applications", sample: true },
+    { name: "Gearhaus", place: "Chennai", industry: "Car service", mark: "wrench", color: "#4a4e69", typeStyle: "mono", quote: "Each workshop gets its own Google profile that actually brings calls.", author: "Owner", statValue: "+160%", statLabel: "service calls", sample: true },
+    { name: "Bloomday", place: "Kolkata", industry: "Florist", mark: "flower", color: "#d1477a", typeStyle: "serif", quote: "Festival campaigns are planned months ahead now, not the night before.", author: "Founder", statValue: "4.6×", statLabel: "festive ROAS", sample: true },
+    { name: "Quillpress", place: "Mysuru", industry: "Publishing", mark: "feather", color: "#1d6f63", typeStyle: "serif-italic", quote: "Author pages and schema made our catalogue easy for Google to understand.", author: "Publisher", statValue: "+82%", statLabel: "organic sessions", sample: true },
+    { name: "Voltline", place: "Pune", industry: "Electric vehicles", mark: "zap", color: "#2bb673", typeStyle: "sans-heavy", quote: "Test-ride bookings come from search, not just showroom footfall.", author: "Marketing Lead", statValue: "+118%", statLabel: "test rides", sample: true },
+    { name: "Trailhead", place: "Manali", industry: "Outdoor gear", mark: "tent", color: "#557a2f", typeStyle: "sans-caps", quote: "Seasonal SEO means we are ready before the rush, every year.", author: "Owner", statValue: "+67%", statLabel: "season revenue", sample: true },
+    { name: "Goldgrain", place: "Amritsar", industry: "Bakery", mark: "wheat", color: "#c58b1b", typeStyle: "serif", quote: "Custom cake orders through the website are now our biggest channel.", author: "Co-owner", statValue: "+190%", statLabel: "online orders", sample: true },
+    { name: "Shieldwise", place: "Delhi", industry: "Insurance", mark: "shield", color: "#2b4c7e", typeStyle: "sans-light", quote: "Comparison pages win high-intent searches the aggregators used to own.", author: "Digital Head", statValue: "+64%", statLabel: "policy leads", sample: true },
+    { name: "Craftnest", place: "Jodhpur", industry: "Furniture", mark: "hammer", color: "#9c5b2e", typeStyle: "mono", quote: "Export buyers find our catalogue in Google and in AI shopping answers.", author: "Export Manager", statValue: "+3.2×", statLabel: "export enquiries", sample: true },
   ],
 };
 
@@ -206,6 +239,7 @@ const home: Page = {
         ],
       },
     },
+    { id: id(), type: "logo_carousel", isEnabled: true, sortOrder: 0, style: { background: "white" }, data: LOGO_CAROUSEL_DATA },
     {
       id: id(),
       type: "case_studies",

@@ -117,7 +117,7 @@ function VideoHero({ section, ctx }: { section: T; ctx: SectionContext }) {
   const v = d.backgroundVideo!;
   const phone = ctx.settings.contact.phone;
   return (
-    <section className="relative isolate flex min-h-[640px] flex-col justify-center overflow-hidden pb-8 pt-16 text-white md:min-h-[min(56.25vw,880px)] md:pt-24">
+    <section className="relative isolate flex min-h-[640px] flex-col justify-center overflow-hidden pb-8 pt-16 text-white md:min-h-[min(56.25vw,1200px)] md:pt-24">
       <HeroVideo url={v.url} mobileUrl={v.mobileUrl} poster={v.poster} />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(8_47_48/0.82)_0%,rgb(19_78_74/0.62)_45%,rgb(17_24_33/0.88)_100%)]" />
       <div className="container-site">

@@ -257,6 +257,29 @@ export type TestimonialsSection = SectionBase<
   }
 >;
 
+export const LOGO_MARKS = [
+  "leaf", "flame", "mountain", "cpu", "utensils", "paw", "dumbbell", "smile", "shirt", "sofa", "basket", "sun",
+  "coffee", "stethoscope", "building", "graduation", "wrench", "flower", "feather", "zap", "tent", "wheat", "shield", "hammer",
+] as const;
+export const LOGO_TYPE_STYLES = ["serif", "serif-italic", "sans-heavy", "sans-caps", "mono", "sans-light"] as const;
+
+export interface LogoCarouselItem {
+  name: string;
+  place: string;
+  industry?: string;
+  mark: (typeof LOGO_MARKS)[number];
+  color: string;
+  typeStyle?: (typeof LOGO_TYPE_STYLES)[number];
+  quote?: string;
+  author?: string;
+  statValue?: string;
+  statLabel?: string;
+  /** Sample content shows a "Sample" label in the quote panel. Untick once it is a real client. */
+  sample?: boolean;
+}
+
+export type LogoCarouselSection = SectionBase<"logo_carousel", Heading & { items: LogoCarouselItem[] }>;
+
 export type CaseStudiesSection = SectionBase<
   "case_studies",
   Heading & {
@@ -334,7 +357,8 @@ export type PageSection =
   | OffersSection
   | BlogFeedSection
   | ContactFormSection
-  | ProjectFormSection;
+  | ProjectFormSection
+  | LogoCarouselSection;
 
 export type SectionType = PageSection["type"];
 

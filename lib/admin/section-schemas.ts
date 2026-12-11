@@ -1,5 +1,5 @@
 import type { Field } from "./fields";
-import type { SectionType } from "@/lib/content/types";
+import { LOGO_MARKS, LOGO_TYPE_STYLES, type SectionType } from "@/lib/content/types";
 
 const heading: Field[] = [
   { name: "eyebrow", label: "Eyebrow (small label above title)", type: "text" },
@@ -25,9 +25,26 @@ export const SECTION_LABELS: Record<SectionType, string> = {
   blog_feed: "Latest blog posts",
   contact_form: "Contact / inquiry form",
   project_form: "Project inquiry form (detailed)",
+  logo_carousel: "Client logo carousel",
 };
 
 export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
+  logo_carousel: [
+    ...heading,
+    { name: "items", label: "Client logos (first half = top row, second half = bottom row)", type: "list", itemLabel: "Logo", fields: [
+      { name: "name", label: "Company name", type: "text" },
+      { name: "place", label: "Town / city", type: "text" },
+      { name: "industry", label: "Industry", type: "text" },
+      { name: "mark", label: "Logo mark", type: "select", options: LOGO_MARKS.map((m) => ({ value: m, label: m })) },
+      { name: "color", label: "Brand colour", type: "color" },
+      { name: "typeStyle", label: "Wordmark style", type: "select", options: LOGO_TYPE_STYLES.map((m) => ({ value: m, label: m })) },
+      { name: "quote", label: "Quote (shown when the logo is tapped)", type: "textarea" },
+      { name: "author", label: "Who said it (e.g. Founder)", type: "text" },
+      { name: "statValue", label: "Result (e.g. +180%)", type: "text" },
+      { name: "statLabel", label: "Result label (e.g. organic leads)", type: "text" },
+      { name: "sample", label: "Sample content (shows a “Sample” label)", type: "boolean" },
+    ] },
+  ],
   hero: [
     { name: "eyebrow", label: "Eyebrow", type: "text" },
     { name: "title", label: "Heading", type: "text", help: "Wrap words in *asterisks* to highlight them." },
