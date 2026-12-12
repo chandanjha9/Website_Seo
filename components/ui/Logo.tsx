@@ -10,16 +10,17 @@ export function Logo({
   inverted?: boolean;
 }) {
   if (general.logo) {
-    return (
+    const img = (
       <Image
         src={general.logo.url}
         alt={general.logo.alt || general.siteName}
         width={general.logo.width ?? 180}
         height={general.logo.height ?? 48}
-        className="h-10 w-auto"
+        className="h-12 w-auto object-contain sm:h-[52px]"
         priority
       />
     );
+    return inverted ? <span className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-sm">{img}</span> : img;
   }
   const [first, ...rest] = general.siteName.split(" ");
   return (

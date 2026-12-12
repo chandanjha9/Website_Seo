@@ -90,9 +90,9 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
   return (
     <>
       {/* Desktop */}
-      <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-1 xl:flex" onMouseLeave={() => setOpen(null)}>
+      <nav aria-label="Main" className="hidden flex-1 items-center justify-between gap-4 xl:flex" onMouseLeave={() => setOpen(null)}>
         <ul
-          className="relative flex items-center rounded-full border border-line/80 bg-surface/70 p-1"
+          className="relative mx-auto flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/70 p-1"
           onPointerLeave={() => setHover(null)}
           onBlur={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node)) setHover(null);
@@ -123,7 +123,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
                   aria-expanded={open === i}
                   onClick={() => setOpen(open === i ? null : i)}
                   className={cn(
-                    "flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
+                    "flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
                     target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
                   )}
                 >
@@ -134,7 +134,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
                 <Link
                   href={item.url}
                   className={cn(
-                    "block whitespace-nowrap rounded-full px-3 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
+                    "block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
                     target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
                   )}
                 >
@@ -169,7 +169,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
             </li>
           ))}
         </ul>
-        <div className="ml-3 flex shrink-0 items-center gap-2 [&>*]:whitespace-nowrap">{ctas}</div>
+        <div className="flex shrink-0 items-center gap-2 [&>*]:whitespace-nowrap">{ctas}</div>
       </nav>
 
       {/* Mobile toggle */}
