@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type { MenuItem } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,13 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const [mobile, setMobile] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<number | null>(null);
+  const [drawerTop, setDrawerTop] = useState(72);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const measureDrawerTop = () => {
+    const bottom = toggleRef.current?.closest("header")?.getBoundingClientRect().bottom;
+    if (typeof bottom === "number") setDrawerTop(Math.max(0, Math.round(bottom)));
+  };
 
   // Close menus on navigation (reset state during render when the path changes)
   const [lastPath, setLastPath] = useState(pathname);
@@ -41,8 +49,20 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
 
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
+    if (!mobile) return;
+    const onResize = () => {
+      measureDrawerTop();
+      if (window.innerWidth >= 1280) setMobile(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobile(false);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [mobile]);
 
@@ -154,60 +174,86 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
 
       {/* Mobile toggle */}
       <button
+        ref={toggleRef}
         type="button"
-        className="rounded-md p-2 text-ink xl:hidden"
+        className="shrink-0 rounded-md p-2 text-ink xl:hidden"
         aria-label={mobile ? "Close menu" : "Open menu"}
         aria-expanded={mobile}
-        onClick={() => setMobile((m) => !m)}
+        onClick={() => {
+          if (!mobile) measureDrawerTop();
+          setMobile((m) => !m);
+        }}
       >
         {mobile ? <X className="size-6" /> : <Menu className="size-6" />}
       </button>
 
-      {/* Mobile drawer */}
-      {mobile && (
-        <div className="fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto bg-white xl:hidden">
-          <nav aria-label="Mobile" className="container-site py-4">
-            <ul className="divide-y divide-line">
-              {items.map((item, i) => (
-                <li key={item.label}>
-                  {item.children ? (
-                    <>
-                      <button
-                        type="button"
-                        className="flex w-full items-center justify-between py-3.5 text-left font-medium text-ink"
-                        aria-expanded={mobileGroup === i}
-                        onClick={() => setMobileGroup(mobileGroup === i ? null : i)}
+      {/* Mobile drawer (portaled so sticky/backdrop-filter ancestors cannot clip position:fixed) */}
+      {mobile &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="fixed inset-x-0 bottom-0 z-50 overflow-y-auto border-t border-line bg-white xl:hidden"
+            style={{ top: drawerTop }}
+          >
+            <nav aria-label="Mobile" className="container-site py-4">
+              <ul className="divide-y divide-line">
+                {items.map((item, i) => (
+                  <li key={item.label}>
+                    {item.children ? (
+                      <>
+                        <button
+                          type="button"
+                          className="flex w-full items-center justify-between py-3.5 text-left font-medium text-ink"
+                          aria-expanded={mobileGroup === i}
+                          onClick={() => setMobileGroup(mobileGroup === i ? null : i)}
+                        >
+                          {item.label}
+                          <ChevronDown className={cn("size-5 transition-transform", mobileGroup === i && "rotate-180")} />
+                        </button>
+                        {mobileGroup === i && (
+                          <div className="space-y-4 pb-4 pl-2">
+                            {item.children.map((group) => (
+                              <div key={group.label}>
+                                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary-dark">{group.label}</p>
+                                {(group.children ?? [group]).map((link) => (
+                                  <Link
+                                    key={link.url + link.label}
+                                    href={link.url}
+                                    onClick={() => setMobile(false)}
+                                    className="block py-1.5 text-[0.95rem] text-body"
+                                  >
+                                    {link.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <Link
+                        href={item.url}
+                        onClick={() => setMobile(false)}
+                        className="block py-3.5 font-medium text-ink"
                       >
                         {item.label}
-                        <ChevronDown className={cn("size-5 transition-transform", mobileGroup === i && "rotate-180")} />
-                      </button>
-                      {mobileGroup === i && (
-                        <div className="space-y-4 pb-4 pl-2">
-                          {item.children.map((group) => (
-                            <div key={group.label}>
-                              <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-primary-dark">{group.label}</p>
-                              {(group.children ?? [group]).map((link) => (
-                                <Link key={link.url + link.label} href={link.url} className="block py-1.5 text-[0.95rem] text-body">
-                                  {link.label}
-                                </Link>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </>
-                  ) : (
-                    <Link href={item.url} className="block py-3.5 font-medium text-ink">
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 grid gap-3 [&>*]:w-full">{ctas}</div>
-          </nav>
-        </div>
-      )}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <div
+                className="mt-6 grid gap-3 [&>*]:w-full"
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest("a")) setMobile(false);
+                }}
+              >
+                {ctas}
+              </div>
+            </nav>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
