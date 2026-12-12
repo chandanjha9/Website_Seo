@@ -16,7 +16,7 @@ export function Logo({
         alt={general.logo.alt || general.siteName}
         width={general.logo.width ?? 180}
         height={general.logo.height ?? 48}
-        className="h-12 w-auto object-contain sm:h-[52px]"
+        className="h-10 w-auto max-w-full object-contain sm:h-[52px]"
         priority
       />
     );

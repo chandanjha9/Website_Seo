@@ -6,7 +6,7 @@ export const seedSettings: WebsiteSettings = {
     siteName: "RankVista Digital",
     tagline: "SEO & Digital Marketing Agency",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-    logo: { url: "/images/logo.png", alt: "Best SEO Service Provider", width: 1008, height: 409 },
+    logo: { url: "/images/logo.png", alt: "Best SEO Service Provider", width: 988, height: 199 },
     favicon: "/images/favicon.png",
   },
   branding: {
