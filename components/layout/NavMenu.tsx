@@ -70,7 +70,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
   return (
     <>
       {/* Desktop */}
-      <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>
+      <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-1 xl:flex" onMouseLeave={() => setOpen(null)}>
         <ul
           className="relative flex items-center rounded-full border border-line/80 bg-surface/70 p-1"
           onPointerLeave={() => setHover(null)}
@@ -103,7 +103,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
                   aria-expanded={open === i}
                   onClick={() => setOpen(open === i ? null : i)}
                   className={cn(
-                    "flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors duration-300",
+                    "flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
                     target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
                   )}
                 >
@@ -114,7 +114,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
                 <Link
                   href={item.url}
                   className={cn(
-                    "block rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors duration-300",
+                    "block whitespace-nowrap rounded-full px-3 py-1.5 text-[0.88rem] font-medium transition-colors duration-300",
                     target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
                   )}
                 >
@@ -149,13 +149,13 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
             </li>
           ))}
         </ul>
-        <div className="ml-3 flex items-center gap-2">{ctas}</div>
+        <div className="ml-3 flex shrink-0 items-center gap-2 [&>*]:whitespace-nowrap">{ctas}</div>
       </nav>
 
       {/* Mobile toggle */}
       <button
         type="button"
-        className="rounded-md p-2 text-ink lg:hidden"
+        className="rounded-md p-2 text-ink xl:hidden"
         aria-label={mobile ? "Close menu" : "Open menu"}
         aria-expanded={mobile}
         onClick={() => setMobile((m) => !m)}
@@ -165,7 +165,7 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
 
       {/* Mobile drawer */}
       {mobile && (
-        <div className="fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto bg-white lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[72px] z-50 overflow-y-auto bg-white xl:hidden">
           <nav aria-label="Mobile" className="container-site py-4">
             <ul className="divide-y divide-line">
               {items.map((item, i) => (

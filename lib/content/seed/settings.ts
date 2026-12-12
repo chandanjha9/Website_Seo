@@ -40,7 +40,6 @@ export const seedSettings: WebsiteSettings = {
     text: "Get a free SEO audit of your website — results within 1 business day",
   },
   headerCtas: [
-    { label: "Contact Us", url: "/contact", variant: "outline" },
     { label: "Free Consultation", url: "/free-consultation", variant: "primary" },
   ],
   footer: {
