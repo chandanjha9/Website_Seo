@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import type { MenuItem } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
@@ -50,21 +50,61 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
     item.url === pathname ||
     item.children?.some((g) => g.url === pathname || g.children?.some((c) => c.url === pathname));
 
+  // Sliding pill: follows the hovered / focused item and returns to the current page's item on leave.
+  const [hover, setHover] = useState<number | null>(null);
+  const activeIndex = items.findIndex((it) => isActive(it));
+  const target = hover ?? (activeIndex >= 0 ? activeIndex : null);
+  const itemRefs = useRef<(HTMLElement | null)[]>([]);
+  const [pill, setPill] = useState({ x: 0, w: 0, show: false, animate: false });
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = target === null ? null : itemRefs.current[target];
+      // The first appearance jumps into place; after that every move glides.
+      setPill((p) => (el ? { x: el.offsetLeft, w: el.offsetWidth, show: true, animate: p.show } : { ...p, show: false, animate: true }));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [target, items.length]);
+
   return (
     <>
       {/* Desktop */}
       <nav aria-label="Main" className="hidden flex-1 items-center justify-end gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>
-        <ul className="flex items-center">
+        <ul
+          className="relative flex items-center rounded-full border border-line/80 bg-surface/70 p-1"
+          onPointerLeave={() => setHover(null)}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node)) setHover(null);
+          }}
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "nav-slider pointer-events-none absolute inset-y-1 left-0 rounded-full bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] shadow-[0_8px_18px_-8px_var(--color-primary-dark)]",
+              !pill.animate && "no-anim",
+            )}
+            style={{ width: pill.w, transform: `translateX(${pill.x}px)`, opacity: pill.show ? 1 : 0 }}
+          />
           {items.map((item, i) => (
-            <li key={item.label} className="relative" onMouseEnter={() => setOpen(item.children ? i : null)}>
+            <li
+              key={item.label}
+              ref={(el) => {
+                itemRefs.current[i] = el;
+              }}
+              className="relative z-10"
+              onMouseEnter={() => setOpen(item.children ? i : null)}
+              onPointerEnter={() => setHover(i)}
+              onFocus={() => setHover(i)}
+            >
               {item.children ? (
                 <button
                   type="button"
                   aria-expanded={open === i}
                   onClick={() => setOpen(open === i ? null : i)}
                   className={cn(
-                    "flex items-center gap-1 rounded-md px-3 py-2 text-[0.92rem] font-medium text-ink transition-colors hover:text-primary",
-                    isActive(item) && "text-primary",
+                    "flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors duration-300",
+                    target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
                   )}
                 >
                   {item.label}
@@ -73,7 +113,10 @@ function NavMenuInner({ items, ctas, pathname }: Props & { pathname: string }) {
               ) : (
                 <Link
                   href={item.url}
-                  className={cn("block rounded-md px-3 py-2 text-[0.92rem] font-medium text-ink hover:text-primary", isActive(item) && "text-primary")}
+                  className={cn(
+                    "block rounded-full px-3.5 py-1.5 text-[0.9rem] font-medium transition-colors duration-300",
+                    target === i ? "text-white" : isActive(item) ? "text-primary-dark" : "text-ink",
+                  )}
                 >
                   {item.label}
                 </Link>

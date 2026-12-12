@@ -39,7 +39,7 @@ export function LogoCarouselBlock({ section }: { section: LogoCarouselSection })
       <div className="mx-auto max-w-5xl" aria-live="polite">
         {selected && <QuotePanel item={selected} onClose={() => setSelected(null)} />}
       </div>
-      {!selected && <p className="mt-6 text-center text-sm text-muted">Tap a logo to see what we did for them.</p>}
+      {!selected && d.hint !== "-" && <p className="mt-6 text-center text-sm text-muted">{d.hint || "Tap a logo to see what we did for them."}</p>}
     </SectionShell>
   );
 }

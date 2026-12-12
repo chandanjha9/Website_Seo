@@ -5,6 +5,12 @@ export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
 
+/** Fills an admin-editable text template: fillText("{n} reviews", { n: 12 }) → "12 reviews". Empty template → fallback. */
+export function fillText(template: string | undefined, vars: Record<string, string | number>, fallback: string) {
+  const t = template?.trim() ? template : fallback;
+  return t.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
+
 /** Validates a WhatsApp number: digits only, 8–15 long (E.164 without +). */
 export function normalizeWhatsappNumber(raw: string): string | null {
   const digits = raw.replace(/\D/g, "");

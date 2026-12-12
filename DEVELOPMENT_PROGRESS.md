@@ -486,3 +486,7 @@ See **docs/TESTING_REPORT.md**. Highlights:
   - The "online" badge follows office hours in India time (admin-set), so it never claims the team is online outside hours.
   - Team names are role placeholders. Add real people (name, photo, own WhatsApp number) in Admin → Homepage → CTA section.
   - Applied via `scripts/apply-team-cta.mts`.
+- 2026-12-12 (client requests):
+  - **Process steps:** self-playing step progress. Each step completes in turn with a spring-in check, the current step's ring glows, the connector fills, and it loops. Click a step to jump. Reduced motion shows all steps done.
+  - **Header nav:** pill bar with a sliding highlight that glides to the hovered item and returns to the current page.
+  - **Wording now editable in the admin:** review-wall labels, team-card badges and "Chat now" text, and the logo-carousel hint.

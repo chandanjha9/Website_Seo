@@ -252,6 +252,8 @@ export type TestimonialsSection = SectionBase<
   Heading & {
     /** "grid" (cards) or "wall" (auto-scrolling review wall with filters). */
     layout?: "grid" | "wall";
+    /** Review-wall wording. {n} = number of reviews, {tag} = selected filter. */
+    labels?: { score?: string; countAll?: string; countFiltered?: string; allChip?: string };
     cta?: CtaLink | null;
     items: TestimonialItem[];
   }
@@ -278,7 +280,7 @@ export interface LogoCarouselItem {
   sample?: boolean;
 }
 
-export type LogoCarouselSection = SectionBase<"logo_carousel", Heading & { items: LogoCarouselItem[] }>;
+export type LogoCarouselSection = SectionBase<"logo_carousel", Heading & { items: LogoCarouselItem[]; hint?: string }>;
 
 export type CaseStudiesSection = SectionBase<
   "case_studies",
@@ -326,6 +328,8 @@ export type CtaSection = SectionBase<
     /** Office hours in India time, used for the "online now" badge. */
     hours?: { from: string; to: string; days: string };
     call?: { title: string; text?: string; cta?: CtaLink | null } | null;
+    /** Team-card wording. {time} = office opening time, {reply} = the person's reply-time text. */
+    labels?: { online?: string; offline?: string; personOnline?: string; personOffline?: string; chat?: string };
   }
 >;
 

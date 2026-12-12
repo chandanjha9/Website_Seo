@@ -9,6 +9,7 @@ import type {
 import { Accent } from "@/components/ui/Accent";
 import { TestimonialWall } from "./TestimonialWall";
 import { PricingPlans } from "./PricingPlans";
+import { ProcessSteps } from "./ProcessSteps";
 import { CtaTeamCard, type TeamContact } from "./CtaTeamCard";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { CtaButton } from "@/components/ui/CtaButton";
@@ -144,18 +145,7 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
   return (
     <SectionShell style={section.style}>
       <SectionHeading heading={d} />
-      <ol data-stagger className="relative grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {d.steps.map((s, i) => (
-          <li key={s.title} className="group relative">
-            <span className="relative z-10 grid size-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--color-primary),var(--color-primary-dark))] font-mono text-xl font-medium text-white shadow-[0_12px_26px_-10px_var(--color-primary)] ring-4 ring-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            {i < d.steps.length - 1 && <span aria-hidden="true" className="absolute left-16 right-0 top-7 hidden border-t-2 border-dashed border-primary/30 lg:block" />}
-            <h3 className="mt-5 text-lg">{s.title}</h3>
-            <p className="mt-2 text-[0.94rem] text-muted"><LinkedText text={s.text} /></p>
-          </li>
-        ))}
-      </ol>
+      <ProcessSteps steps={d.steps} />
     </SectionShell>
   );
 }
@@ -165,7 +155,7 @@ export function TestimonialsBlock({ section, ctx }: { section: TestimonialsSecti
   if (d.layout === "wall" && d.items.length > 0) {
     return (
       <SectionShell style={section.style}>
-        <TestimonialWall heading={d} items={d.items} cta={d.cta} whatsappHref={ctx?.whatsappHref ?? null} />
+        <TestimonialWall heading={d} items={d.items} cta={d.cta} labels={d.labels} whatsappHref={ctx?.whatsappHref ?? null} />
       </SectionShell>
     );
   }

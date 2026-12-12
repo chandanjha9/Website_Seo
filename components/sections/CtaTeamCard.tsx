@@ -8,7 +8,7 @@ import { Accent } from "@/components/ui/Accent";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LinkedText } from "@/components/ui/LinkedText";
-import { cn } from "@/lib/utils";
+import { cn, fillText } from "@/lib/utils";
 
 type Data = CtaSection["data"];
 export type TeamContact = { name: string; role?: string; photo?: { url: string; alt: string } | null; replyTime?: string; href: string | null };
@@ -48,6 +48,7 @@ export function CtaTeamCard({ data: d, contacts }: { data: Data; contacts: TeamC
     return () => { window.clearTimeout(first); window.clearInterval(id); };
   }, [d.hours]);
   const online = status?.online ?? false;
+  const L = d.labels ?? {};
 
   return (
     <div data-reveal className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-[24px] border border-line bg-white shadow-[var(--shadow-card-hover)] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)]">
@@ -58,7 +59,12 @@ export function CtaTeamCard({ data: d, contacts }: { data: Data; contacts: TeamC
             {online && <span className="absolute inset-0 animate-ping rounded-full bg-success/60 motion-reduce:hidden" />}
             <span className={cn("relative size-2 rounded-full", online ? "bg-success" : "bg-secondary")} />
           </span>
-          {status === null ? "Talk to a real strategist" : online ? "Team online right now" : `Team back at ${status.opens}`}
+          {/* Until the browser has checked office hours, show the team name only (never a false "online"). */}
+          {status === null
+            ? "Our team"
+            : online
+              ? fillText(L.online, {}, "Team online right now")
+              : fillText(L.offline, { time: status.opens ?? "" }, "Team back at {time}")}
         </p>
         <h2 className="mt-4 text-[clamp(1.6rem,2.8vw,2.15rem)] leading-tight [&_.accent]:!text-primary">
           <Accent text={d.title} />
@@ -104,7 +110,12 @@ export function CtaTeamCard({ data: d, contacts }: { data: Data; contacts: TeamC
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[1.05rem] font-semibold text-ink">{c.name}</span>
               <span className={cn("block truncate text-xs", online ? "text-success" : "text-muted")}>
-                {[c.role, online ? `Online, ${c.replyTime || "replies in minutes"}` : `Replies from ${status?.opens ?? "office hours"}`].filter(Boolean).join(" · ")}
+                {[
+                  c.role,
+                  online
+                    ? fillText(L.personOnline, { reply: c.replyTime || "replies in minutes" }, "Online, {reply}")
+                    : fillText(L.personOffline, { time: status?.opens ?? "office hours" }, "Replies from {time}"),
+                ].filter(Boolean).join(" · ")}
               </span>
             </span>
             {c.href && (
@@ -116,7 +127,7 @@ export function CtaTeamCard({ data: d, contacts }: { data: Data; contacts: TeamC
                 className="btn-fx inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-whatsapp px-3.5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_-12px_rgb(37_211_102)] sm:px-4"
               >
                 <BrandIcon platform="whatsapp" className="size-4" />
-                <span className="hidden sm:inline">Chat now</span>
+                <span className="hidden sm:inline">{L.chat || "Chat now"}</span>
               </a>
             )}
           </div>

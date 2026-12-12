@@ -2,11 +2,11 @@
 
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { BadgeCheck, Star } from "lucide-react";
-import type { CtaLink, Heading, TestimonialItem } from "@/lib/content/types";
+import type { CtaLink, Heading, TestimonialItem, TestimonialsSection } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { LinkedText } from "@/components/ui/LinkedText";
-import { cn } from "@/lib/utils";
+import { cn, fillText } from "@/lib/utils";
 
 const ALL = "All";
 const DURATIONS = [54, 66, 60]; // seconds per loop for the three desktop columns
@@ -14,9 +14,11 @@ const DURATIONS = [54, 66, 60]; // seconds per loop for the three desktop column
 /**
  * Review wall: summary + filters on the left, three columns of reviews scrolling forever on the right.
  * Score and counts are calculated from the reviews themselves (nothing hard-coded).
- * Filtering dims the other cards instead of reflowing; hover / focus / touch-press pauses a column.
+ * Filtering dims the other cards instead of reflowing. All wording is editable in the admin (labels).
  */
-export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading: Heading; items: TestimonialItem[]; cta?: CtaLink | null; whatsappHref: string | null }) {
+export function TestimonialWall({
+  heading, items, cta, whatsappHref, labels = {},
+}: { heading: Heading; items: TestimonialItem[]; cta?: CtaLink | null; whatsappHref: string | null; labels?: NonNullable<TestimonialsSection["data"]["labels"]> }) {
   const [filter, setFilter] = useState(ALL);
   const chipRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const uid = useId();
@@ -61,7 +63,7 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
             <span>
               <Stars rating={score} className="size-[18px]" label={`Average ${score.toFixed(1)} out of 5`} />
               <span className="mt-1 block text-sm text-muted">
-                from {rated.length.toLocaleString("en-IN")} client review{rated.length === 1 ? "" : "s"}
+                {fillText(labels.score, { n: rated.length.toLocaleString("en-IN") }, "from {n} client reviews")}
               </span>
             </span>
           </div>
@@ -90,7 +92,7 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
                     on ? "border-primary-dark bg-primary-dark text-white shadow-[0_8px_18px_-10px_var(--color-primary-dark)]" : "border-line bg-white text-ink hover:border-primary/60 hover:text-primary-dark",
                   )}
                 >
-                  {t}
+                  {t === ALL ? labels.allChip || ALL : t}
                 </button>
               );
             })}
@@ -98,9 +100,9 @@ export function TestimonialWall({ heading, items, cta, whatsappHref }: { heading
         )}
         <p className="mt-4 text-sm text-muted" aria-live="polite">
           {filter === ALL ? (
-            <><strong className="text-ink">{items.length}</strong> reviews from our clients</>
+            <BoldCount text={fillText(labels.countAll, { n: "\u0000" }, "{n} reviews from our clients")} n={items.length} />
           ) : (
-            <><strong className="text-ink">{matching}</strong> review{matching === 1 ? "" : "s"} mention {filter}</>
+            <BoldCount text={fillText(labels.countFiltered, { n: "\u0000", tag: filter }, "{n} reviews mention {tag}")} n={matching} />
           )}
         </p>
 
@@ -190,5 +192,17 @@ function Stars({ rating, className, label }: { rating: number; className: string
         <Star key={s} aria-hidden="true" className={cn(className, s < Math.round(rating) ? "fill-secondary text-secondary" : "fill-line text-line")} />
       ))}
     </span>
+  );
+}
+
+/** Renders a filled label with the count in bold (the template marks the count's position with \0). */
+function BoldCount({ text, n }: { text: string; n: number }) {
+  const [before, after = ""] = text.split("\u0000");
+  return (
+    <>
+      {before}
+      <strong className="text-ink">{n}</strong>
+      {after}
+    </>
   );
 }
