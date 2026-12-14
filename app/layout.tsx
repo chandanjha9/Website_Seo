@@ -26,7 +26,11 @@ const jetbrains = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const gscVerification = s.analytics.gscVerification?.match(/content=["']([^"']+)["']/i)?.[1]?.trim() || s.analytics.gscVerification?.trim() || undefined;
+  const gscTokens = (s.analytics.gscVerification ?? "")
+    .split(/[\n,]+/)
+    .map((part) => part.match(/content=["']([^"']+)["']/i)?.[1]?.trim() || part.trim())
+    .filter(Boolean);
+  const gscVerification = gscTokens.length === 1 ? gscTokens[0] : gscTokens.length > 1 ? gscTokens : undefined;
   return {
     metadataBase: new URL(s.general.siteUrl),
     title: { default: s.seoDefaults.defaultTitle, template: s.seoDefaults.titleTemplate },
