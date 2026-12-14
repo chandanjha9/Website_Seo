@@ -26,13 +26,14 @@ const jetbrains = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
+  const gscVerification = s.analytics.gscVerification?.match(/content=["']([^"']+)["']/i)?.[1]?.trim() || s.analytics.gscVerification?.trim() || undefined;
   return {
     metadataBase: new URL(s.general.siteUrl),
     title: { default: s.seoDefaults.defaultTitle, template: s.seoDefaults.titleTemplate },
     description: s.seoDefaults.defaultDescription,
     applicationName: s.general.siteName,
     icons: s.general.favicon ? { icon: s.general.favicon } : undefined,
-    verification: s.analytics.gscVerification ? { google: s.analytics.gscVerification } : undefined,
+    verification: gscVerification ? { google: gscVerification } : undefined,
     openGraph: { siteName: s.general.siteName, type: "website" },
   };
 }
