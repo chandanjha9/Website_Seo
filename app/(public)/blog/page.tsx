@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 async function Listing({ searchParams }: { searchParams: PageProps<"/blog">["searchParams"] }) {
   const sp = await searchParams;
-  const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
+  const q = typeof sp.q === "string" && sp.q.trim() ? sp.q.trim().slice(0, 100) : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  return <BlogListing basePath="/blog" query={{ q, page }} />;
+  return <BlogListing basePath="/blog" query={q ? { q, page } : { page }} />;
 }
 
 export default function BlogPage({ searchParams }: PageProps<"/blog">) {
