@@ -8,22 +8,9 @@ import { AUTH_COOKIE_OPTIONS } from "@/lib/supabase/cookies";
  * Runs before rendering:
  *  1. Supabase session refresh + /admin guard (signed-in staff only; permissions checked again in the admin layout + RLS)
  *  2. Maintenance mode → HTTP 503 for visitors (staff bypass)
- *  3. Admin-managed 301/302 redirects, disabled pages, real HTTP 404 for unknown URLs
+ *  3. Admin-managed 301/302 redirects and disabled-page redirects
  */
-const NOT_FOUND_PATH = "/page-not-found";
 const LOGIN_PATHS = ["/control-panel-access", "/staff-access"];
-
-async function notFoundResponse(request: NextRequest) {
-  // Client-side navigations (RSC payload requests) just get the not-found route rendered.
-  if (request.headers.get("rsc")) return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
-  const res = await fetch(new URL(NOT_FOUND_PATH, request.url), {
-    headers: { "x-internal-404": "1", accept: request.headers.get("accept") ?? "text/html" },
-  });
-  return new Response(res.body, {
-    status: 404,
-    headers: { "content-type": res.headers.get("content-type") ?? "text/html; charset=utf-8", "cache-control": "no-store" },
-  });
-}
 
 /** Creates a Supabase client bound to the request/response cookies and returns the user (if any). */
 async function getSessionUser(request: NextRequest, response: NextResponse) {
@@ -62,9 +49,6 @@ export async function proxy(request: NextRequest) {
   }
 
   if (pathname === "/maintenance") return NextResponse.next();
-  if (pathname === NOT_FOUND_PATH) {
-    return request.headers.get("x-internal-404") ? NextResponse.next() : notFoundResponse(request);
-  }
 
   // ---- Maintenance mode (public pages only; signed-in staff bypass) ----
   if (!pathname.startsWith("/api") && !pathname.startsWith("/_next") && (await isMaintenanceOn())) {
@@ -100,12 +84,12 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(target, decision.status);
     }
     case "not_found":
-      return notFoundResponse(request);
+      return NextResponse.next();
     default:
       return NextResponse.next();
   }
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|(?:robots\\.txt|sitemap\\.xml|google[a-z0-9]+\\.html)$|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|js|woff2?)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|(?:robots\\.txt|sitemap\\.xml|blog_sitemap\\.xml|google[a-z0-9]+\\.html)$|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|js|woff2?)$).*)"],
 };

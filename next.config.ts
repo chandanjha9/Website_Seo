@@ -10,7 +10,7 @@ const supabaseHost = (() => {
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
+  partialPrefetching: false,
   experimental: {
     // Image uploads go through a server action. The browser already enforces 5 MB;
     // this leaves headroom for multipart overhead so the server can return a clear error.

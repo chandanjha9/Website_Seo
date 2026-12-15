@@ -20,7 +20,7 @@ export default function BlogPage({ searchParams }: PageProps<"/blog">) {
   return (
     <>
       <PageBanner eyebrow="Resources" title="SEO & Marketing *Insights*" description="Guides, checklists and strategies to help your business grow in search." crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
-      <Suspense fallback={<div className="container-site py-20 text-center text-muted">Loading articles…</div>}>
+      <Suspense fallback={<BlogListing basePath="/blog" query={{ page: 1 }} />}>
         <Listing searchParams={searchParams} />
       </Suspense>
     </>

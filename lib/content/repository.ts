@@ -7,6 +7,7 @@
  */
 import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "@/lib/supabase/public";
+import { seedSettings } from "./seed/settings";
 import {
   BLOG_COLUMNS, PAGE_COLUMNS, toMenu, toOffer, toPage, toPost, toSettings, toSocial, toTool,
 } from "./mappers";
@@ -32,8 +33,13 @@ export async function getSettings(): Promise<WebsiteSettings> {
   "use cache";
   cacheTag(TAGS.settings);
   cacheLife("hours");
-  const rows = many(await publicClient().from("website_settings").select("key, value"), "settings");
-  return toSettings(rows);
+  try {
+    const rows = many(await publicClient().from("website_settings").select("key, value"), "settings");
+    return toSettings(rows);
+  } catch (err) {
+    console.error("getSettings fallback:", err);
+    return structuredClone(seedSettings);
+  }
 }
 
 export async function getMenu(location: NavigationMenu["location"]): Promise<MenuItem[]> {

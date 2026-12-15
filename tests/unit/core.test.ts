@@ -8,6 +8,7 @@ import { inquirySchema } from "../../lib/inquiries/schema";
 import { formatInquiry } from "../../lib/notifications/telegram";
 import { normalizeSectionData, denormalizeSectionData } from "../../lib/admin/section-schemas";
 import { slugify } from "../../lib/tools/slug";
+import { isStaticRoutePath } from "../../lib/routing/route-index";
 
 const R = (id: string, sourcePath: string, destination: string, isEnabled = true) => ({ id, sourcePath, destination, statusCode: 301 as const, isEnabled });
 
@@ -110,4 +111,13 @@ test("admin search input is stripped of PostgREST/LIKE control characters", asyn
   assert.equal(safeSearch(String.raw`a%b,c(d)"e\f*g:h_i`), "abcdefghi");
   assert.equal(safeSearch(42), "");
   assert.equal(safeSearch("x".repeat(500)).length, 100);
+});
+
+test("isStaticRoutePath allows static assets/verification files and excludes unknown .html/.xml paths", () => {
+  for (const ok of ["/google9ad528f694e29928.html", "/images/logo.png", "/api/health"]) {
+    assert.ok(isStaticRoutePath(ok), ok);
+  }
+  for (const bad of ["/non-existent.html", "/blog_sitemap.xml", "/wp-login.php", "/about"]) {
+    assert.ok(!isStaticRoutePath(bad), bad);
+  }
 });

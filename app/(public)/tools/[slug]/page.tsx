@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-import { PageSkeleton } from "@/components/layout/PageSkeleton";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,6 +9,7 @@ import { KeywordDensityTool } from "@/components/tools/KeywordDensityTool";
 import { MetaDescriptionTool, MetaTitleTool } from "@/components/tools/MetaTools";
 import { RobotsTool, SchemaTool, SlugTool } from "@/components/tools/GeneratorTools";
 import { BrokenLinkTool, MetaTagCheckerTool, PageSpeedTool, SeoScoreTool, SiteAuditTool, SitemapGeneratorTool } from "@/components/tools/ServerTools";
+import { READY_TOOL_KEYS } from "@/lib/tools/ready";
 
 /** Working tools: browser-only generators + server-side analysers (/api/tools/[tool]). */
 const READY: Record<string, () => React.JSX.Element> = {
@@ -40,11 +39,11 @@ export async function generateMetadata({ params }: PageProps<"/tools/[slug]">): 
     title: `Free ${tool.name}`,
     description: tool.description,
     alternates: { canonical: `/tools/${tool.slug}` },
-    robots: READY[tool.key] ? undefined : { index: false, follow: true }, // don't index tools that aren't live yet
+    robots: READY_TOOL_KEYS.has(tool.key) ? undefined : { index: false, follow: true }, // don't index tools that aren't live yet
   };
 }
 
-async function ToolPageContent({ params }: PageProps<"/tools/[slug]">) {
+export default async function ToolPage({ params }: PageProps<"/tools/[slug]">) {
   const { slug } = await params;
   const tool = await getToolBySlug(slug);
   if (!tool) notFound();
@@ -85,14 +84,5 @@ async function ToolPageContent({ params }: PageProps<"/tools/[slug]">) {
         </section>
       )}
     </>
-  );
-}
-
-/** Request-dependent content sits behind Suspense so on-demand revalidation can rebuild the shell (Cache Components). */
-export default function ToolPage(props: PageProps<"/tools/[slug]">) {
-  return (
-    <Suspense fallback={<PageSkeleton />}>
-      <ToolPageContent {...props} />
-    </Suspense>
   );
 }

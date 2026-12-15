@@ -26,6 +26,8 @@ const jetbrains = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
+  const rawTemplate = s.seoDefaults.titleTemplate?.trim() || "%s | Best SEO Service Provider";
+  const titleTemplate = rawTemplate.includes("%s") ? rawTemplate : `%s | ${rawTemplate}`;
   const gscTokens = (s.analytics.gscVerification ?? "")
     .split(/[\n,]+/)
     .map((part) => part.match(/content=["']([^"']+)["']/i)?.[1]?.trim() || part.trim())
@@ -33,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const gscVerification = gscTokens.length === 1 ? gscTokens[0] : gscTokens.length > 1 ? gscTokens : undefined;
   return {
     metadataBase: new URL(s.general.siteUrl),
-    title: { default: s.seoDefaults.defaultTitle, template: s.seoDefaults.titleTemplate },
+    title: { default: s.seoDefaults.defaultTitle, template: titleTemplate },
     description: s.seoDefaults.defaultDescription,
     applicationName: s.general.siteName,
     icons: s.general.favicon ? { icon: s.general.favicon } : undefined,

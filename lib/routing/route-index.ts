@@ -73,12 +73,22 @@ async function getIndex(): Promise<Index | null> {
 }
 
 const STATIC_PREFIXES = ["/_next", "/api", "/admin", "/control-panel-access", "/staff-access", "/page-not-found", "/maintenance", "/preview"];
-const STATIC_PATHS = new Set(["/", "/blog", "/tools", "/sitemap.xml", "/robots.txt", "/favicon.ico"]);
+const STATIC_PATHS = new Set(["/", "/blog", "/tools", "/sitemap.xml", "/blog_sitemap.xml", "/robots.txt", "/favicon.ico"]);
+const STATIC_EXT_RE = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|map|woff2?|ttf|eot|mp4|webm|pdf|webmanifest)$/i;
+const GOOGLE_VERIFY_RE = /^\/google[a-z0-9]+\.html$/i;
+
+/** Paths served directly by Next.js metadata/static handlers without CMS page lookup. */
+export function isStaticRoutePath(path: string): boolean {
+  return (
+    STATIC_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`)) ||
+    STATIC_EXT_RE.test(path) ||
+    GOOGLE_VERIFY_RE.test(path)
+  );
+}
 
 export async function decideRoute(rawPath: string, now = Date.now()): Promise<RouteDecision> {
   const path = normalizePath(rawPath);
-  if (STATIC_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`))) return { kind: "pass" };
-  if (/\.[a-z0-9]{2,5}$/i.test(path)) return { kind: "pass" };
+  if (isStaticRoutePath(path)) return { kind: "pass" };
 
   const idx = await getIndex();
   if (!idx) return { kind: "pass" };
