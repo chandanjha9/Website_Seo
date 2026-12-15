@@ -283,12 +283,12 @@ export function RichTextBlock({ section }: { section: RichTextSection }) {
   return (
     <SectionShell style={section.style}>
       {d.image ? (
-        <div className={cn("grid items-center gap-12 lg:grid-cols-2", d.imagePosition === "left" && "[&>*:first-child]:lg:order-2")}>
+        <div className={cn("grid items-start gap-12 lg:grid-cols-2", d.imagePosition === "left" && "[&>*:first-child]:lg:order-2")}>
           <div>
             <SectionHeading heading={d} align="left" />
             {body}
           </div>
-          <Image src={d.image.url} alt={d.image.alt} width={d.image.width ?? 600} height={d.image.height ?? 450} className="h-auto w-full rounded-[var(--radius-card)]" />
+          <Image src={d.image.url} alt={d.image.alt} width={d.image.width ?? 600} height={d.image.height ?? 450} className="h-auto w-full rounded-[var(--radius-card)] lg:sticky lg:top-24" />
         </div>
       ) : (
         <div className="mx-auto max-w-3xl">
