@@ -60,7 +60,7 @@ export interface WebsiteSettings {
     copyright: string; // {year} and {siteName} placeholders
   };
   seoDefaults: {
-    titleTemplate: string; // e.g. "%s | RankVista Digital"
+    titleTemplate: string; // e.g. "%s | bestseoserviceprovider"
     defaultTitle: string;
     defaultDescription: string;
     ogImage: string | null;

@@ -36,7 +36,7 @@ export function MetaTitleTool() {
     <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] [&>*]:min-w-0">
       <Panel className="space-y-4">
         <div><label htmlFor="mt-k" className="label">Primary keyword *</label><input id="mt-k" value={keyword} onChange={(e) => { setKeyword(e.target.value); setSelected(""); }} className="input" placeholder="e.g. seo services" /></div>
-        <div><label htmlFor="mt-b" className="label">Brand name</label><input id="mt-b" value={brand} onChange={(e) => setBrand(e.target.value)} className="input" placeholder="e.g. RankVista" /></div>
+        <div><label htmlFor="mt-b" className="label">Brand name</label><input id="mt-b" value={brand} onChange={(e) => setBrand(e.target.value)} className="input" placeholder="e.g. bestseoserviceprovider" /></div>
         <div><label htmlFor="mt-l" className="label">Location (optional)</label><input id="mt-l" value={location} onChange={(e) => setLocation(e.target.value)} className="input" placeholder="e.g. Mumbai" /></div>
         <div>
           <label htmlFor="mt-edit" className="label">Edit selected title</label>

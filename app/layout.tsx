@@ -26,7 +26,7 @@ const jetbrains = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const rawTemplate = s.seoDefaults.titleTemplate?.trim() || "%s | Best SEO Service Provider";
+  const rawTemplate = s.seoDefaults.titleTemplate?.trim() || "%s | bestseoserviceprovider";
   const titleTemplate = rawTemplate.includes("%s") ? rawTemplate : `%s | ${rawTemplate}`;
   const gscTokens = (s.analytics.gscVerification ?? "")
     .split(/[\n,]+/)

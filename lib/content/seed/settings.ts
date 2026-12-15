@@ -3,10 +3,10 @@ import type { NavigationMenu, SocialLink, WebsiteSettings } from "../types";
 /** Placeholder brand — every value here is editable in Admin → Website Settings (Phase 4/5). */
 export const seedSettings: WebsiteSettings = {
   general: {
-    siteName: "RankVista Digital",
+    siteName: "bestseoserviceprovider",
     tagline: "SEO & Digital Marketing Agency",
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-    logo: { url: "/images/logo.png", alt: "Best SEO Service Provider", width: 988, height: 199 },
+    logo: { url: "/images/logo.png", alt: "bestseoserviceprovider", width: 988, height: 199 },
     favicon: "/images/favicon.png",
   },
   branding: {
@@ -48,8 +48,8 @@ export const seedSettings: WebsiteSettings = {
     copyright: "© {year} {siteName}. All rights reserved.",
   },
   seoDefaults: {
-    titleTemplate: "%s | RankVista Digital",
-    defaultTitle: "RankVista Digital — SEO & Digital Marketing Agency",
+    titleTemplate: "%s | bestseoserviceprovider",
+    defaultTitle: "bestseoserviceprovider — SEO & Digital Marketing Agency",
     defaultDescription:
       "Result-driven SEO, PPC, AI search optimisation and digital marketing services, plus free SEO tools for every website owner.",
     ogImage: null,

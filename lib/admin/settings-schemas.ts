@@ -135,7 +135,7 @@ export const SETTINGS_SCHEMAS: Record<string, { title: string; description?: str
     description: "Used when a page doesn't set its own values.",
     permission: "seo_settings.manage",
     fields: [
-      { name: "titleTemplate", label: "Title template", type: "text", help: "%s is replaced with the page title, e.g. “%s | RankVista Digital”." },
+      { name: "titleTemplate", label: "Title template", type: "text", help: "%s is replaced with the page title, e.g. “%s | bestseoserviceprovider”." },
       { name: "defaultTitle", label: "Default title", type: "text" },
       { name: "defaultDescription", label: "Default meta description", type: "textarea" },
       { name: "ogImage", label: "Default social share image URL", type: "url" },

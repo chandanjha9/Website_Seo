@@ -16,7 +16,7 @@ export const seedTags: BlogTag[] = [
   { id: "t6", name: "Beginners", slug: "beginners" },
 ];
 
-const author = { name: "RankVista Editorial Team", role: "SEO Specialists" };
+const author = { name: "bestseoserviceprovider", role: "SEO Specialists" };
 
 export const seedPosts: BlogPost[] = [
   {
