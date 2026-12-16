@@ -643,3 +643,37 @@ html.fx-ready [data-reveal].is-in {
     animation: none;
   }
 }
+
+/* FAQ answer slides in when a question opens */
+.faq-item[open] .faq-answer {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* Social-wall marquee headline (components/sections/TestimonialSocialWall.tsx) */
+.social-marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.social-marquee-track {
+  animation: social-marquee 38s linear infinite;
+}
+@keyframes social-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-marquee-track {
+    animation: none;
+  }
+}
+/* Once open, let the comparison's sticky header row stick (overflow:hidden would trap it) */
+.compare-expander.is-open > div {
+  overflow: visible;
+}
+/* Process steps are scroll-driven now: the line follows the scroll closely, the tiles aren't clickable */
+.step-fill {
+  transition: transform 0.15s linear;
+}
+.step-dot {
+  cursor: default;
+}

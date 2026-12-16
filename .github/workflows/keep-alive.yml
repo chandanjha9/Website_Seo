@@ -1,0 +1,24 @@
+# Keeps the free Render instance awake: it sleeps after ~15 minutes without traffic, so we ping a
+# tiny health endpoint every 10 minutes. (GitHub may delay scheduled runs by a few minutes; a free
+# uptime monitor such as UptimeRobot or cron-job.org pinging the same URL is a good backup.)
+name: Keep site awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping health endpoint
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://bestseoserviceprovider.com' }}
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "$SITE_URL/api/health") && echo "HTTP $code" && [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1

@@ -134,6 +134,7 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
     { name: "layout", label: "Layout", type: "select", options: [
       { value: "grid", label: "Cards (grid)" },
       { value: "wall", label: "Review wall (auto-scrolling columns + filters)" },
+      { value: "social", label: "Social wall (scrolling headline + post-style cards in windows)" },
     ], help: "Review wall: the score and counts are calculated from the reviews below. The highlighted title word (*word*) gets a marker band." },
     { name: "cta", label: "Button (review wall)", type: "cta" },
     { name: "labels", label: "Review wall: wording", type: "group", fields: [
@@ -141,6 +142,7 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
       { name: "countAll", label: "Count line (All)", type: "text", placeholder: "{n} reviews from our clients" },
       { name: "countFiltered", label: "Count line (filtered)", type: "text", placeholder: "{n} reviews mention {tag}", help: "{tag} = selected filter" },
       { name: "allChip", label: "“All” filter chip", type: "text", placeholder: "All" },
+      { name: "bar", label: "Social wall: text in the bottom bar", type: "text", placeholder: "Growing brands across India trust us with their search" },
     ] },
     { name: "items", label: "Testimonials", type: "list", itemLabel: "Testimonial", fields: [
       { name: "quote", label: "Quote", type: "textarea" },
@@ -164,7 +166,9 @@ export const SECTION_SCHEMAS: Record<SectionType, Field[]> = {
     ] },
     { name: "link", label: "Link (optional)", type: "cta" },
   ] }],
-  faq: [...heading, { name: "items", label: "Questions", type: "list", itemLabel: "Question", fields: [
+  faq: [...heading,
+    { name: "image", label: "Image beside the questions (optional; without it the questions are centred)", type: "image" },
+    { name: "items", label: "Questions", type: "list", itemLabel: "Question", fields: [
     { name: "question", label: "Question", type: "text" },
     { name: "answer", label: "Answer", type: "textarea", links: true },
   ] }],

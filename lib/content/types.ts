@@ -251,9 +251,9 @@ export type TestimonialsSection = SectionBase<
   "testimonials",
   Heading & {
     /** "grid" (cards) or "wall" (auto-scrolling review wall with filters). */
-    layout?: "grid" | "wall";
+    layout?: "grid" | "wall" | "social";
     /** Review-wall wording. {n} = number of reviews, {tag} = selected filter. */
-    labels?: { score?: string; countAll?: string; countFiltered?: string; allChip?: string };
+    labels?: { score?: string; countAll?: string; countFiltered?: string; allChip?: string; bar?: string };
     cta?: CtaLink | null;
     items: TestimonialItem[];
   }
@@ -298,7 +298,11 @@ export type CaseStudiesSection = SectionBase<
 
 export type FaqSection = SectionBase<
   "faq",
-  Heading & { items: { question: string; answer: string }[] }
+  Heading & {
+    items: { question: string; answer: string }[];
+    /** Optional image beside the questions (image left, questions right). */
+    image?: MediaRef | null;
+  }
 >;
 
 export interface CtaTeamMember {

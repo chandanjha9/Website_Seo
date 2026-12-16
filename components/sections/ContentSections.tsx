@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check, ChevronDown, Minus, Quote, Star } from "lucide-react";
+import { ArrowRight, Check, Minus, Plus, Quote, Star } from "lucide-react";
 import type {
   CardGridSection, CaseStudiesSection, CtaSection, FaqSection, PricingSection,
   PricingTableSection, ProcessSection, RichTextSection, StatsSection, TestimonialsSection,
@@ -8,6 +8,7 @@ import type {
 } from "@/lib/content/types";
 import { Accent } from "@/components/ui/Accent";
 import { TestimonialWall } from "./TestimonialWall";
+import { TestimonialSocialWall } from "./TestimonialSocialWall";
 import { PricingPlans } from "./PricingPlans";
 import { ProcessSteps } from "./ProcessSteps";
 import { CtaTeamCard, type TeamContact } from "./CtaTeamCard";
@@ -152,6 +153,13 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
 
 export function TestimonialsBlock({ section, ctx }: { section: TestimonialsSection; ctx?: SectionContext }) {
   const d = section.data;
+  if (d.layout === "social" && d.items.length > 0) {
+    return (
+      <SectionShell style={{ background: "surface", ...section.style }} className="overflow-hidden">
+        <TestimonialSocialWall data={d} />
+      </SectionShell>
+    );
+  }
   if (d.layout === "wall" && d.items.length > 0) {
     return (
       <SectionShell style={section.style}>
@@ -226,19 +234,39 @@ export function CaseStudiesBlock({ section }: { section: CaseStudiesSection }) {
 
 export function FaqBlock({ section }: { section: FaqSection }) {
   const d = section.data;
+  const img = d.image?.url ? d.image : null;
+  // Clean list: questions separated by hairlines, a + that turns into × when open.
+  const list = (
+    <div data-stagger className="border-t border-line">
+      {d.items.map((f, i) => (
+        <details key={f.question} className="faq-item group border-b border-line" open={i === 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-[1.05rem] text-[0.98rem] font-medium text-ink transition-colors hover:text-primary-dark [&::-webkit-details-marker]:hidden">
+            {f.question}
+            <Plus className="size-[18px] shrink-0 text-ink transition-transform duration-300 group-open:rotate-45 group-open:text-primary-dark" aria-hidden="true" />
+          </summary>
+          <p className="faq-answer pb-5 pr-10 text-[0.92rem] leading-relaxed text-muted"><LinkedText text={f.answer} /></p>
+        </details>
+      ))}
+    </div>
+  );
+  if (!img) {
+    return (
+      <SectionShell style={section.style}>
+        <SectionHeading heading={d} />
+        <div className="mx-auto max-w-3xl">{list}</div>
+      </SectionShell>
+    );
+  }
   return (
     <SectionShell style={section.style}>
-      <SectionHeading heading={d} />
-      <div data-stagger className="mx-auto max-w-3xl space-y-3">
-        {d.items.map((f, i) => (
-          <details key={f.question} className="group rounded-2xl border border-line bg-white px-6 transition-all duration-300 hover:border-primary/40 hover:shadow-[var(--shadow-card)] open:border-primary/40 open:shadow-[var(--shadow-card-hover)]" open={i === 0}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
-              {f.question}
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary-dark transition-all duration-300 group-open:rotate-180 group-open:bg-primary group-open:text-white"><ChevronDown className="size-4" aria-hidden="true" /></span>
-            </summary>
-            <p className="pb-5 text-[0.95rem] text-muted"><LinkedText text={f.answer} /></p>
-          </details>
-        ))}
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-16">
+        <div data-reveal className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-primary-soft shadow-[var(--shadow-card-hover)] max-lg:aspect-[16/10] lg:sticky lg:top-24">
+          <Image src={img.url} alt={img.alt || ""} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+        </div>
+        <div className="min-w-0">
+          <SectionHeading heading={d} align="left" className="mb-8 md:mb-10" />
+          {list}
+        </div>
       </div>
     </SectionShell>
   );
