@@ -1,0 +1,36 @@
+# Best SEO Service Provider - Production Robots.txt
+
+# All search engine crawlers
+User-agent: *
+Allow: /
+
+# Public website pages
+Allow: /services/
+Allow: /packages/
+Allow: /blog/
+Allow: /faq/
+Allow: /about/
+Allow: /contact/
+Allow: /tools/
+
+# Private and restricted pages
+Disallow: /admin/
+Disallow: /preview/
+Disallow: /control-panel-access
+Disallow: /staff-access
+Disallow: /api/
+
+# Allow important website assets
+Allow: /images/
+Allow: /assets/
+Allow: /*.js$
+Allow: /*.css$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.ico$
+
+# Sitemap
+Sitemap: https://bestseoserviceprovider.com/sitemap.xml
